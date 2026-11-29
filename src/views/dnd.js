@@ -24,15 +24,16 @@ const label = (e) => (state.stage === 'work' && e.target.closest && e.target.clo
 
 export const installDnd = () => {
   document.addEventListener('dragenter', (e) => {
-    if (state.stage === 'busy' || !hasFiles(e)) return;
+    if (!hasFiles(e)) return;
     e.preventDefault();
+    if (state.stage === 'busy') return;
     depth += 1;
     overlay(label(e));
   });
   document.addEventListener('dragover', (e) => {
-    if (state.stage === 'busy' || !hasFiles(e)) return;
+    if (!hasFiles(e)) return;
     e.preventDefault();
-    if (document.getElementById('drop-overlay')) overlay(label(e));
+    if (state.stage !== 'busy' && document.getElementById('drop-overlay')) overlay(label(e));
   });
   document.addEventListener('dragleave', (e) => {
     if (state.stage === 'busy') return;
@@ -43,8 +44,8 @@ export const installDnd = () => {
     }
   });
   document.addEventListener('drop', async (e) => {
-    if (state.stage === 'busy') return;
     e.preventDefault();
+    if (state.stage === 'busy') return;
     depth = 0;
     const replacing = state.stage === 'work' && e.target.closest && e.target.closest('#inspector') && state.sel.size === 1;
     overlay(null);

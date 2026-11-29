@@ -110,3 +110,11 @@ export const nudgeKeys = (keys, dx, dy) =>
     const clamp = (v) => Math.min(OFFSET_MAX, Math.max(-OFFSET_MAX, v));
     return cleanAdjust({ ...a, offset: { x: clamp(cur.x + dx), y: clamp(cur.y + dy) } });
   });
+
+export const setExcluded = (keys, on) =>
+  adjustCommit(keys, (a) => {
+    const next = { ...a };
+    if (on) next.exclude = true;
+    else delete next.exclude;
+    return cleanAdjust(next);
+  });

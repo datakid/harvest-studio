@@ -84,7 +84,7 @@ await check('AU5 leaving an icon out dims its tile and removes it from the launc
   await page.locator('#adj-exclude').check();
   await waitAdjust((k) => window.__studio.state.records.get(k).adjust && window.__studio.state.records.get(k).adjust.exclude === true, key);
   assert.ok((await page.locator('.cell[data-key="' + key + '"]').getAttribute('class')).includes('excluded'));
-  await page.getByRole('button', { name: /^Export/ }).click();
+  await page.locator('#export-btn').click();
   await page.waitForSelector('dialog .gate', { timeout: 120000 });
   const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download .zip' }).click()]);
   const zip = unzipSync(new Uint8Array(fs.readFileSync(await dl.path())));

@@ -20,8 +20,8 @@ const scopeKeys = (which) => {
 const openSheet = (preset) => {
   state.dirty = true;
   const opts = {
-    tab: 'launcher',
-    scope: state.sel.size ? 'selection' : 'all',
+    tab: preset.tab || 'launcher',
+    scope: preset.scope || (state.sel.size ? 'selection' : 'all'),
     launcherScope: preset.scope || 'all',
     formats: new Set(['png', 'webp']),
     sizes: '32, 64, 128, 192',
@@ -193,6 +193,6 @@ const openSheet = (preset) => {
   });
 };
 
-export const openExport = () => openSheet({});
+export const openExport = (preset = {}) => openSheet(preset);
 
 export const openExportSelection = () => openSheet({ scope: 'selection' });

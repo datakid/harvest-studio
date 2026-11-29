@@ -127,7 +127,7 @@ await check('T10.6 a v3 harvest in a fresh page still exports the current format
   await fresh.click('#go');
   await fresh.waitForFunction(() => window.__studio && window.__studio.state.stage === 'work', null, { timeout: 120000 });
   await fresh.waitForTimeout(1500);
-  await fresh.getByRole('button', { name: 'Export' }).click();
+  await fresh.locator('#export-btn').click();
   await fresh.waitForSelector('dialog .gate', { timeout: 120000 });
   const [dl] = await Promise.all([fresh.waitForEvent('download'), fresh.getByRole('button', { name: 'Download .zip' }).click()]);
   const zip = unzipSync(new Uint8Array(fs.readFileSync(await dl.path())));

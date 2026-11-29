@@ -1,11 +1,12 @@
 import { state, prefs, save, on, emit } from '../store.js';
-import { h, icon, kids } from '../dom.js';
+import { h, icon, patch } from '../dom.js';
 import { t } from '../i18n.js';
 import { seg } from '../ui/seg.js';
 import { paint, theme } from '../ui/tile.js';
 import { contrastFlag, failureText, isExcluded, needsReview, reasonOf, statusKey, visibleKeys } from '../model.js';
 import { clearSelection, selectMany, selectOnly, selectRange, toggleSelect } from '../actions/select.js';
 import { openColours } from './colour-popover.js';
+import { tileMenuAt } from './links-lazy.js';
 
 const cells = new Map();
 let renderSeq = 0;
@@ -70,6 +71,7 @@ const cellEl = (rec) => {
     role: 'option',
     dataset: { key: rec.key, renderId: String(++renderSeq) },
     onClick: (e) => onCell(e, rec.key),
+    onContextmenu: (e) => tileMenuAt(e, e.currentTarget, rec.key),
     onKeydown: (e) => {
       if (e.key === ' ') {
         e.preventDefault();
@@ -187,14 +189,18 @@ const marquee = (stage) => {
       }).map((c) => c.dataset.key);
       selectMany([...new Set([...base, ...hit])]);
     };
-    const up = () => {
+    const stop = (cancelled) => {
       document.removeEventListener('pointermove', move);
       document.removeEventListener('pointerup', up);
+      document.removeEventListener('pointercancel', abort);
       if (box) box.remove();
-      else if (!additive) clearSelection();
+      else if (!additive && !cancelled) clearSelection();
     };
+    const up = () => stop(false);
+    const abort = () => stop(true);
     document.addEventListener('pointermove', move);
     document.addEventListener('pointerup', up);
+    document.addEventListener('pointercancel', abort);
   });
 };
 
@@ -248,5 +254,7 @@ on('adjusted', () => {
 on('selection', markSelection);
 on('canvas-toolbar', () => {
   const wrap = document.querySelector('.canvas-toolbar-wrap');
-  if (wrap) wrap.replaceChildren(...kids(renderToolbar()));
+  if (!wrap) return;
+  const next = renderToolbar();
+  if (!wrap.firstElementChild || !patch(wrap.firstElementChild, next)) wrap.replaceChildren(next);
 });

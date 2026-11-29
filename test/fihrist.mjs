@@ -17,11 +17,23 @@ const both = [...launcherTargets, ...fihristTargets];
 await check('a Fihrist file is recognised and turned into one target per site', () => {
   const scan = core.scanJson(fihrist, {}, 'en');
   assert.equal(scan.kind, 'fihrist');
-  assert.equal(scan.count, 62);
+  assert.equal(scan.count, 63);
   assert.ok(scan.targets.every((t) => /^https?:/.test(t.url) && t.key && t.name));
-  assert.equal(new Set(scan.targets.map((t) => t.key)).size, 62);
+  assert.equal(new Set(scan.targets.map((t) => t.key)).size, 63);
   assert.ok(scan.targets.find((t) => t.key === 'ledger-form--main'));
   assert.ok(scan.targets.some((t) => t.closed));
+});
+
+await check('the Planner holds Plan Maker and Codence, and Rushed Plan is its own card with Main first', () => {
+  const tools = Object.fromEntries(fihrist.tools.map((t) => [t.id, t]));
+  assert.deepEqual(tools['plan-maker'].variants.map((v) => [v.id, v.en, v.url]), [['full', 'Plan Maker', 'https://plan-maker-tan.vercel.app/'], ['alt', 'Codence', 'https://alt-plan-maker.vercel.app/']]);
+  assert.deepEqual(tools['rushed-plan'].variants.map((v) => [v.id, v.en, v.url]), [['main', 'Main', 'https://rushed-plan.vercel.app/'], ['lite', 'Lite', 'https://rushed-plan-lite.vercel.app/']]);
+  assert.equal(tools['rushed-plan'].def, 0);
+  assert.equal(tools['plan-maker'].def, 0);
+  assert.equal(tools['rushed-plan'].group, tools['plan-maker'].group);
+  const keys = fihristTargets.map((t) => t.key);
+  for (const key of ['plan-maker--full', 'plan-maker--alt', 'rushed-plan--main', 'rushed-plan--lite']) assert.ok(keys.includes(key), key);
+  assert.ok(!keys.includes('plan-maker--express'));
 });
 
 await check('names follow the chosen language', () => {
@@ -40,7 +52,7 @@ await check('address identity ignores scheme, www, case and trailing slash', () 
 
 await check('the launcher set and the Fihrist set share sites and they are found', () => {
   assert.equal(launcherTargets.length, 36);
-  assert.equal(both.length, 98);
+  assert.equal(both.length, 99);
   const groups = core.findDuplicates(both);
   assert.equal(groups.length, 35);
   assert.ok(groups.every((g) => g.entries.length === 2));
@@ -50,7 +62,7 @@ await check('the launcher set and the Fihrist set share sites and they are found
 
 await check('harvesting each site once keeps the first entry of every group and nothing else', () => {
   const once = core.dropDuplicates(both);
-  assert.equal(once.length, 63);
+  assert.equal(once.length, 64);
   assert.deepEqual(once.slice(0, 36), launcherTargets);
   assert.equal(core.findDuplicates(once).length, 0);
   assert.deepEqual(core.dropDuplicates(launcherTargets), launcherTargets);
@@ -93,15 +105,15 @@ const settle = (page, n) => page.waitForFunction((n) => window.__studio.state.it
 await check('three one-click choices are offered with their counts', async () => {
   const page = await open();
   assert.match(await page.locator('#harvest-catalogue').innerText(), /36/);
-  assert.match(await page.locator('#harvest-fihrist').innerText(), /62/);
-  assert.match(await page.locator('#harvest-both').innerText(), /98/);
+  assert.match(await page.locator('#harvest-fihrist').innerText(), /63/);
+  assert.match(await page.locator('#harvest-both').innerText(), /99/);
   await page.context().close();
 });
 
 await check('the Fihrist set alone starts at once because it has no repeats', async () => {
   const page = await open();
   await page.click('#harvest-fihrist');
-  await settle(page, 62);
+  await settle(page, 63);
   assert.equal(await page.locator('#dup-dialog').count(), 0);
   await page.context().close();
 });
@@ -111,29 +123,29 @@ await check('both sets together ask what to do, listing the repeated sites', asy
   await page.click('#harvest-both');
   await page.waitForSelector('#dup-dialog[open]');
   assert.equal(await page.locator('#dup-once').count(), 1);
-  assert.match(await page.locator('#dup-once').innerText(), /63/);
-  assert.match(await page.locator('#dup-keep').innerText(), /98/);
+  assert.match(await page.locator('#dup-once').innerText(), /64/);
+  assert.match(await page.locator('#dup-keep').innerText(), /99/);
   assert.ok((await page.locator('#dup-dialog .dups li').count()) >= 2);
   assert.match(await page.locator('#dup-title').innerText(), /35/);
   await page.context().close();
 });
 
-await check('"each site once" harvests 63 icons', async () => {
+await check('"each site once" harvests 64 icons', async () => {
   const page = await open();
   await page.click('#harvest-both');
   await page.click('#dup-once');
-  await settle(page, 63);
+  await settle(page, 64);
   assert.equal(await page.locator('#dup-dialog').count(), 0);
   await page.context().close();
 });
 
-await check('"keep all entries" harvests all 98 with distinct names', async () => {
+await check('"keep all entries" harvests all 99 with distinct names', async () => {
   const page = await open();
   await page.click('#harvest-both');
   await page.click('#dup-keep');
-  await settle(page, 98);
+  await settle(page, 99);
   const keys = await page.evaluate(() => [...window.__studio.state.items.keys()]);
-  assert.equal(new Set(keys).size, 98);
+  assert.equal(new Set(keys).size, 99);
   await page.context().close();
 });
 

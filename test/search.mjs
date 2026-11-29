@@ -54,7 +54,7 @@ await check('S6 the address finds the app by host, path or fragment of either', 
   has(en, 'roi-calc-express', 'roi--express');
   has(en, 'netlify', 'paper');
   has(en, 'platen-2zj1', 'platen');
-  has(launcher, 'power-query-manager', 'quoin');
+  has(launcher, 'power-query-manager', 'quoin--quoin');
   assert.ok(rank(en, 'vercel').length > 40);
 });
 

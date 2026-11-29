@@ -8,6 +8,7 @@ import { scheduleSave, startOver } from '../actions/project.js';
 import { downloadReport } from '../actions/export.js';
 import { addInputs, openAdd } from './add-popover.js';
 import { openExport } from './export-sheet.js';
+import { exportMenu } from './links-lazy.js';
 import { openSettings } from './settings-sheet.js';
 import { openShortcuts } from './shortcuts.js';
 
@@ -45,7 +46,8 @@ export const renderTopbar = () => {
     h('button', { class: 'btn pill', id: 'add-btn', type: 'button', 'aria-label': t('add'), 'aria-haspopup': 'dialog', onClick: (e) => openAdd(e.currentTarget) }, icon('plus', { size: 18 }), h('span', { class: 'lbl' }, t('add'))),
     h('button', { class: 'btn icon quiet', id: 'undo-btn', type: 'button', 'data-act': 'undo', disabled: !history.canUndo(), 'aria-label': t('undo'), title: t('undo') + ' (Ctrl+Z)', onClick: () => runHistory('undo') }, icon('undo')),
     h('button', { class: 'btn icon quiet', id: 'redo-btn', type: 'button', 'data-act': 'redo', disabled: !history.canRedo(), 'aria-label': t('redo'), title: t('redo') + ' (Ctrl+Shift+Z)', onClick: () => runHistory('redo') }, icon('redo')),
-    h('button', { class: 'btn primary pill', id: 'export-btn', type: 'button', onClick: openExport }, icon('download', { size: 18 }), t('export') + ' · ' + exportable().length),
+    h('button', { class: 'btn primary pill', id: 'export-btn', type: 'button', onClick: () => openExport() }, icon('download', { size: 18 }), t('export') + ' · ' + exportable().length),
+    h('button', { class: 'btn icon quiet', id: 'export-menu-btn', type: 'button', 'aria-label': t('exportMore'), title: t('exportMore'), 'aria-haspopup': 'menu', onClick: (e) => exportMenu(e.currentTarget) }, icon('chevron')),
     more,
     ...addInputs(),
     h('div', { class: 'progress topbar-progress', 'aria-hidden': 'true' }, h('i'))

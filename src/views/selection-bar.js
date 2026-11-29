@@ -6,10 +6,11 @@ import { menu } from '../ui/menu.js';
 import { colourField } from '../ui/controls.js';
 import { selectedRecs, isExcluded } from '../model.js';
 import { setTint, setTintLive, setLocked, spreadAcross } from '../actions/colour.js';
-import { adjustCommit, scaleKeys } from '../actions/adjust.js';
+import { adjustCommit, scaleKeys, setExcluded } from '../actions/adjust.js';
 import { reharvestMany, removeTiles } from '../actions/records.js';
 import { clearSelection } from '../actions/select.js';
 import { openExportSelection } from './export-sheet.js';
+import { openLinks } from './links-lazy.js';
 import { cleanAdjust } from '../../core/adjust.js';
 
 const act = (id, iconName, label, run, extra = {}) => h('button', { class: 'btn small', id, type: 'button', 'data-act': id, onClick: run, ...extra }, icon(iconName, { size: 16 }), h('span', null, label));
@@ -59,7 +60,8 @@ export const refreshSelectionBar = () => {
       act('sel-size', 'sliders', t('selSize'), (e) => menu(e.currentTarget, [{ label: t('sizeSmaller'), run: () => scaleKeys(keys(), 0.95) }, { label: t('sizeLarger'), run: () => scaleKeys(keys(), 1.05) }], { label: t('selSize') }), { 'aria-haspopup': 'menu' }),
       act('sel-render', 'image', t('selRender'), (e) => renderMenu(e.currentTarget), { 'aria-haspopup': 'menu' }),
       act('sel-reharvest', 'reset', t('selReharvest'), () => reharvestMany(keys())),
-      act('sel-exclude', 'eye', allOut ? t('selInclude') : t('selExclude'), () => adjustCommit(keys(), (a) => { const next = { ...a }; if (allOut) delete next.exclude; else next.exclude = true; return cleanAdjust(next); })),
+      act('sel-exclude', 'eye', allOut ? t('selInclude') : t('selExclude'), () => setExcluded(keys(), !allOut)),
+      act('sel-links', 'link', t('selLinks'), () => openLinks({ scope: 'selection' })),
       act('sel-export', 'download', t('selExport'), openExportSelection),
       act('sel-remove', 'trash', t('selRemove'), () => removeTiles(keys())),
       h('button', { class: 'btn icon quiet small', id: 'sel-clear', type: 'button', 'aria-label': t('selClear'), title: t('selClear') + ' (Esc)', onClick: clearSelection }, icon('close', { size: 16 }))

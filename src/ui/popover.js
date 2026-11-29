@@ -21,9 +21,11 @@ export const popover = (anchor, content, { label = '', menu = false, onClose = n
   document.body.append(el);
   place(el, anchor);
   let closed = false;
+  let arm = 0;
   const close = (restore = true) => {
     if (closed) return;
     closed = true;
+    clearTimeout(arm);
     document.removeEventListener('pointerdown', outside, true);
     document.removeEventListener('keydown', keys, true);
     removeEventListener('resize', reflow);
@@ -62,7 +64,7 @@ export const popover = (anchor, content, { label = '', menu = false, onClose = n
     }
   };
   const reflow = () => place(el, anchor);
-  setTimeout(() => document.addEventListener('pointerdown', outside, true), 0);
+  arm = setTimeout(() => document.addEventListener('pointerdown', outside, true), 0);
   document.addEventListener('keydown', keys, true);
   addEventListener('resize', reflow);
   el.addEventListener('dismiss', () => close(false));

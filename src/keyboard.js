@@ -5,6 +5,7 @@ import { runHistory, scaleKeys, nudgeKeys } from './actions/adjust.js';
 import { setLocked } from './actions/colour.js';
 import { reharvestMany, removeTiles } from './actions/records.js';
 import { openExport } from './views/export-sheet.js';
+import { openLinks } from './views/links-lazy.js';
 import { openShortcuts } from './views/shortcuts.js';
 
 const typing = () => {
@@ -35,6 +36,7 @@ const handlers = {
   '/': () => focusSearch(),
   '?': () => openShortcuts(),
   e: () => state.records.size && openExport(),
+  l: () => state.records.size && openLinks(),
   k: () => {
     const recs = selectedRecs().filter((r) => r.hasImage);
     if (recs.length) setLocked(recs.map((r) => r.key), !recs.every((r) => r.locked));

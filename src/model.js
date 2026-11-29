@@ -158,6 +158,22 @@ export const visibleKeys = () => {
 
 export const selectedRecs = () => [...state.sel].map((k) => state.records.get(k)).filter(Boolean);
 
+export const linkKeys = (which) => {
+  if (which === 'visible') return visibleKeys();
+  const keys = which === 'selection' ? [...state.sel].filter((k) => state.records.has(k)) : [...state.records.keys()];
+  return keys.sort((a, b) => state.records.get(a).name.localeCompare(state.records.get(b).name) || (a < b ? -1 : 1));
+};
+
+export const linkRows = (keys) =>
+  keys
+    .map((key) => {
+      const rec = state.records.get(key);
+      if (!rec) return null;
+      const item = state.items.get(key) || {};
+      return { key, name: rec.name, url: item.url || '', group: rec.groupId || '', status: rec.status, source: item.source ? { type: item.source.type, href: item.source.href || '' } : null };
+    })
+    .filter(Boolean);
+
 export const defaultScale = (target) => (target === 'v4' ? 124 / 192 : 92 / 128);
 
 export const sharedValue = (recs, read) => {

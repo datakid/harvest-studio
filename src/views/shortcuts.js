@@ -19,6 +19,7 @@ const ROWS = () => [
   ['scUndo', [mod, 'Z']],
   ['scRedo', [mod, 'Shift', 'Z']],
   ['scExport', ['E']],
+  ['linksTitle', ['L']],
   ['scHelp', ['?']]
 ];
 

@@ -65,31 +65,51 @@ const parseAttrs = (src) => {
   return attrs;
 };
 
-export const readLinks = (html) => {
-  const clean = String(html).replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|template|noscript)\b[\s\S]*?<\/\1\s*>/gi, '');
-  const links = [];
-  const re = /<link\b((?:[^>"']|"[^"]*"|'[^']*')*)>/gi;
-  let m;
-  while ((m = re.exec(clean))) {
-    const a = parseAttrs(m[1]);
-    if (!a.href || !a.href.trim()) continue;
-    links.push({
-      rel: (a.rel || '').toLowerCase().split(/\s+/).filter(Boolean),
-      href: a.href.trim(),
-      sizes: a.sizes || '',
-      type: (a.type || '').toLowerCase()
-    });
+const OPAQUE = new Set(['script', 'style', 'template', 'noscript', 'textarea', 'title']);
+const TAG = /<([a-z][a-z0-9:-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>/iy;
+const CLOSERS = Object.fromEntries([...OPAQUE].map((name) => [name, new RegExp('</' + name + '\\s*>', 'gi')]));
+
+export const scanTags = (html, names) => {
+  const src = String(html);
+  const found = [];
+  let i = 0;
+  while (i < src.length) {
+    const lt = src.indexOf('<', i);
+    if (lt < 0) break;
+    if (src.startsWith('<!--', lt)) {
+      const end = src.indexOf('-->', lt + 4);
+      i = end < 0 ? src.length : end + 3;
+      continue;
+    }
+    TAG.lastIndex = lt;
+    const m = TAG.exec(src);
+    if (!m) {
+      i = lt + 1;
+      continue;
+    }
+    const name = m[1].toLowerCase();
+    i = TAG.lastIndex;
+    if (names.includes(name)) found.push(m[2]);
+    if (OPAQUE.has(name)) {
+      const closer = CLOSERS[name];
+      closer.lastIndex = i;
+      i = closer.exec(src) ? closer.lastIndex : src.length;
+    }
   }
-  return links;
+  return found;
 };
 
+export const readLinks = (html) =>
+  scanTags(html, ['link']).flatMap((tag) => {
+    const a = parseAttrs(tag);
+    if (!a.href || !a.href.trim()) return [];
+    return [{ rel: (a.rel || '').toLowerCase().split(/\s+/).filter(Boolean), href: a.href.trim(), sizes: a.sizes || '', type: (a.type || '').toLowerCase() }];
+  });
+
 export const readMetas = (html) => {
-  const clean = String(html).replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|template|noscript)\b[\s\S]*?<\/\1\s*>/gi, '');
   const metas = {};
-  const re = /<meta\b((?:[^>"']|"[^"]*"|'[^']*')*)>/gi;
-  let m;
-  while ((m = re.exec(clean))) {
-    const a = parseAttrs(m[1]);
+  for (const tag of scanTags(html, ['meta'])) {
+    const a = parseAttrs(tag);
     const key = (a.name || a.property || '').toLowerCase();
     if (key && a.content && a.content.trim() && !(key in metas)) metas[key] = a.content.trim();
   }
@@ -97,9 +117,9 @@ export const readMetas = (html) => {
 };
 
 export const readBaseHref = (html, pageUrl) => {
-  const m = /<base\b((?:[^>"']|"[^"]*"|'[^']*')*)>/i.exec(String(html).replace(/<!--[\s\S]*?-->/g, ''));
-  if (!m) return pageUrl;
-  const a = parseAttrs(m[1]);
+  const [tag] = scanTags(html, ['base']);
+  if (tag === undefined) return pageUrl;
+  const a = parseAttrs(tag);
   return a.href ? resolveHref(a.href, pageUrl) || pageUrl : pageUrl;
 };
 

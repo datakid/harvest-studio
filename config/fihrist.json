@@ -1,8 +1,8 @@
 {
   "$schema": "./fihrist.schema.json",
   "format": "fihrist/5",
-  "revision": 13,
-  "updated": "2026-11-29",
+  "revision": 14,
+  "updated": "2026-12-10",
   "groups": [
     { "id": "core", "ar": "الأساسية", "en": "Core", "icon": "layers" },
     { "id": "tools", "ar": "الأدوات", "en": "Tools", "icon": "calc" },
@@ -82,9 +82,14 @@
         { "id": "mizan", "ar": "ميزان", "en": "Mizan", "url": "https://m-izan.vercel.app/" },
         { "id": "qisma", "ar": "قسمة", "en": "Qisma", "aliases": ["shareholders"], "url": "https://shareholders-coral.vercel.app/" }
       ] },
-    { "id": "solver", "group": "tools", "pigment": "indigo", "url": "https://solver-clone.vercel.app/", "since": "2026-09-26",
+    { "id": "solver", "group": "tools", "pigment": "indigo", "since": "2026-09-26",
       "ar": "حل المعادلات", "en": "Solver", "dar": "حل المعادلات والمسائل الحسابية", "den": "Equation solver",
-      "aliases": ["hal el-moadalat", "solver", "equations", "moadla"] },
+      "aliases": ["hal el-moadalat", "solver", "equations", "moadla"], "def": 0,
+      "variants": [
+        { "id": "main", "ar": "بيرفكت سيل", "en": "Perfect Cell", "aliases": ["perfect cell", "perfectcell", "cell", "main"], "url": "https://perfect-cell-tau.vercel.app/" },
+        { "id": "alt", "ar": "نادير", "en": "Nadir", "aliases": ["nadir", "alt"], "url": "https://solver-clone.vercel.app/" },
+        { "id": "icleaner-lite", "ar": "منظّف خفيف", "en": "iCleaner Lite", "aliases": ["icleaner lite", "cleaner lite", "lite", "monazef khafif"], "url": "https://icleaner-lite.vercel.app/" }
+      ] },
     { "id": "pattern-recognition", "group": "tools", "pigment": "verdigris", "since": "2026-10-06",
       "ar": "التعرف على أنماط النصوص", "en": "Text Pattern Recognition", "dar": "كشف الصور والنصوص المولّدة وتحليل الأنماط", "den": "Provenance and pattern analysis, on-device",
       "aliases": ["taaruf anmat", "pattern recognition", "text pattern", "pattern", "انماط", "أنماط"], "def": 0,

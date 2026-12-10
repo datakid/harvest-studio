@@ -17,7 +17,7 @@ for (const [key, v] of Object.entries(extras)) keyByHost.set(new URL(typeof v ==
 const expected = buildTargets(catalogue).length + Object.keys(extras).length;
 
 const HANG = 'protocols';
-const BAD = 'solver';
+const BAD = 'solver--alt';
 const SLOW = 'survival-mirror';
 const delay = (ms) => new Promise((r) => setTimeout(r, ms));
 const crcTable = Array.from({ length: 256 }, (_, n) => {

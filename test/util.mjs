@@ -8,7 +8,7 @@ export const here = path.dirname(fileURLToPath(import.meta.url));
 export const studioDir = path.resolve(here, '..');
 export const fixturesDir = path.join(here, 'fixtures');
 
-export const AWAITING_ICONS = ['dafter--materia', 'quoin--seam', 'store', 'typing--tarq'];
+export const AWAITING_ICONS = ['dafter--materia', 'quoin--seam', 'solver--main', 'store', 'typing--tarq'];
 
 export const fixtureTargets = async () => {
   const names = (await fs.readdir(fixturesDir)).filter((f) => f.endsWith('.png')).sort();

@@ -69,7 +69,14 @@
           ],
           "defaultVariant": 0
         },
-        { "id": "solver", "title": { "ar": "حل المعادلات", "en": "Solver" }, "url": "https://solver-clone.vercel.app/", "icon": "fa-square-root-variable", "gradient": ["#4f7fd9", "#a5c4ff", "#1e3a7a"], "isNew": true, "since": "2026-09-26" },
+        {
+          "id": "solver", "title": { "ar": "حل المعادلات", "en": "Solver" }, "icon": "fa-square-root-variable", "gradient": ["#4f7fd9", "#a5c4ff", "#1e3a7a"], "isNew": true, "since": "2026-09-26",
+          "variants": [
+            { "id": "main", "label": { "ar": "بيرفكت سيل", "en": "Perfect Cell" }, "url": "https://perfect-cell-tau.vercel.app/", "icon": "fa-square-root-variable" },
+            { "id": "alt", "label": { "ar": "نادير", "en": "Nadir" }, "url": "https://solver-clone.vercel.app/", "icon": "fa-equals" }
+          ],
+          "defaultVariant": 0
+        },
         {
           "id": "plan-maker", "title": { "ar": "الخطة", "en": "Planner" }, "icon": "fa-calendar-days", "gradient": ["#9c6fa8", "#e5c3ef", "#5b2f66"], "isNew": true, "since": "2026-08-30",
           "variants": [

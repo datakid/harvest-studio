@@ -21,7 +21,7 @@ await check('S1 an empty query keeps every tile and a query with no match keeps 
 
 await check('S2 the app name wins, whole or by prefix, and ranks above weaker matches', () => {
   assert.equal(top(en, 'harvest studio', 1)[0], 'harvest-studio');
-  assert.equal(top(en, 'solver', 1)[0], 'solver');
+  assert.ok(top(en, 'solver', 1)[0].startsWith('solver--'));
   assert.equal(top(en, 'harv', 1)[0], 'harvest-studio');
 });
 

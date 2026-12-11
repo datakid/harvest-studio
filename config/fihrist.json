@@ -1,8 +1,8 @@
 {
   "$schema": "./fihrist.schema.json",
   "format": "fihrist/5",
-  "revision": 15,
-  "updated": "2026-12-10",
+  "revision": 16,
+  "updated": "2026-12-11",
   "groups": [
     { "id": "core", "ar": "الأساسية", "en": "Core", "icon": "layers" },
     { "id": "tools", "ar": "الأدوات", "en": "Tools", "icon": "calc" },
@@ -95,7 +95,7 @@
       "variants": [
         { "id": "lens", "ar": "فحص الأصالة", "en": "Veritas Lens", "aliases": ["fahs el-asala", "asala", "ai detector", "authenticity", "c2pa", "forensics", "كشف", "ذكاء اصطناعي", "تزييف"], "url": "https://pattern-recognition-sooty.vercel.app/" },
         { "id": "alt", "ar": "منظّف", "en": "iCleaner", "aliases": ["cleaner", "monazef"], "url": "https://icleaner-woad.vercel.app/" },
-        { "id": "lite", "ar": "منظّف خفيف", "en": "iCleaner Lite", "aliases": ["icleaner lite", "cleaner lite", "lite", "khafif", "monazef khafif"], "url": "https://icleaner-lite.vercel.app/" }
+        { "id": "lite", "ar": "منظّف مبسّط", "en": "iCleaner Lite", "aliases": ["icleaner lite", "cleaner lite", "lite", "khafif", "monazef khafif", "خفيف", "مبسط", "سريع"], "url": "https://icleaner-lite.vercel.app/" }
       ] },
     { "id": "plan-maker", "group": "tools", "pigment": "tyrian", "since": "2026-08-30",
       "ar": "الخطة", "en": "Planner", "dar": "توليد خطة مرور دورية", "den": "Recurring visit schedule",
@@ -105,11 +105,11 @@
         { "id": "alt", "ar": "كودنس", "en": "Codence", "aliases": ["cadence", "alt"], "url": "https://alt-plan-maker.vercel.app/" }
       ] },
     { "id": "mishwar", "group": "tools", "pigment": "tyrian", "since": "2026-11-29",
-      "ar": "مشوار", "en": "Mishwar", "dar": "توليد خطة مرور سريعة", "den": "Quick visit schedule",
-      "aliases": ["mishwar", "mashwar", "rushed", "quick plan", "express", "sare3", "saree3", "سريعة"], "def": 0,
+      "ar": "صانع الخطة المبسّط", "en": "Plan Maker Lite", "dar": "توليد خطة مرور سريعة", "den": "Quick visit schedule",
+      "aliases": ["mishwar", "mashwar", "plan maker lite", "planmaker lite", "rushed", "quick plan", "express", "sare3", "saree3", "سريعة", "مشوار"], "def": 0,
       "variants": [
         { "id": "main", "ar": "الخطة السريعة", "en": "Rushed Plan", "aliases": ["rushed plan", "quick", "main"], "url": "https://rushed-plan.vercel.app/" },
-        { "id": "lite", "ar": "خفيف", "en": "Lite", "aliases": ["light", "khafif", "rushed plan lite"], "url": "https://rushed-plan-lite.vercel.app/" }
+        { "id": "lite", "ar": "مبسّط", "en": "Lite", "aliases": ["light", "khafif", "rushed plan lite", "مبسط", "سريع", "خفيف"], "url": "https://rushed-plan-lite.vercel.app/" }
       ] },
     { "id": "criteria-builder", "group": "tools", "pigment": "madder", "since": "2026-09-26",
       "ar": "بناء المعايير", "en": "Criteria Builder", "dar": "بناء معايير التقييم والترتيب", "den": "Scoring and ranking criteria",
@@ -127,17 +127,17 @@
       "aliases": ["harvest", "harvest studio", "alhasad", "hasad", "favicon", "favicons", "icons", "icon", "ayqunat", "ayqonat", "الحصاد", "حصاد", "ايقونات", "أيقونات", "ايقونة"] },
 
     { "id": "power-query-manager", "group": "tools", "pigment": "lapis", "since": "2026-11-09",
-      "ar": "مدير Power Query", "en": "Power Query Manager", "dar": "عارض ومدير Power Query", "den": "Power Query viewer and manager",
-      "aliases": ["pq", "power query", "powerquery", "queries", "m language", "باور كويري", "استعلامات"], "def": 0,
+      "ar": "أدوات إكسل", "en": "Excel Tools", "dar": "عارض ومدير Power Query", "den": "Power Query viewer and manager",
+      "aliases": ["pq", "power query", "powerquery", "power query manager", "excel tools", "quoin", "queries", "m language", "باور كويري", "استعلامات", "أدوات إكسل", "ادوات اكسل", "كوين"], "def": 0,
       "variants": [
-        { "id": "main", "ar": "الرئيسي", "en": "Main", "url": "https://power-query-manager.vercel.app/" },
+        { "id": "main", "ar": "كوين", "en": "Quoin", "aliases": ["quoin", "power query manager", "main", "كوين", "الرئيسي"], "url": "https://power-query-manager.vercel.app/" },
         { "id": "seam", "ar": "سيم", "en": "Seam", "dar": "إصلاح ملفات وورد وإكسل وباوربوينت التالفة", "den": "Repair damaged Word, Excel and PowerPoint files", "aliases": ["seam", "repair", "fix", "damaged", "corrupt", "corrupted", "office", "excel", "word", "powerpoint", "ismalah", "islah", "إصلاح", "اصلاح", "تالف", "تالفة", "ملف تالف", "أوفيس", "اكسل", "إكسل"], "url": "https://seam-1esq.vercel.app/" }
       ] },
     { "id": "randomizer", "group": "tools", "pigment": "malachite", "since": "2026-11-16",
       "ar": "مولد ارقام عشوائية", "en": "Randomizer", "dar": "كلمات مرور وجداول واختيار ونرد وأرقام عشوائية", "den": "Passwords, tables, picks, dice and random numbers",
       "aliases": ["random", "randomizer", "random numbers", "random number generator", "generator", "password", "passwords", "dice", "roll", "pick", "muwallid", "mowalled", "moulid arqam", "arqam ashwaeya", "عشوائي", "عشوائية", "ارقام عشوائية", "أرقام عشوائية", "مولد", "مولد أرقام", "كلمة مرور", "نرد"], "def": 0,
       "variants": [
-        { "id": "lite", "ar": "خفيف", "en": "Lite", "aliases": ["lite", "light", "khafif", "خفيف"], "url": "https://randomizer-lite.vercel.app/#number" },
+        { "id": "lite", "ar": "مبسّط", "en": "Lite", "aliases": ["lite", "light", "khafif", "خفيف", "مبسط", "سريع"], "url": "https://randomizer-lite.vercel.app/#number" },
         { "id": "full", "ar": "الكامل", "en": "Full", "aliases": ["kamel", "complete"], "url": "https://randomizer-tawny-mu.vercel.app/" }
       ] },
     { "id": "typing-practice", "group": "practice", "pigment": "orpiment", "url": "https://typing-practice-wine-eta.vercel.app/", "since": "2026-10-17",
@@ -150,7 +150,7 @@
       "ar": "زمن رد الفعل", "en": "Reaction Time", "dar": "تدريب على زمن رد الفعل وتوقيت الإدخال", "den": "Reaction time and input timing practice",
       "aliases": ["lull", "reflex", "reflexes", "input timing", "رد الفعل", "ردة الفعل", "زمن الاستجابة"], "def": 0,
       "variants": [
-        { "id": "lite", "ar": "خفيف", "en": "Lite", "aliases": ["lite", "light", "khafif", "خفيف"], "url": "https://reaction-time-lite.vercel.app/" },
+        { "id": "lite", "ar": "مبسّط", "en": "Lite", "aliases": ["lite", "light", "khafif", "خفيف", "مبسط", "سريع"], "url": "https://reaction-time-lite.vercel.app/" },
         { "id": "full", "ar": "الكامل", "en": "Full", "aliases": ["kamel", "complete"], "url": "https://reaction-time-lovat-mu.vercel.app/" }
       ] },
     { "id": "to-do", "group": "experimental", "pigment": "malachite", "url": "https://to-do-cyan-theta.vercel.app/", "since": "2026-08-11",

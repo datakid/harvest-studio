@@ -24,11 +24,11 @@ await check('a Fihrist file is recognised and turned into one target per site', 
   assert.ok(scan.targets.some((t) => t.closed));
 });
 
-await check('the Planner holds Plan Maker and Codence, and Mishwar is its own card with Rushed Plan first', () => {
+await check('the Planner holds Plan Maker and Codence, and Plan Maker Lite is its own card with Rushed Plan first', () => {
   const tools = Object.fromEntries(fihrist.tools.map((t) => [t.id, t]));
   assert.deepEqual(tools['plan-maker'].variants.map((v) => [v.id, v.en, v.url]), [['full', 'Plan Maker', 'https://plan-maker-tan.vercel.app/'], ['alt', 'Codence', 'https://alt-plan-maker.vercel.app/']]);
   assert.deepEqual(tools.mishwar.variants.map((v) => [v.id, v.en, v.url]), [['main', 'Rushed Plan', 'https://rushed-plan.vercel.app/'], ['lite', 'Lite', 'https://rushed-plan-lite.vercel.app/']]);
-  assert.equal(tools.mishwar.en, 'Mishwar');
+  assert.equal(tools.mishwar.en, 'Plan Maker Lite');
   assert.equal(tools.mishwar.def, 0);
   assert.equal(tools['plan-maker'].def, 0);
   assert.equal(tools.mishwar.group, tools['plan-maker'].group);

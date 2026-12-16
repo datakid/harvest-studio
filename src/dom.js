@@ -104,6 +104,13 @@ export const ICONS = {
   tag: 'M3 12V4h8l10 10-8 8zM7.5 8h.01',
   box: 'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10',
   link: 'M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1',
-  external: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6'
+  external: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',
+  code: 'M9 3H7Q5 3 5 6v3q0 3-3 3 3 0 3 3v3q0 3 2 3h2m6-18h2q2 0 2 3v3q0 3 3 3-3 0-3 3v3q0 3-2 3h-2',
+  pen: 'M12 20l-9 1 1-9L15 3l6 6zM4 20l6-6M12 12a1.6 1.6 0 1 0 .01.01M12 6l6 6',
+  clipboard: 'M9 5H6q-2 0-2 2v13q0 2 2 2h12q2 0 2-2V7q0-2-2-2h-3M10 2h4q1 0 1 1v3H9V3q0-1 1-1',
+  arrow: 'M4 12h16m-6-6 6 6-6 6',
+  layers: 'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+  book: 'M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15',
+  both: 'M15 10a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0M22 14a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0'
 };
 export const icon = (name, opts) => svg(ICONS[name], opts);

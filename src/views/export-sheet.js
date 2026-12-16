@@ -9,6 +9,7 @@ import { colourField, toggle } from '../ui/controls.js';
 import { imaged, similarNow, visibleKeys } from '../model.js';
 import { runBuild } from '../actions/export.js';
 import { openPolish } from './polish.js';
+import { sizePresets } from './size-presets.js';
 
 const scopeKeys = (which) => {
   const withImage = (keys) => keys.filter((k) => (state.records.get(k) || {}).hasImage);
@@ -160,11 +161,12 @@ const openSheet = (preset) => {
         const fmt = ['png', 'webp', 'avif', 'jxl', 'ico', 'svg'];
         const vectors = keys.filter((k) => { const r = state.records.get(k); return r && r.trace && r.trace.accepted; }).length;
         const readout = h('output', { class: 'adj-out', for: 'cu-q' }, String(opts.quality));
+        const presets = sizePresets(opts);
         swap('custom', ...kids(
           h('div', { class: 'label' }, t('formats')),
           h('div', { class: 'checks' }, fmt.map((f) => h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: opts.formats.has(f), onChange: (e) => { if (e.target.checked) opts.formats.add(f); else opts.formats.delete(f); } }), f.toUpperCase()))),
           h('p', { class: 'hint-text', id: 'cu-svg-note' }, t('svgNoteTip', { n: vectors, total: keys.length })),
-          h('div', { class: 'field' }, h('label', { for: 'cu-sizes' }, t('sizes')), h('input', { id: 'cu-sizes', type: 'text', value: opts.sizes, inputmode: 'numeric', onInput: (e) => { opts.sizes = e.target.value; } })),
+          h('div', { class: 'field' }, h('label', { for: 'cu-sizes' }, t('sizes')), presets, h('input', { id: 'cu-sizes', type: 'text', value: opts.sizes, inputmode: 'numeric', onInput: (e) => { opts.sizes = e.target.value; presets.sync(); } })),
           h('div', { class: 'range adj-row' }, h('label', { class: 'label', for: 'cu-q' }, t('quality')), h('div', { class: 'adj-ctl' }, h('input', { id: 'cu-q', type: 'range', min: 40, max: 100, value: opts.quality, onInput: (e) => { opts.quality = Number(e.target.value); readout.textContent = String(opts.quality); } }), readout)),
           toggle({ id: 'cu-lossless', label: t('lossless'), checked: opts.lossless, onChange: (on) => { opts.lossless = on; } }),
           h('div', { class: 'actions-end' }, downloadButton(t('downloadZip'), async () => {

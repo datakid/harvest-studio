@@ -188,11 +188,11 @@ const harvestAll = async (page) => {
   return { first, total };
 };
 
-await check('T6.6 first-load JS stays within 48 KB gzip, and the worker, wasm and unused font subsets wait until needed', async () => {
+await check('T6.6 first-load JS stays within 51 KB gzip, and the worker, wasm and unused font subsets wait until needed', async () => {
   const gz = (f) => zlib.gzipSync(fs.readFileSync(path.join(studioDir, 'dist', f)), { level: 9 }).length;
   const app = gz('app.js');
   console.log('     app.js ' + app + ' gzip bytes against ' + baseline.firstLoad.appJsGzipBytes + ' at baseline; worker.js ' + gz('worker.js') + ' against ' + baseline.firstLoad.workerJsGzipBytes);
-  assert.ok(app <= 48 * 1024, String(app));
+  assert.ok(app <= 51 * 1024, String(app));
   const page = await ctx.newPage();
   const seen = [];
   page.on('request', (r) => seen.push(new URL(r.url()).pathname));

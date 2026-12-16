@@ -26,6 +26,7 @@ import {
   DEFAULT_CELL
 } from '../core/index.js';
 import { cacheGet, cachePut, cacheTouch, cacheFresh } from './cache.js';
+import { siteMark } from './site-marks.js';
 
 const FETCH_TIMEOUT = 20000;
 let wasmBase = './wasm/';
@@ -126,11 +127,12 @@ const makeIo = () => ({
   },
   readLocal: async () => null,
   readKnown: async (key, url) => {
-    const base = wasmBase.replace(/wasm\/$/, '') + 'known/';
+    const root = wasmBase.replace(/wasm\/$/, '');
+    const base = root + 'known/';
     knownIndex ||= fetch(base + 'index.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
     knownUrls ||= fetch(base + 'urls.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
     const file = (await knownIndex)[key] || (url && (await knownUrls)[urlIdentity(url)]);
-    if (!file) return null;
+    if (!file) return url && !settings.proxyUrl ? siteMark(url, root) : null;
     const res = await fetch(base + file);
     return res.ok ? { bytes: new Uint8Array(await res.arrayBuffer()), file: 'known/' + file } : null;
   },

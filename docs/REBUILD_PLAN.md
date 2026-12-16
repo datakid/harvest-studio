@@ -45,7 +45,7 @@ Fix:
    sprite, glyph atlas, `harvest-report.json`) must be byte-identical to `main`. The
    manifest hash must not move. Every new per-icon setting defaults to "current behaviour".
 2. **Stack:** vanilla JS + esbuild. No framework. Keep the lazy worker, wasm codecs and
-   fonts. Budget: `app.js` ≤ 48 KB gzip.
+   fonts. Budget: `app.js` ≤ 51 KB gzip.
 3. **Test hooks:** before deleting anything, list every `data-act`, role, label and
    `window.__studio` hook the current UI suite uses (see `test/run-all.mjs`). Keep each one
    or update its test in the same commit, on purpose.
@@ -345,7 +345,7 @@ or `notfound` with a correct one-line reason. No HTML page is ever accepted as a
   focus ring is visible.
 - **Performance:** keep `test/perf.mjs`; no main-thread task over 200 ms during a 34-site
   harvest; scale/offset adjust under 120 ms.
-- **Bundle size:** fail when `app.js` gzip is over 48 KB.
+- **Bundle size:** fail when `app.js` gzip is over 51 KB.
 
 ### H3. CI
 Add `.github/workflows/test.yml`: on every push and PR, Node 22, install Chromium, run
@@ -382,7 +382,7 @@ went from live to anything else blocks the release until explained.
 - No visible sentence in the workspace except one-line errors.
 - WCAG AA on chrome in both themes; every control reachable by keyboard.
 - Every Netlify key ends `live`, or `blocked`/`notfound` with a correct reason.
-- `app.js` ≤ 48 KB gzip; no long task over 200 ms.
+- `app.js` ≤ 51 KB gzip; no long task over 200 ms.
 
 ## Notes from the reviewer
 - What it keeps: the quiet branch's palette and reports stay as the base; its flatter

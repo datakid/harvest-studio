@@ -50,8 +50,8 @@ const common = {
   logLevel: 'warning'
 };
 
-await build({ ...common, external: ['node:*', '/search.js', '/palette.js', '/ar.js', '/links-ui.js'], entryPoints: { app: path.join(root, 'src/main.js'), worker: path.join(root, 'src/worker.js') }, outdir: dist });
-await build({ ...common, external: ['node:*', '/app.js'], entryPoints: { search: path.join(root, 'src/search.js'), palette: path.join(root, 'src/palette.js'), ar: path.join(root, 'src/i18n-ar.js'), 'links-ui': path.join(root, 'src/links-ui.js') }, outdir: dist });
+await build({ ...common, external: ['node:*', '/search.js', '/palette.js', '/ar.js', '/links-ui.js', '/studio-tools.js'], entryPoints: { app: path.join(root, 'src/main.js'), worker: path.join(root, 'src/worker.js') }, outdir: dist });
+await build({ ...common, external: ['node:*', '/app.js'], entryPoints: { search: path.join(root, 'src/search.js'), palette: path.join(root, 'src/palette.js'), ar: path.join(root, 'src/i18n-ar.js'), 'links-ui': path.join(root, 'src/links-ui.js'), 'studio-tools': path.join(root, 'src/studio-tools.js') }, outdir: dist });
 
 const { WASM_FILES } = await import('../core/runtime.js');
 for (const [id, spec] of Object.entries(WASM_FILES)) await fs.copyFile(coreRequire.resolve(spec), path.join(dist, 'wasm', id + '.wasm'));
@@ -78,6 +78,8 @@ for (const t of mergeTargets(buildTargets(shipped), extrasToTargets(shippedExtra
   if (id && knownIndex[t.key]) knownByUrl[id] = knownIndex[t.key];
 }
 await fs.writeFile(path.join(dist, 'known', 'urls.json'), JSON.stringify(knownByUrl));
+await fs.mkdir(path.join(dist, 'marks'), { recursive: true });
+for (const f of await fs.readdir(path.join(root, 'config', 'marks'))) await fs.copyFile(path.join(root, 'config', 'marks', f), path.join(dist, 'marks', f));
 await fs.copyFile(path.join(root, 'config', 'catalogue.json'), path.join(dist, 'catalogue.json'));
 await fs.copyFile(path.join(root, 'config', 'fihrist.json'), path.join(dist, 'fihrist.json'));
 await fs.copyFile(path.join(root, 'config', 'extras.json'), path.join(dist, 'extras.json'));
@@ -85,7 +87,7 @@ await fs.copyFile(path.join(root, 'config', 'source-pins.json'), path.join(dist,
 await writeKnownHosts(root);
 
 let css = '';
-for (const name of ['ui/fonts.css', 'ui/tokens.css', 'ui/components.css', 'ui/controls.css', 'views/views.css']) css += (await fs.readFile(path.join(root, 'src', name), 'utf8')) + '\n';
+for (const name of ['ui/fonts.css', 'ui/tokens.css', 'ui/components.css', 'ui/controls.css', 'views/views.css', 'views/home.css']) css += (await fs.readFile(path.join(root, 'src', name), 'utf8')) + '\n';
 await fs.writeFile(path.join(dist, 'app.css'), css);
 await fs.copyFile(path.join(root, 'src/index.html'), path.join(dist, 'index.html'));
 for (const f of await fs.readdir(path.join(root, 'public'))) {

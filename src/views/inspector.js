@@ -7,6 +7,7 @@ import { retryLive } from '../actions/records.js';
 import { clearSelection } from '../actions/select.js';
 import { lookPanel, adjustSection, previews } from './look.js';
 import { sourcePanel } from './source.js';
+import { quickEdit } from './quick-edit.js';
 import { appPanel } from './app-tab.js';
 
 const TABS = [
@@ -91,7 +92,7 @@ const build = (el) => {
   if (!TABS.some(([id]) => id === ui.tab)) ui.tab = 'look';
   const tabs = TABS.map(([id, label]) => [id, label]);
   const render = TABS.find(([id]) => id === ui.tab)[2];
-  el.replaceChildren(...kids(head(recs), recs.length === 1 ? warnings(recs[0]) : null, tabBar(tabs), render(recs)));
+  el.replaceChildren(...kids(head(recs), quickEdit(recs), recs.length === 1 ? warnings(recs[0]) : null, tabBar(tabs), render(recs)));
 };
 
 export const renderInspector = () => {

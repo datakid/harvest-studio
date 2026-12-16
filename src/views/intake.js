@@ -1,14 +1,15 @@
 import { state, prefs, save, on, emit } from '../store.js';
 import { h, icon, kids } from '../dom.js';
 import { t, getLang } from '../i18n.js';
-import { rescan, pendingCount } from '../inputs.js';
+import { rescan } from '../inputs.js';
 import { seg } from '../ui/seg.js';
 import { info } from '../ui/controls.js';
 import { popover } from '../ui/popover.js';
-import { addFiles, harvestSets, openManifest, startHarvest, baseOf } from '../actions/harvest.js';
+import { addFiles, openManifest, startHarvest, baseOf } from '../actions/harvest.js';
 import { openProject } from '../actions/project.js';
 import { removeProject, listProjects } from '../projects.js';
 import { openSettings } from './settings-sheet.js';
+import { composer, starter, fan, refreshHome } from './home.js';
 
 export const langOf = (json) => json.lang || getLang();
 
@@ -140,23 +141,7 @@ const recents = () => {
   );
 };
 
-const label = () => {
-  const n = pendingCount(state.pending);
-  return n === 0 ? t('harvest') : t('harvestN', { n });
-};
-
-const setButtons = () => {
-  const out = [];
-  if (state.catalogue) out.push(h('button', { class: 'btn pill', id: 'harvest-catalogue', type: 'button', onClick: () => harvestSets('launcher') }, t('setLauncher', { n: state.catalogue.count })));
-  if (state.fihrist) out.push(h('button', { class: 'btn pill', id: 'harvest-fihrist', type: 'button', onClick: () => harvestSets('fihrist') }, t('setFihrist', { n: state.fihrist.count })));
-  if (state.catalogue && state.fihrist) out.push(h('button', { class: 'btn pill', id: 'harvest-both', type: 'button', onClick: () => harvestSets('both') }, t('setBoth', { n: state.catalogue.count + state.fihrist.count })));
-  return out.length ? h('div', { class: 'pills' }, out) : null;
-};
-
-export const refreshHarvestLabel = () => {
-  const go = document.getElementById('go');
-  if (go) go.textContent = label();
-};
+export const refreshHarvestLabel = refreshHome;
 
 const grow = (el) => {
   el.style.blockSize = 'auto';
@@ -192,30 +177,25 @@ export const renderIntake = () => {
   const chips = [...files, ...known.map(([j, i]) => jsonChip(j, i))];
   const col = h(
     'div',
-    { class: 'intake-col' },
-    h('h1', { class: 'hero' }, t('appName')),
-    h(
-      'form',
-      { class: 'intake-field', onSubmit: (e) => { e.preventDefault(); startHarvest(); } },
-      area,
-      h('div', { class: 'intake-actions' }, h('div', { class: 'chips' }, chips), h('button', { class: 'btn primary pill', id: 'go', type: 'submit' }, label()))
-    ),
+    { class: 'intake-col home-col' },
+    fan(),
+    h('div', { class: 'home-title' }, h('h1', { class: 'hero' }, t('homeTitle'), h('span', null, '.')), h('p', null, t('homeLede'))),
+    composer({ area, chips: h('div', { class: 'chips' }, chips) }),
+    starter(),
     h(
       'div',
       { class: 'intake-tools' },
-      setButtons(),
       h('div', { class: 'format-row', id: 'target-pick' }, h('span', { class: 'label' }, t('formatLabel')), seg(t('formatLabel'), [['v3', t('targetV3')], ['v4', t('targetV4')]], prefs.target, (v) => { prefs.target = v; save(); emit('main'); }), info(prefs.target === 'v4' ? t('targetV4Tip') : t('targetV3Tip')))
     ),
     h('input', { id: 'pick-files', type: 'file', multiple: true, accept: 'image/*,.ico,.svg,.json,application/json', class: 'sr', tabindex: -1, 'aria-label': t('addFiles'), onChange: (e) => { addFiles([...e.target.files]); e.target.value = ''; } }),
     h('input', { id: 'pick-folder', type: 'file', webkitdirectory: true, class: 'sr', tabindex: -1, 'aria-label': t('addFolder'), onChange: (e) => { addFiles([...e.target.files]); e.target.value = ''; } }),
-    h('div', { class: 'intake-pick row' }, h('button', { class: 'btn quiet small', type: 'button', onClick: () => document.getElementById('pick-files').click() }, icon('image', { size: 16 }), t('addFiles')), h('button', { class: 'btn quiet small', type: 'button', onClick: () => document.getElementById('pick-folder').click() }, icon('folder', { size: 16 }), t('addFolder'))),
     manifestPanel(),
     generic.map(([j, i]) => scanPanel(j, i)),
     state.error ? h('div', { class: 'note bad', role: 'alert' }, h('span', null, state.error), state.errorProxy ? h('button', { class: 'btn small', id: 'set-proxy', type: 'button', onClick: openSettings }, t('setProxy')) : null) : null,
     recents()
   );
   setTimeout(() => grow(area), 0);
-  return h('section', { class: 'intake' }, col);
+  return h('section', { class: 'intake home', 'aria-label': t('appName') }, col);
 };
 
 on('intake-refresh', refreshHarvestLabel);

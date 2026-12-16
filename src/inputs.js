@@ -56,7 +56,7 @@ export const rescan = (json, fields, lang = 'en') => {
 export const buildTargets = async (pending) => {
   const items = [];
   for (const { url } of parseUrls(pending.urlText)) items.push({ key: hostKey(url), url, name: hostKey(url) });
-  for (const f of pending.files) items.push({ key: f.name.replace(IMAGE_RE, '') || 'icon', name: f.name.replace(IMAGE_RE, ''), fileName: f.name, bytes: new Uint8Array(await f.arrayBuffer()) });
+  for (const f of pending.files) items.push({ key: f.name.replace(IMAGE_RE, '') || 'icon', name: f.name.replace(IMAGE_RE, ''), fileName: f.name, bytes: new Uint8Array(await f.arrayBuffer()), ...(f.studioSite ? { url: f.studioSite } : {}) });
   for (const j of pending.jsons) for (const t of j.scan.targets) items.push({ ...t });
   return uniqueKeys(items);
 };

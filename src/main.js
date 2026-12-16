@@ -9,6 +9,7 @@ import { installKeyboard } from './keyboard.js';
 import { renderAll, renderMain } from './views/shell.js';
 
 export { kit } from './views/links-kit.js';
+export { studioKit } from './views/studio-kit.js';
 
 for (const type of ['pointerdown', 'keydown', 'dragenter', 'paste']) addEventListener(type, () => client.warm(), { once: true, capture: true });
 

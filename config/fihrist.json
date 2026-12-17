@@ -131,7 +131,7 @@
       "aliases": ["pq", "power query", "powerquery", "power query manager", "excel tools", "quoin", "queries", "m language", "باور كويري", "استعلامات", "أدوات إكسل", "ادوات اكسل", "كوين"], "def": 0,
       "variants": [
         { "id": "main", "ar": "كوين", "en": "Quoin", "aliases": ["quoin", "power query manager", "main", "كوين", "الرئيسي"], "url": "https://power-query-manager.vercel.app/" },
-        { "id": "seam", "ar": "سيم", "en": "Seam", "dar": "إصلاح ملفات وورد وإكسل وباوربوينت التالفة", "den": "Repair damaged Word, Excel and PowerPoint files", "aliases": ["seam", "repair", "fix", "damaged", "corrupt", "corrupted", "office", "excel", "word", "powerpoint", "ismalah", "islah", "إصلاح", "اصلاح", "تالف", "تالفة", "ملف تالف", "أوفيس", "اكسل", "إكسل"], "url": "https://seam-1esq.vercel.app/" }
+        { "id": "seam", "ar": "سيم", "en": "Seam", "dar": "إصلاح ملفات وورد وإكسل وباوربوينت التالفة", "den": "Repair damaged Word, Excel and PowerPoint files", "aliases": ["seam", "repair", "fix", "damaged", "corrupt", "corrupted", "office", "excel", "word", "powerpoint", "ismalah", "islah", "إصلاح", "اصلاح", "تالف", "تالفة", "ملف تالف", "أوفيس", "اكسل", "إكسل"], "url": "https://seam-pink.vercel.app/" }
       ] },
     { "id": "randomizer", "group": "tools", "pigment": "malachite", "since": "2026-11-16",
       "ar": "مولد ارقام عشوائية", "en": "Randomizer", "dar": "كلمات مرور وجداول واختيار ونرد وأرقام عشوائية", "den": "Passwords, tables, picks, dice and random numbers",
@@ -143,7 +143,7 @@
     { "id": "typing-practice", "group": "practice", "pigment": "orpiment", "url": "https://typing-practice-wine-eta.vercel.app/", "since": "2026-10-17",
       "ar": "تمرين الكتابة", "en": "Typing Practice", "dar": "تدريب على الكتابة بلوحة المفاتيح", "den": "Keyboard typing practice",
       "aliases": ["tamreen el-kitaba", "tadreeb", "tadreeb kitaba", "typing", "typing practice", "typing test", "tarq", "keyboard", "kitaba", "تدريب", "تدريب كتابة", "كتابة", "تمرين", "طرق"] },
-    { "id": "platen", "group": "practice", "pigment": "verdigris", "url": "https://platen-2zj1.vercel.app/#/t/python/values-types/assignment/a", "since": "2026-11-09",
+    { "id": "platen", "group": "practice", "pigment": "verdigris", "url": "https://platen-five.vercel.app/", "since": "2026-11-09",
       "ar": "بلاتن", "en": "Platen", "dar": "تدريب على البرمجة", "den": "Coding practice",
       "aliases": ["coding", "programming", "code", "practice", "exercises", "python", "py", "javascript", "js", "typescript", "ts", "java", "c", "cpp", "c++", "csharp", "c#", "go", "golang", "rust", "sql", "bash", "shell", "html", "css", "php", "ruby", "kotlin", "swift", "dart", "lua", "r", "matlab", "scala", "perl", "haskell", "برمجة", "كود", "تمارين", "تدريب", "بايثون", "جافاسكريبت", "جافا", "تايب سكريبت", "سي", "سي شارب", "جو", "راست", "اس كيو ال"] },
     { "id": "reaction-time", "group": "practice", "pigment": "tyrian", "since": "2026-11-09",

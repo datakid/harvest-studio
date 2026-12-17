@@ -243,8 +243,8 @@ await check('W14 search is fuzzy, reads aliases, addresses and colours, and rank
   assert.ok(khargy.some((k) => k.startsWith('ledger-form')), 'khargy ' + JSON.stringify(khargy.slice(0, 8)));
   const harv = await keys('harv');
   assert.equal(harv[0], 'harvest-studio', 'harv ' + JSON.stringify(harv.slice(0, 5)));
-  const platen = await keys('platen-2zj1');
-  assert.ok(platen.includes('platen'), 'platen-2zj1 ' + JSON.stringify(platen.slice(0, 8)));
+  const platen = await keys('platen-five');
+  assert.ok(platen.includes('platen'), 'platen-five ' + JSON.stringify(platen.slice(0, 8)));
   const arabic = await keys('احمر');
   assert.ok(arabic.length > 0, 'arabic red ' + arabic.length);
   const red = await keys('red');

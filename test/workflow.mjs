@@ -112,17 +112,17 @@ await check('T7.4 the reusable workflow parses and declares its inputs, concurre
   const steps = workflow.jobs.harvest.steps;
   const studio = steps.find((s) => s.with && s.with.repository === 'datakid/harvest-studio');
   assert.equal(studio.with.ref, '${{ inputs.studio-ref }}');
-  assert.match(workflow.on.workflow_call.inputs['studio-ref'].default, /^v\d+\.\d+\.\d+$/);
+  assert.equal(workflow.on.workflow_call.inputs['studio-ref'].default, 'main');
   const text = JSON.stringify(workflow.jobs.harvest.steps.map((s) => s.run || ''));
   for (const piece of ['diff-links.mjs', 'harvest.mjs', '--only', 'should-open', 'workflow.mjs', 'force-with-lease', 'gh pr create', 'gh pr edit']) assert.ok(text.includes(piece), piece);
   assert.ok(steps.some((s) => s.uses && s.uses.startsWith('actions/upload-artifact') && s.if && /always\(\)/.test(s.if)));
 });
 
-await check('T7.4 the caller examples pin a release, pass every input and cover push, dispatch and schedule', () => {
+await check('T7.4 the caller examples point at main, pass every input and cover push, dispatch and schedule', () => {
   for (const [file, set] of [['launcher-icons.yml', 'launcher'], ['fihrist-icons.yml', 'fihrist']]) {
     const caller = YAML.parse(fs.readFileSync(path.join(studioDir, 'docs', 'callers', file), 'utf8'));
     const job = Object.values(caller.jobs)[0];
-    assert.match(job.uses, /^datakid\/harvest-studio\/\.github\/workflows\/harvest-icons\.yml@v\d+\.\d+\.\d+$/);
+    assert.match(job.uses, /^datakid\/harvest-studio\/\.github\/workflows\/harvest-icons\.yml@main$/);
     for (const name of ['set', 'links-path', 'icons-dir', 'base-sha', 'head-sha']) assert.ok(job.with[name], name);
     assert.equal(job.with.set, set);
     assert.deepEqual(job.permissions, { contents: 'write', 'pull-requests': 'write' });

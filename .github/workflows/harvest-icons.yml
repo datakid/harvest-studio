@@ -30,10 +30,10 @@ on:
         required: false
         default: v3
       studio-ref:
-        description: Tag of harvest-studio to run
+        description: Branch or tag of harvest-studio to run
         type: string
         required: false
-        default: v0.2.0
+        default: main
     secrets:
       token:
         description: Optional token used to push and open the pull request, for example a GitHub App token

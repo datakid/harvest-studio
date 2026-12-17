@@ -52,7 +52,8 @@ await check('S5 Arabic matches ignore diacritics, hamza forms and the closing ta
 
 await check('S6 the address finds the app by host, path or fragment of either', () => {
   has(en, 'roi-calc-express', 'roi--express');
-  has(en, 'netlify', 'paper');
+  has(en, 'netlify', 'thread');
+  has(en, 'lawha-umber', 'lawha');
   has(en, 'platen-five', 'platen');
   has(launcher, 'power-query-manager', 'quoin--quoin');
   assert.ok(rank(en, 'vercel').length > 40);

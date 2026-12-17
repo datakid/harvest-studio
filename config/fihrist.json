@@ -195,9 +195,9 @@
       "ar": "المتجر", "en": "Store", "dar": "تنزيل التطبيقات بكل إصداراتها", "den": "App downloads, every version",
       "aliases": ["store", "shelf", "downloads", "releases", "versions", "polars", "polars desktop", "matgar", "tanzeel", "متجر", "تنزيل", "تنزيلات", "إصدارات"] },
 
-    { "id": "paper", "group": "print", "pigment": "bone", "url": "https://el-messiry.netlify.app/",
-      "ar": "ورقة", "en": "Paper", "dar": "جزء من أدوات الطباعة", "den": "Part of the print toolset",
-      "aliases": ["waraqa", "paper", "warqa", "print", "tebaa"] },
+    { "id": "lawha", "group": "print", "pigment": "bone", "url": "https://lawha-umber.vercel.app/",
+      "ar": "لوحة", "en": "Lawha", "dar": "تحويل النص إلى ملفات", "den": "Text to files",
+      "aliases": ["lawha", "lawhah", "louha", "لوحة", "text to files", "convert", "pdf", "docs"] },
     { "id": "thread", "group": "print", "pigment": "madder", "url": "https://willowy-centaur-417620.netlify.app/",
       "ar": "خيط", "en": "Thread", "dar": "جزء من أدوات الطباعة", "den": "Part of the print toolset",
       "aliases": ["khait", "thread", "kheit", "print", "tebaa"] },

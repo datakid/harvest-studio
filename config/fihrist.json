@@ -1,12 +1,14 @@
 {
   "$schema": "./fihrist.schema.json",
   "format": "fihrist/5",
-  "revision": 16,
-  "updated": "2026-12-11",
+  "revision": 20,
+  "updated": "2026-12-24",
   "groups": [
     { "id": "core", "ar": "الأساسية", "en": "Core", "icon": "layers" },
     { "id": "tools", "ar": "الأدوات", "en": "Tools", "icon": "calc" },
     { "id": "practice", "ar": "التدريب", "en": "Practice", "icon": "star" },
+    { "id": "dev", "ar": "أدوات المطورين", "en": "Developer", "icon": "box" },
+    { "id": "play", "ar": "الترفيه", "en": "Entertainment", "icon": "star" },
     { "id": "experimental", "ar": "التجريبية", "en": "Experimental", "icon": "flask" },
     { "id": "print", "ar": "الطباعة", "en": "Print", "icon": "printer" }
   ],
@@ -70,7 +72,8 @@
       "aliases": ["roi", "aid al-istithmar", "return on investment"], "def": 0,
       "variants": [
         { "id": "express", "ar": "السريع", "en": "Express", "aliases": ["sare3", "saree3", "quick"], "url": "https://roi-calc-express.vercel.app/" },
-        { "id": "full", "ar": "الكامل", "en": "Full", "aliases": ["kamel", "complete"], "url": "https://roi-calculator-eight-omega.vercel.app/" }
+        { "id": "full", "ar": "الكامل", "en": "Full", "aliases": ["kamel", "complete"], "url": "https://roi-calculator-eight-omega.vercel.app/" },
+        { "id": "lite", "ar": "مبسّط", "en": "Lite", "aliases": ["lite", "light", "khafif", "quick return", "خفيف", "مبسط"], "url": "https://roi-calc-lite.vercel.app/" }
       ] },
     { "id": "survival-mirror", "group": "tools", "pigment": "malachite", "url": "https://survival-mirror.vercel.app/", "since": "2026-08-25",
       "ar": "منحنى البقاء", "en": "Survival Mirror", "dar": "تقدير منحنى البقاء الشخصي", "den": "Personal survival-curve estimate",
@@ -127,10 +130,11 @@
       "aliases": ["harvest", "harvest studio", "alhasad", "hasad", "favicon", "favicons", "icons", "icon", "ayqunat", "ayqonat", "الحصاد", "حصاد", "ايقونات", "أيقونات", "ايقونة"] },
 
     { "id": "power-query-manager", "group": "tools", "pigment": "lapis", "since": "2026-11-09",
-      "ar": "أدوات إكسل", "en": "Excel Tools", "dar": "عارض ومدير Power Query", "den": "Power Query viewer and manager",
-      "aliases": ["pq", "power query", "powerquery", "power query manager", "excel tools", "quoin", "queries", "m language", "باور كويري", "استعلامات", "أدوات إكسل", "ادوات اكسل", "كوين"], "def": 0,
+      "ar": "أدوات إكسل", "en": "Excel Tools", "dar": "أدوات Power Query وDAX وVBA", "den": "Power Query, DAX and VBA tools",
+      "aliases": ["pq", "power query", "powerquery", "power query manager", "excel tools", "quion", "quoin", "queries", "m language", "باور كويري", "استعلامات", "أدوات إكسل", "ادوات اكسل", "كوين"], "def": 0,
       "variants": [
-        { "id": "main", "ar": "كوين", "en": "Quoin", "aliases": ["quoin", "power query manager", "main", "كوين", "الرئيسي"], "url": "https://power-query-manager.vercel.app/" },
+        { "id": "main", "ar": "كوين ويب", "en": "Quion Web", "dar": "عارض ومدير Power Query في المتصفح", "den": "Power Query viewer and manager in the browser", "aliases": ["quion", "quoin", "power query manager", "main", "كوين", "الرئيسي"], "url": "https://power-query-manager.vercel.app/" },
+        { "id": "desktop", "ar": "كوين ديسكتوب", "en": "Quion Desktop", "dar": "حزمة سطح المكتب لـ DAX وM وVBA", "den": "Desktop suite for DAX, M and VBA", "aliases": ["quion launcher", "desktop", "dax", "vba", "m", "macro", "power bi", "سطح المكتب", "داكس", "ماكرو"], "url": "https://quion-launcher.vercel.app/" },
         { "id": "seam", "ar": "سيم", "en": "Seam", "dar": "إصلاح ملفات وورد وإكسل وباوربوينت التالفة", "den": "Repair damaged Word, Excel and PowerPoint files", "aliases": ["seam", "repair", "fix", "damaged", "corrupt", "corrupted", "office", "excel", "word", "powerpoint", "ismalah", "islah", "إصلاح", "اصلاح", "تالف", "تالفة", "ملف تالف", "أوفيس", "اكسل", "إكسل"], "url": "https://seam-pink.vercel.app/" }
       ] },
     { "id": "randomizer", "group": "tools", "pigment": "malachite", "since": "2026-11-16",
@@ -153,6 +157,30 @@
         { "id": "lite", "ar": "مبسّط", "en": "Lite", "aliases": ["lite", "light", "khafif", "خفيف", "مبسط", "سريع"], "url": "https://reaction-time-lite.vercel.app/" },
         { "id": "full", "ar": "الكامل", "en": "Full", "aliases": ["kamel", "complete"], "url": "https://reaction-time-lovat-mu.vercel.app/" }
       ] },
+    { "id": "gitlink", "group": "dev", "pigment": "indigo", "url": "https://gitlink-gilt.vercel.app/",
+      "ar": "إحصائيات جيتهب", "en": "GitLink", "dar": "متابعين وزوار وإحصائيات جيتهب", "den": "GitHub followers, viewers and profile stats",
+      "aliases": ["gitlink", "github", "jithub", "followers", "جيتهب"] },
+    { "id": "gitlift", "group": "dev", "pigment": "verdigris", "since": "2026-12-22",
+      "ar": "مدير المستودعات", "en": "Git Manager", "dar": "رفع الملفات إلى جيتهب وإدارة المستودعات", "den": "Push to GitHub and manage repositories",
+      "aliases": ["git", "github", "push", "commit", "repo", "repos", "repositories", "upload", "gitlab", "جيت", "جيتهب", "مستودع", "مستودعات", "رفع"], "def": 0,
+      "variants": [
+        { "id": "gitlift", "ar": "جيت ليفت", "en": "GitLift", "aliases": ["git lift", "codeberg"], "url": "https://gitlift-five.vercel.app/" },
+        { "id": "gitpush", "ar": "جيت بوش", "en": "GitPush", "dar": "مراجعة التغييرات ورفعها إلى جيتهب وجيتلاب", "den": "Review changes and push commits to GitHub and GitLab", "aliases": ["git push", "alt", "بديل"], "url": "https://gitpush-eight.vercel.app/" }
+      ] },
+    { "id": "one-api", "group": "dev", "pigment": "tyrian", "url": "https://one-api-umber-zeta.vercel.app/", "since": "2026-12-22",
+      "ar": "مستعرض الواجهات", "en": "One API", "dar": "استعراض واجهات API للمواقع المعروفة", "den": "Browse the APIs of well-known websites",
+      "aliases": ["api", "apis", "api viewer", "openapi", "swagger", "rest", "endpoints", "واجهات", "واجهة برمجية"] },
+    { "id": "vercraft", "group": "dev", "pigment": "bone", "url": "https://vercraft.vercel.app/", "since": "2026-12-22",
+      "ar": "فيركرافت", "en": "Vercraft", "dar": "إدارة مشاريع ونشرات Vercel", "den": "Manage Vercel projects and deployments",
+      "aliases": ["vercel", "deploy", "deployment", "deployments", "hosting", "فيرسل", "نشر", "استضافة"] },
+
+    { "id": "bitshelf", "group": "play", "pigment": "madder", "url": "https://bitshelf-bice.vercel.app/", "since": "2026-12-22",
+      "ar": "بت شيلف", "en": "BitShelf", "dar": "محاكي ألعاب NES وSNES في المتصفح", "den": "NES and SNES emulator in the browser",
+      "aliases": ["nes", "snes", "emulator", "nintendo", "retro", "games", "roms", "محاكي", "نينتندو", "ألعاب", "العاب"] },
+    { "id": "zombiedash", "group": "play", "pigment": "malachite", "url": "https://zombiedash.vercel.app/", "since": "2026-12-22",
+      "ar": "ألعاب داش", "en": "Dash Games", "dar": "تسع ألعاب صغيرة للأطفال بجافاسكريبت خالصة", "den": "Nine small kids' games in plain JavaScript",
+      "aliases": ["zombie dash", "zombiedash", "kids", "children", "games", "game", "javascript", "زومبي", "أطفال", "اطفال", "ألعاب", "العاب"] },
+
     { "id": "to-do", "group": "experimental", "pigment": "malachite", "url": "https://to-do-cyan-theta.vercel.app/", "since": "2026-08-11",
       "ar": "المهام", "en": "To Do", "dar": "متابعة المهام والتقارير", "den": "Task and report tracker",
       "aliases": ["maham", "taqarir", "reports", "todo", "تقارير"] },
@@ -188,25 +216,26 @@
     { "id": "draw", "group": "experimental", "pigment": "tyrian", "url": "https://draw-gold.vercel.app/", "since": "2026-09-18",
       "ar": "الرسم البياني", "en": "Draw", "dar": "أداة رسم المخططات", "den": "Charts and diagram tool",
       "aliases": ["rasm bayani", "rasm", "draw", "chart", "rasm bayan"] },
-    { "id": "gitlink", "group": "experimental", "pigment": "indigo", "url": "https://gitlink-gilt.vercel.app/",
-      "ar": "إحصائيات جيتهب", "en": "GitLink", "dar": "متابعين وزوار وإحصائيات جيتهب", "den": "GitHub followers, viewers and profile stats",
-      "aliases": ["gitlink", "github", "jithub", "followers", "جيتهب"] },
     { "id": "store", "group": "experimental", "pigment": "tyrian", "url": "https://static-store-fr76.vercel.app/#/polars-desktop-demo", "since": "2026-11-24",
       "ar": "المتجر", "en": "Store", "dar": "تنزيل التطبيقات بكل إصداراتها", "den": "App downloads, every version",
       "aliases": ["store", "shelf", "downloads", "releases", "versions", "polars", "polars desktop", "matgar", "tanzeel", "متجر", "تنزيل", "تنزيلات", "إصدارات"] },
 
-    { "id": "lawha", "group": "print", "pigment": "bone", "url": "https://lawha-umber.vercel.app/",
-      "ar": "لوحة", "en": "Lawha", "dar": "تحويل النص إلى ملفات", "den": "Text to files",
-      "aliases": ["lawha", "lawhah", "louha", "لوحة", "text to files", "convert", "pdf", "docs"] },
+    { "id": "lawha", "group": "print", "pigment": "lapis", "url": "https://lawha-umber.vercel.app/", "since": "2026-12-18",
+      "ar": "لوحة", "en": "Lawha", "dar": "تحويل النص إلى مستندات وجداول وشرائح وPDF", "den": "Turn text into documents, spreadsheets, slides and PDF",
+      "aliases": ["lawha", "lawhah", "louha", "text to files", "converter", "docx", "pptx", "slides", "لوحة", "تحويل النص", "مستند", "شرائح", "print", "tebaa"] },
     { "id": "thread", "group": "print", "pigment": "madder", "url": "https://willowy-centaur-417620.netlify.app/",
       "ar": "خيط", "en": "Thread", "dar": "جزء من أدوات الطباعة", "den": "Part of the print toolset",
       "aliases": ["khait", "thread", "kheit", "print", "tebaa"] },
     { "id": "adad", "group": "print", "pigment": "malachite", "url": "https://visit-tracker-xi.vercel.app/", "since": "2026-10-07",
       "ar": "عدّاد", "en": "Adad", "dar": "حساب بدلات المرور وإصدار كشوف PDF", "den": "Visit allowances from Excel, with PDF statements",
       "aliases": ["adad", "addad", "aadad", "visit tracker", "visit allowance", "allowances", "badalat", "badalat el-moror", "intiqalat", "moror", "kashf", "عداد", "بدلات", "انتقالات", "مرور", "كشوف"] },
-    { "id": "font-maker", "group": "print", "pigment": "tyrian", "url": "https://simple-font-maker.vercel.app/", "since": "2026-10-17",
+    { "id": "font-maker", "group": "print", "pigment": "tyrian", "since": "2026-10-17",
       "ar": "صانع الخطوط", "en": "Font Maker", "dar": "تحويل خط اليد إلى خط", "den": "Turn your handwriting into a font",
-      "aliases": ["sane3 el-khotot", "font", "fonts", "font maker", "handwriting", "handwriting font", "khat", "khat yad", "khotot", "خط", "خط يد", "خط اليد", "خطوط"] },
+      "aliases": ["sane3 el-khotot", "font", "fonts", "font maker", "handwriting", "handwriting font", "khat", "khat yad", "khotot", "خط", "خط يد", "خط اليد", "خطوط"], "def": 0,
+      "variants": [
+        { "id": "main", "ar": "الرئيسي", "en": "Main", "aliases": ["simple font maker"], "url": "https://simple-font-maker.vercel.app/" },
+        { "id": "lite", "ar": "مبسّط", "en": "Lite", "aliases": ["inkwell", "inkwell lite", "lite", "light", "khafif", "خفيف", "مبسط"], "url": "https://inkwell-lite.vercel.app/" }
+      ] },
     { "id": "letters", "group": "print", "pigment": "orpiment", "url": "https://letters-kohl.vercel.app/", "since": "2026-10-22",
       "ar": "خطابات", "en": "Letters", "dar": "تحليل بيانات الخطابات حسب الجهة والمستخدم", "den": "Letters analysis by entity and user",
       "aliases": ["khetabat", "khitabat", "khetab", "letters", "letter", "gawabat", "jawabat", "print", "tebaa", "خطابات", "خطاب", "جوابات"] },

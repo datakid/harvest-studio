@@ -34,7 +34,7 @@ await check('H1 the home shows the title, four ways in, the shipped sets and the
   assert.equal(await page.locator('h1').count(), 1);
   assert.deepEqual(await page.locator('.methods button').allInnerTexts(), ['Websites', 'Files & folders', 'JSON', 'Logo maker']);
   for (const id of ['#harvest-catalogue', '#harvest-fihrist', '#harvest-both', '#target-pick', '#pick-files', '#pick-folder']) assert.equal(await page.locator(id).count(), 1, id);
-  assert.match(await page.locator('#harvest-both').innerText(), /104/);
+  assert.match(await page.locator('#harvest-both').innerText(), /113/);
   await page.locator('#target-pick').getByRole('radio').first().click();
   assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('hs:prefs')).target), 'v3');
   await page.context().close();

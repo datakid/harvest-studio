@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs>
+<linearGradient id="p" gradientUnits="userSpaceOnUse" x1="49.5" y1="33" x2="31" y2="53.5"><stop stop-color="#f5b82e"/><stop offset="1" stop-color="#2bb98c"/></linearGradient>
+<linearGradient id="q" gradientUnits="userSpaceOnUse" x1="31" y1="53.5" x2="10.5" y2="35"><stop stop-color="#2bb98c"/><stop offset="1" stop-color="#7a6ee6"/></linearGradient>
+<linearGradient id="r" gradientUnits="userSpaceOnUse" x1="10.5" y1="35" x2="29" y2="14.5"><stop stop-color="#7a6ee6"/><stop offset="1" stop-color="#d9689a"/></linearGradient>
+<linearGradient id="s" gradientUnits="userSpaceOnUse" x1="37.9" y1="11.5" x2="52.5" y2="26.1"><stop stop-color="#f0564a"/><stop offset="1" stop-color="#f58a3a"/></linearGradient>
+</defs>
+<g fill="none" stroke-width="13">
+<path d="M49.47 32.98A19.5 19.5 0 0 1 31.02 53.47" stroke="url(#p)"/>
+<path d="M31.36 53.45A19.5 19.5 0 0 1 10.53 35.02" stroke="url(#q)"/>
+<path d="M10.55 35.36A19.5 19.5 0 0 1 28.98 14.53" stroke="url(#r)"/>
+<path d="M37.89 11.5A19.5 19.5 0 0 1 52.5 26.11" stroke="url(#s)"/>
+</g>
+</svg>

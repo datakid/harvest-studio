@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>gitlink — GitHub Social Graph</title>
+<meta name="description" content="A calm instrument for any public GitHub account's follow graph — mutuals, one-way follows, fans, top repositories, and recent activity, built on a request budget that never wastes your rate limit.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" id="metaThemeColor" content="#F6F6F4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-width='1.8'%3E%3Cpath d='M12 7.757A5.5 5.5 0 0 1 12 16.243A5.5 5.5 0 0 1 12 7.757Z' fill='%233E5C7E' fill-opacity='.22' stroke='none'/%3E%3Ccircle cx='8.5' cy='12' r='5.5' stroke='%231F1D1A'/%3E%3Ccircle cx='15.5' cy='12' r='5.5' stroke='%233E5C7E'/%3E%3C/svg%3E">
+<script>
+(function(){var t=null;try{t=localStorage.getItem("gl-theme")}catch(e){}
+var m=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;
+document.documentElement.setAttribute("data-theme",(t==="light"||t==="dark")?t:(m?"dark":"light"));})();
+</script>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/next.css">
+<script defer src="js/scene.js"></script>
+<link rel="modulepreload" href="js/main.js">
+<link rel="modulepreload" href="js/state.js">
+<link rel="modulepreload" href="js/ui/wire.js">
+</head>
+<body data-mode="landing">
+
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="i-user-check" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M17 11l2 2 4-4"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></symbol>
+<symbol id="i-brief" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+<symbol id="i-at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+<symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+<symbol id="i-commit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M1.05 12H7M17.01 12H22.9"/></symbol>
+<symbol id="i-plus-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></symbol>
+<symbol id="i-fork" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></symbol>
+<symbol id="i-pr" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><path d="M6 9v3a6 6 0 0 0 6 6h3"/><circle cx="18" cy="18" r="3"/></symbol>
+<symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><path d="M7 7h.01"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-minus-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-sort" viewBox="0 0 24 24"><path d="M4 6h11M4 12h8M4 18h5"/><path d="M18 8v9M15 14l3 3 3-3"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+<symbol id="i-rows" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6"/><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-25 12 12)"/></symbol>
+<symbol id="i-venn" viewBox="0 0 24 24"><circle cx="9" cy="12" r="7"/><circle cx="15" cy="12" r="7"/></symbol>
+<symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></symbol>
+<symbol id="i-command" viewBox="0 0 24 24"><path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></symbol>
+<symbol id="i-go" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<header class="topbar">
+  <button class="tb-brand" type="button" id="brandHome" aria-label="gitlink home">
+    <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path class="lens" d="M12 7.757A5.5 5.5 0 0 1 12 16.243A5.5 5.5 0 0 1 12 7.757Z"/><circle cx="8.5" cy="12" r="5.5"/><circle cx="15.5" cy="12" r="5.5"/></svg>
+    <span>gitlink</span>
+  </button>
+  <div class="tb-switch">
+    <form id="searchForm" class="tb-search">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="username" type="text" inputmode="text" autocomplete="off" spellcheck="false"
+             placeholder="Username or owner/repo" aria-label="GitHub username or owner/repo">
+    </form>
+    <button id="checkBtn" class="btn tb-go" type="submit" form="searchForm">Analyze</button>
+  </div>
+  <div class="tb-right">
+    <div class="tb-meter" id="tbMeter" hidden>
+      <div class="meter-b" id="meterCore" title="REST core"><span class="bar"><b></b></span><span class="ml">core</span></div>
+      <div class="meter-b" id="meterSearch" title="Search"><span class="bar"><b></b></span><span class="ml">search</span></div>
+    </div>
+    <button id="cmdkBtn" class="tb-cmdk" type="button" aria-label="Open command palette">⌘K</button>
+    <button id="cacheBtn" class="tb-icon" type="button" title="Cache inspector" aria-label="Open cache inspector">
+      <svg class="icon" aria-hidden="true"><use href="#i-database"/></svg>
+    </button>
+    <button id="themeToggle" class="tb-icon" type="button" aria-label="Theme: system" title="Theme — system / light / dark"></button>
+  </div>
+</header>
+
+<main class="shell">
+
+<section class="hero" id="hero">
+  <h1>Map any GitHub <span>follow graph.</span></h1>
+  <p class="lede">Mutuals, one-way follows and fans — fetched with the fewest requests possible.</p>
+  <form id="heroForm" class="hero-search">
+    <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+    <input id="heroInput" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="Username or owner/repo" aria-label="GitHub username or owner/repo">
+    <button id="heroGo" class="hero-go" type="submit" aria-label="Analyze"><svg class="icon ic-l" aria-hidden="true"><use href="#i-go"/></svg></button>
+  </form>
+  <div class="chips">
+    <span class="lc-l">Try</span>
+    <button class="try" data-user="torvalds" type="button"><img src="img/torvalds.png" alt="">torvalds</button>
+    <button class="try" data-user="gaearon" type="button"><img src="img/gaearon.png" alt="">gaearon</button>
+    <button class="try" data-user="sindresorhus" type="button"><img src="img/sindresorhus.png" alt="">sindresorhus</button>
+    <button class="try" data-user="microsoft" type="button"><img src="img/microsoft.png" alt="">microsoft</button>
+    <button class="try" data-user="tj" type="button"><img src="img/tj.png" alt="">tj</button>
+  </div>
+  <div class="recents" id="recents" hidden></div>
+  <button id="tokenToggle" class="token-link" type="button" aria-expanded="false" aria-controls="tokenPanel">Add a token — 5,000 req/hr</button>
+  <div id="tokenPanel" class="token-panel" hidden>
+    <div class="search-row">
+      <label class="field">
+        <svg class="icon" aria-hidden="true"><use href="#i-key"/></svg>
+        <input id="tokenInput" type="password" autocomplete="off" spellcheck="false" placeholder="personal access token">
+      </label>
+      <button id="tokenShow" class="ibtn" type="button" title="Show/hide token" aria-label="Show or hide token">
+        <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>
+      </button>
+      <button id="tokenSave" class="btn sm" type="button">Save</button>
+    </div>
+    <p class="token-note">Stays in this browser. Create it with <b>no scopes</b>.</p>
+    <button id="tokenClear" class="btn ghost sm" type="button" hidden>Remove token</button>
+  </div>
+  <p class="note" id="apiNote">public data only · runs entirely in your browser</p>
+</section>
+
+<div id="alertBox" class="banner" role="alert" hidden>
+  <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+  <span id="alertText"></span>
+</div>
+
+<section id="landing" class="landing" aria-hidden="true"><canvas id="vista"></canvas>
+  <svg class="mark" viewBox="0 0 260 150" aria-hidden="true">
+    <path class="lens" d="M130 32.53A52 52 0 0 1 130 117.47A52 52 0 0 1 130 32.53Z"/>
+    <circle class="ring l" pathLength="100" cx="100" cy="75" r="52"/>
+    <circle class="ring r" pathLength="100" cx="160" cy="75" r="52"/>
+    <circle class="dot" cx="72" cy="75" r="3"/>
+    <circle class="dot m" cx="130" cy="75" r="4"/>
+    <circle class="dot" cx="188" cy="75" r="3"/>
+  </svg>
+</section>
+
+<section id="workspace" class="workspace" hidden>
+
+  <aside class="rail">
+    <article class="cell" id="profileCard" aria-label="Profile"></article>
+    <article class="cell" id="railOrgs" aria-label="Organizations" hidden>
+      <div class="cell-h"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Organizations</div>
+      <div class="orgs-g" id="orgsBody"></div>
+    </article>
+    <article class="cell" id="langCard" aria-label="Languages across top repositories" hidden>
+      <div class="lang-bar" id="langBar"></div>
+    </article>
+    <details class="cell accordion" open>
+      <summary class="cell-h"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Top repositories<span class="sp"></span>
+        <svg class="icon ic-s accordion-chev" aria-hidden="true"><use href="#i-chev"/></svg>
+      </summary>
+      <div class="cell-b" id="reposBody"></div>
+    </details>
+    <details class="cell accordion">
+      <summary class="cell-h"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg>Recent activity<span class="sp"></span>
+        <svg class="icon ic-s accordion-chev" aria-hidden="true"><use href="#i-chev"/></svg>
+      </summary>
+      <div class="cell-b" id="activityBody"></div>
+    </details>
+    <details class="cell accordion">
+      <summary class="cell-h"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Stars &amp; watches<span class="sp"></span>
+        <svg class="icon ic-s accordion-chev" aria-hidden="true"><use href="#i-chev"/></svg>
+      </summary>
+      <div class="cell-b" id="starsBody"></div>
+    </details>
+    <details class="cell accordion">
+      <summary class="cell-h"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>Superfans<span class="sp"></span>
+        <svg class="icon ic-s accordion-chev" aria-hidden="true"><use href="#i-chev"/></svg>
+      </summary>
+      <div class="cell-b" id="superBody"></div>
+    </details>
+  </aside>
+
+  <div class="main">
+
+    <div class="resume-banner" id="resumeBanner" hidden>
+      <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+      <span class="sp" id="resumeText"></span>
+      <button class="btn xs" id="resumeGo" type="button">Continue</button>
+      <button class="ibtn" id="resumeDismiss" type="button" title="Dismiss" aria-label="Dismiss">
+        <svg class="icon ic-s" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+
+    <section class="overview" aria-label="Overview">
+      <div class="ov-bar">
+        <div class="ov-copy">
+          <p class="readout" id="readout"></p>
+          <p class="readout changes" id="changesReadout" hidden></p>
+        </div>
+        <div class="ov-actions">
+          <button class="pill-btn" id="compareOpenBtn" type="button" title="Compare with another account" aria-label="Compare with another account">
+            <svg class="icon ic-s" aria-hidden="true"><use href="#i-venn"/></svg><span>Compare</span>
+          </button>
+          <button class="pill-btn" id="refreshBtn" type="button" title="Re-fetch everything live" aria-label="Refresh everything live">
+            <svg class="icon ic-s" aria-hidden="true"><use href="#i-refresh"/></svg><span>Refresh</span>
+          </button>
+        </div>
+      </div>
+      <div class="stats" id="statsRow"></div>
+      <div class="recip" id="dialBlock" hidden>
+        <span class="recip-l">Follows back</span>
+        <span class="recip-track"><i class="dial" id="dialFill"></i></span>
+        <span class="d-num" id="dialNum" title="Share of followers that this account follows back"></span>
+        <span class="recip-l" id="dialLabel2" hidden>Followed back</span>
+        <span class="d-num" id="dialNum2" title="Share of accounts followed that follow back" hidden></span>
+      </div>
+    </section>
+
+    <div class="plan-line" id="planCard" hidden>
+      <span class="pl-text" id="planText"></span>
+      <span class="pl-actions" id="planActions"></span>
+    </div>
+
+    <div class="progress-strip" id="progressStrip" hidden>
+      <div class="ps-stat"><span class="ps-l">Pages</span><span class="ps-v" id="psPages">0 / 0</span></div>
+      <div class="ps-stat"><span class="ps-l">Spent</span><span class="ps-v" id="psSpent">0</span></div>
+      <div class="ps-stat"><span class="ps-l">Left</span><span class="ps-v" id="psLeft">–</span></div>
+      <div class="ps-stat"><span class="ps-l">Elapsed</span><span class="ps-v" id="psElapsed">0s</span></div>
+      <div class="ps-stat"><span class="ps-l">ETA</span><span class="ps-v" id="psEta">–</span></div>
+      <span class="ps-bar"><b id="psBar"></b></span>
+      <button class="btn ghost xs" id="psCancel" type="button">Cancel</button>
+    </div>
+
+    <article class="cell" aria-label="Results">
+      <div class="res-head">
+        <nav class="tabs scrollable" id="tabs" role="tablist" aria-label="Views">
+          <i class="tab-ind" id="tabInd"></i>
+          <button class="tab active" id="tabMutual" role="tab" aria-selected="true" aria-controls="listWrap graphWrap" data-view="mutual" type="button">Mutuals <span class="t-c" data-c="mutual">–</span></button>
+          <button class="tab" id="tabFollowers" role="tab" aria-selected="false" aria-controls="listWrap graphWrap" data-view="followers" type="button">Followers <span class="t-c" data-c="followers">–</span></button>
+          <button class="tab" id="tabFollowing" role="tab" aria-selected="false" aria-controls="listWrap graphWrap" data-view="following" type="button">Following <span class="t-c" data-c="following">–</span></button>
+          <button class="tab" id="tabNotReturned" role="tab" aria-selected="false" aria-controls="listWrap graphWrap" data-view="notReturned" type="button">Not following back <span class="t-c" data-c="notReturned">–</span></button>
+          <button class="tab" id="tabFans" role="tab" aria-selected="false" aria-controls="listWrap graphWrap" data-view="fans" type="button">Fans <span class="t-c" data-c="fans">–</span></button>
+        </nav>
+        <div class="seg" id="modeSeg" role="group" aria-label="Display as">
+          <button class="seg-btn active" id="modeList" type="button" title="List view (G)" aria-label="List view" aria-pressed="true">
+            <svg class="icon ic-s" aria-hidden="true"><use href="#i-rows"/></svg>
+          </button>
+          <button class="seg-btn" id="modeGraph" type="button" title="Graph view (G)" aria-label="Graph view" aria-pressed="false">
+            <svg class="icon ic-s" aria-hidden="true"><use href="#i-orbit"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="v-copy">
+          <h2 class="v-title" id="viewTitle">Mutual connections</h2>
+          <p class="v-desc" id="viewDesc"></p>
+        </div>
+        <div class="t-actions">
+          <div class="filter-bar">
+          <label class="field mini-w">
+            <svg class="icon ic-s" aria-hidden="true"><use href="#i-search"/></svg>
+            <input id="filter" class="mini" type="text" placeholder="Filter" aria-label="Filter results" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button class="f-clear" id="filterClear" type="button" aria-label="Clear filter" hidden>&times;</button>
+          </label>
+          <div class="seg" id="typeSeg" role="group" aria-label="Account type" hidden>
+            <button type="button" data-type="all" aria-pressed="true">All</button>
+            <button type="button" data-type="User" aria-pressed="false">Users</button>
+            <button type="button" data-type="Organization" aria-pressed="false">Orgs</button>
+          </div>
+          <div class="dd" id="sortDD">
+              <button class="dd-btn" id="sortDDBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Sort: Most recent first (GitHub order)" title="Sort">
+                <svg class="icon ic-s" aria-hidden="true"><use href="#i-sort"/></svg>
+              </button>
+              <div class="dd-menu" id="sortDDMenu" role="listbox" aria-label="Sort order" hidden>
+                <button class="dd-opt" role="option" aria-selected="true" data-value="default" type="button"><span>Most recent first (GitHub order)</span><svg class="chk" aria-hidden="true"><use href="#i-check"/></svg></button>
+                <button class="dd-opt" role="option" aria-selected="false" data-value="az" type="button"><span>Username A–Z</span><svg class="chk" aria-hidden="true"><use href="#i-check"/></svg></button>
+                <button class="dd-opt" role="option" aria-selected="false" data-value="za" type="button"><span>Username Z–A</span><svg class="chk" aria-hidden="true"><use href="#i-check"/></svg></button>
+                <button class="dd-opt" role="option" aria-selected="false" data-value="fc" type="button" hidden><span>Most followers</span><svg class="chk" aria-hidden="true"><use href="#i-check"/></svg></button>
+              </div>
+            </div>
+        </div>
+          <div class="dd" id="exportDD">
+            <button class="dd-btn" id="exportDDBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Export">
+              <svg class="icon ic-s" aria-hidden="true"><use href="#i-down"/></svg>
+              <span>Export</span>
+              <svg class="icon ic-s dd-chev" aria-hidden="true"><use href="#i-chev"/></svg>
+            </button>
+            <div class="dd-menu" id="exportDDMenu" role="menu" aria-label="Export format" hidden>
+              <button class="dd-opt" role="menuitem" data-fmt="urls" type="button"><span>Copy profile URLs</span></button>
+              <button class="dd-opt" role="menuitem" data-fmt="copy" type="button"><span>Copy usernames</span></button>
+              <button class="dd-opt" role="menuitem" data-fmt="checklist" type="button"><span>Copy as checklist</span></button>
+              <button class="dd-opt" role="menuitem" data-fmt="csv" type="button"><span>CSV</span></button>
+              <button class="dd-opt" role="menuitem" data-fmt="json" type="button"><span>JSON</span></button>
+              <button class="dd-opt" role="menuitem" data-fmt="md" type="button"><span>Markdown table</span></button>
+              <button class="dd-opt" role="menuitem" data-fmt="bundle" type="button"><span>.gitlink.json bundle</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <details class="cell accordion suggest-cell" id="suggestCell" hidden>
+        <summary class="cell-h"><svg class="icon" aria-hidden="true"><use href="#i-orbit"/></svg>Suggested<span class="sp"></span>
+          <button class="btn xs ghost" id="suggestLoad" type="button">Find</button>
+          <svg class="icon ic-s accordion-chev" aria-hidden="true"><use href="#i-chev"/></svg>
+        </summary>
+        <div class="suggest" id="suggestBody"></div>
+      </details>
+      <div id="status" class="status" hidden><i class="pdot"></i><span id="statusText"></span></div>
+      <div class="list-wrap scrollable" id="listWrap" role="tabpanel" aria-labelledby="tabMutual">
+        <div class="list-c" id="listCanvas"></div>
+      </div>
+      <div class="graph-wrap" id="graphWrap" role="tabpanel" aria-labelledby="tabMutual" hidden>
+        <canvas id="graphCanvas"></canvas>
+        <div class="graph-tip" id="graphTip"></div>
+        <p class="graph-more" id="graphMore" hidden></p>
+      </div>
+    </article>
+
+    <article class="cell" id="compareCell" aria-label="Compare accounts" hidden>
+      <div class="cell-h"><svg class="icon" aria-hidden="true"><use href="#i-venn"/></svg>Compare with</div>
+      <form id="compareForm" class="cmp-form">
+        <label class="field">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="compareInput" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="GitHub username" aria-label="Username to compare with">
+        </label>
+        <button id="compareSubmit" class="btn" type="submit">Compare</button>
+        <button id="compareClose" class="ibtn" type="button" title="Close" aria-label="Close compare panel">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </form>
+      <div class="cmp-body" id="compareBody"></div>
+    </article>
+
+  </div>
+
+</section>
+
+<section id="repoView" class="repo-view" hidden></section>
+<footer class="foot">
+  <p><span class="wm"><i class="wm-dot"></i>gitlink</span> 60 req/hr · 5,000 with a token · nothing leaves this page.</p>
+  <p class="keys"><span class="kbd">/</span> search&nbsp; <span class="kbd">1</span>–<span class="kbd">5</span> views&nbsp; <span class="kbd">G</span> graph&nbsp; <span class="kbd">C</span> copy&nbsp; <span class="kbd">U</span> URLs&nbsp; <span class="kbd">S</span> export&nbsp; <span class="kbd">⌘K</span> palette&nbsp; <span class="kbd">T</span> theme&nbsp; <span class="kbd">?</span> help</p>
+</footer>
+
+</main>
+
+<div class="modal-scrim" id="cmdkScrim" hidden>
+  <div class="modal" id="cmdkModal" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="cmdk-input">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="cmdkInput" type="text" autocomplete="off" spellcheck="false" placeholder="Search any GitHub account…" aria-label="Search GitHub accounts">
+      <span class="kbd">Esc</span>
+    </div>
+    <div class="cmdk-list scrollable" id="cmdkList" role="listbox" aria-label="Search results"></div>
+  </div>
+</div>
+
+<div class="modal-scrim" id="ciScrim" hidden>
+  <div class="modal" id="ciModal" role="dialog" aria-modal="true" aria-label="Cache inspector">
+    <div class="cell-h">Cache inspector<span class="sp"></span>
+      <button class="ibtn" id="ciClose" type="button" title="Close" aria-label="Close">
+        <svg class="icon ic-s" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="ci-list scrollable" id="ciList"></div>
+    <div class="ci-foot">
+      <span class="note" id="ciTotal"></span>
+      <button class="btn ghost xs" id="ciClearAll" type="button">Clear all</button>
+    </div>
+  </div>
+</div>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<noscript><div style="max-width:600px;margin:80px auto;text-align:center;font-family:system-ui">gitlink needs JavaScript to talk to the GitHub API.</div></noscript>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harvest Studio</title>
+<meta name="description" content="Restyle the icons of all your apps, one by one or as a set, and export them.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1A211E">
+<link rel="icon" href="app/icons/harvest.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="app/app.css">
+<script src="app/boot.js"></script>
+</head>
+<body>
+<header class="top">
+  <h1 class="brand"><img src="app/icons/harvest.svg" alt="" width="32" height="32"><span>Harvest Studio</span></h1>
+  <nav class="sets" id="sets" data-label="sets"></nav>
+  <div class="top-end">
+    <button class="ghost icon-btn" id="undo" data-label="undo"><svg viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 0 12" transform="translate(0 -3)"/></svg></button>
+    <button class="ghost icon-btn" id="redo" data-label="redo"><svg viewBox="0 0 24 24"><path d="m15 7 5 5-5 5m5-5H10a6 6 0 0 0 0 12" transform="translate(0 -3)"/></svg></button>
+    <button class="ghost icon-btn" id="theme" data-label="theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" class="full"/></svg></button>
+    <button class="ghost" id="lang"></button>
+    <button class="primary" id="export" data-t="export"></button>
+  </div>
+</header>
+<main class="work">
+  <section class="bed" id="bed" data-label="icons">
+    <div class="tools">
+      <input type="search" id="search" data-hold="search" autocomplete="off">
+      <div class="seg" id="view" role="group" data-label="view"></div>
+      <label class="zoom"><span data-t="tileSize"></span><input type="range" id="zoom" min="64" max="168" step="4"></label>
+      <button class="soft" id="add" data-t="add"></button>
+    </div>
+    <div id="grid"></div>
+  </section>
+  <aside class="panel" id="panel" data-label="styling">
+    <div class="focus" id="focus"></div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="tab-body" id="body" role="tabpanel" tabindex="-1"></div>
+  </aside>
+</main>
+<dialog id="exportBox" class="box"></dialog>
+<dialog id="addBox" class="box"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="drop" id="drop" hidden><p data-t="dropHere"></p></div>
+<input type="file" id="files" accept="image/*,.svg,.ico" multiple hidden>
+<input type="file" id="swap" accept="image/*,.svg,.ico" hidden>
+<noscript>Harvest Studio needs JavaScript.</noscript>
+<script type="module" src="app/main.js"></script>
+</body>
+</html>

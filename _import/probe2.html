@@ -1,0 +1,51 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>probe2</title>
+<style>body{font:12px sans-serif;margin:8px;background:#d9e0da}#g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.c{text-align:center}.c img{width:96px;height:96px;margin:2px}</style></head>
+<body><div id="g"></div>
+<script type="module">
+const RAW = 'https://raw.githubusercontent.com/datakid/harvest-studio/0ce9fb86305d34e1a3a86fe10354b86b9e777ab2/';
+const real = window.fetch.bind(window);
+window.fetch = (u, o) => real(String(u).endsWith('font-maker.png') ? '../app/icons/font-maker.png' : /^(app|config)\//.test(String(u)) ? RAW + u : u, o);
+const { readFihrist } = await import('./app/data.js');
+const { readFile, readBlob } = await import('./app/source.js');
+const { render, original, DEFAULT_LOOK } = await import('./app/styles.js');
+const { loadImage } = await import('./app/export.js');
+const icons = readFihrist(await (await fetch('config/fihrist.json')).json()).icons;
+await Promise.all(icons.map(async (i) => Object.assign(i, await readFile(i.file))));
+const ink = (d, box) => {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d'); g.fill(new Path2D(d), 'evenodd');
+  const p = g.getImageData(0, 0, 256, 256).data; let n = 0;
+  for (let i = 3; i < p.length; i += 4) if (p[i] > 127) n++;
+  return n / (box[2] * box[3]);
+};
+const shrink = async (icon, s) => {
+  const img = await loadImage(icon.data);
+  const c = document.createElement('canvas'); c.width = c.height = s;
+  const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, s, s);
+  const b = await new Promise((r) => c.toBlob(r, 'image/png'));
+  return { ...icon, ...(await readBlob(b, 'x.png')) };
+};
+const bad = [];
+for (const s of [0, 48, 32, 16]) {
+  let n = 0;
+  for (const icon of icons) {
+    const v = s ? await shrink(icon, s) : icon;
+    if (!v.art) { bad.push(s + ' ' + icon.key + ' NOART'); continue; }
+    const r = ink(v.art.m, v.art.box) / v.art.fill;
+    n++;
+    if (r < 0.9 || r > 1.1) bad.push(s + ' ' + icon.key + ' ratio=' + r.toFixed(2));
+    if (s && icon.art && icon.art.tile !== v.art.tile) bad.push(s + ' ' + icon.key + ' tile ' + icon.art.tile + '->' + v.art.tile + ' fill ' + icon.art.fill.toFixed(2) + '->' + v.art.fill.toFixed(2));
+  }
+  bad.push('size ' + (s || 'source') + ' checked ' + n);
+}
+console.log(bad.join('\n'));
+const pickKeys = ['vercraft', 'criteria-builder--waymark', 'pattern-recognition--lite', 'font-maker--main', 'basic-cover', 'entity-tracker--alt', 'bitshelf', 'ledger-form--alt', 'protocols', 'adad', 'roi--express', 'roi--lite', 'reaction-time--lite', 'letters', 'dafter--main', 'power-query-manager--seam'];
+for (const k of pickKeys) {
+  const icon = icons.find((i) => i.key === k);
+  const d = document.createElement('div'); d.className = 'c';
+  for (const s of [original(icon), render(icon, DEFAULT_LOOK)]) { const i = new Image(); i.src = 'data:image/svg+xml,' + encodeURIComponent(s); d.append(i); }
+  d.append(document.createElement('br'), k + ' ' + icon.art.colours.join(' ')); document.getElementById('g').append(d);
+}
+document.body.dataset.done = '1';
+</script></body></html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>probe</title>
+<style>body{font:10px sans-serif;margin:8px;background:#d9e0da}#g{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}.c{text-align:center;overflow:hidden}.c img{width:54px;height:54px}.bad{background:#f99}</style></head>
+<body><div id="g"></div><p id="done"></p>
+<script type="module">
+const RAW = 'https://raw.githubusercontent.com/datakid/harvest-studio/0ce9fb86305d34e1a3a86fe10354b86b9e777ab2/';
+const real = window.fetch.bind(window);
+window.fetch = (u, o) => real(/^(app|config)\//.test(String(u)) ? RAW + u : u, o);
+const { readFihrist, readLauncher } = await import('./app/data.js');
+const { readFile } = await import('./app/source.js');
+const { render, original, DEFAULT_LOOK } = await import('./app/styles.js');
+const f = readFihrist(await (await fetch('config/fihrist.json')).json()).icons;
+const l = readLauncher(await (await fetch('config/catalogue.json')).json(), () => 160).icons;
+const seen = new Set(f.map((i) => i.file));
+const icons = [...f, ...l.filter((i) => !seen.has(i.file))];
+const rows = [];
+await Promise.all(icons.map(async (icon) => {
+  try { Object.assign(icon, await readFile(icon.file)); } catch (e) { icon.err = String(e); }
+}));
+for (const icon of icons) {
+  const a = icon.art;
+  const im = new Image();
+  im.src = icon.data || '';
+  await im.decode().catch(() => {});
+  const flat = !a || (!a.tile && a.fill > 0.7) || a.fill > 0.85;
+  const cell = document.createElement('div');
+  cell.className = 'c' + (flat ? ' bad' : '');
+  const url = (s) => 'data:image/svg+xml,' + encodeURIComponent(s);
+  if (icon.data) for (const s of [original(icon), render(icon, DEFAULT_LOOK)]) { const i = new Image(); i.src = url(s); cell.append(i); }
+  cell.append(document.createElement('br'), icon.key);
+  document.getElementById('g').append(cell);
+  rows.push([flat ? 'FLAT' : 'ok', icon.key, icon.file.split('/').pop(), im.naturalWidth, a ? 'tile=' + a.tile + ' fill=' + a.fill.toFixed(2) + ' box=' + a.box.join(',') + ' outer=' + a.outer.join(',') + ' n=' + a.colours.length + ' path=' + a.m.length : 'noart ' + (icon.err || '')].join(' '));
+}
+rows.sort();
+for (let i = 0; i < rows.length; i += 8) console.log(rows.slice(i, i + 8).join('\n'));
+document.getElementById('done').textContent = 'done ' + rows.length;
+document.body.dataset.done = '1';
+</script></body></html>

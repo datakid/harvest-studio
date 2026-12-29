@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tracefold: find patterns in files, text and numbers</title>
+<meta name="description" content="Tracefold finds patterns in files, text and numbers, in your browser. Every measurement is shown with what it can and cannot prove.">
+<meta name="theme-color" content="#182042">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Sometype+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/lens.css">
+<link rel="stylesheet" href="css/fold.css">
+<link rel="stylesheet" href="css/brand.css">
+</head>
+<body>
+<header id="site-header">
+<a class="brand" href="./" aria-label="Tracefold home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path class="up" d="M4 36 18 20v22L4 58ZM32 34 46 6v22L32 56Z"/><path class="down" d="M18 20 32 34v22L18 42ZM46 6 60 22v22L46 28Z"/></svg><span>tracefold</span></a>
+<div class="local"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z M8.5 12l2.5 2.5 5-5"/></svg>Your files stay on this device</div>
+<div id="theme-switch" role="group" aria-label="Theme">
+<button data-theme="system" class="active" title="System" aria-label="System"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></svg></button><button data-theme="light" title="Light" aria-label="Light"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button data-theme="dark" title="Dark" aria-label="Dark"><svg viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg></button>
+</div>
+<nav id="mode-tabs">
+<button class="tab active" data-mode="media"><svg viewBox="0 0 24 24"><path d="M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3m0 8v3q0 2-2 2h-3m-8 0H5q-2 0-2-2v-3"/><circle cx="12" cy="12" r="4"/></svg>File forensics</button>
+<button class="tab" data-mode="text"><svg viewBox="0 0 24 24"><path d="M2 7V4h12v3M8 4v16m-3 0h6m6-10-2 11m6-11-2 11m-5-7h9m-10 4h9"/></svg>Text &amp; numbers</button>
+<button class="tab" data-mode="refs"><svg viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg>References</button>
+</nav></header>
+<main>
+<section id="panel-media" class="panel active">
+<h1>File forensics</h1>
+<p class="lede">See what a file records about itself, and what its pixels, frames or sound suggest.</p>
+<details class="note"><summary>How it works</summary><ul>
+<li><b>Can read:</b> C2PA Content Credentials (ChatGPT/DALL·E/Sora, Adobe Firefly, Microsoft, Google), IPTC <code>trainedAlgorithmicMedia</code>, generator text in PNG files (Stable Diffusion, ComfyUI), EXIF, XMP and ID3 tags.</li>
+<li><b>Cannot read:</b> Google SynthID and other invisible watermarks. Only the vendor can decode them.</li>
+<li>Batch comparison checks SHA-256 up to 64 MiB. Similar previews compare 32 × 32 RGB samples of opaque images with similar aspect ratios. Neither affects the score.</li>
+<li><b>C2PA, where supported:</b> the manifest is parsed, the COSE signature is checked with WebCrypto, and the content hash is recomputed over the file. The certificate chain is then checked against the official C2PA trust list (bundled). Revocation is not checked. MP4/MOV box hashes are recomputed for unfragmented files.</li>
+<li>JPEG forensics: where the quantization tables came from, the IJG quality, 8×8 grid alignment, double quantization and a JPEG ghost map.</li>
+<li>Video: compare eight frames for shifts in color, motion and repeated views. Select a timestamp to inspect a frame. Short events between samples can be missed.</li>
+<li>Open an image or video report for optional object detection (COCO-SSD) and text recognition (Tesseract). Models download on demand and run locally. These observations never change the forensic score.</li>
+<li>Screenshots, re-saves and messaging apps strip metadata and weaken pixel traces, so reliability goes down.</li>
+<li><b>Honest scoring:</b> only measured, objective signals change the score. Filename, clip length, saturation and duration are still shown, but they add 0 points. If no provenance tag is found, the score stays between 15 and 85, and it is halved when the pixel signals disagree.</li>
+<li>Pixel checks include noise residual, kurtosis, CFA, a 1D and 2D FFT spectrum, JPEG grid, histogram comb gaps, colour diversity and copy-move clone detection.</li>
+<li>Scores and reliability are heuristic scales, not probabilities.</li>
+<li>Video reliability is capped at 45% and audio at 60%, unless a provenance tag is found.</li></ul></details>
+<label class="drop" id="drop-zone"><input type="file" id="media-input" class="vh" multiple><svg class="leaflet" viewBox="0 0 300 122" aria-hidden="true"><g transform="translate(10 26) skewY(-16)"><rect class="m" width="56" height="88"/><circle cx="38" cy="28" r="7"/><path d="M8 66 22 44l10 13 7-8 9 17Z"/></g><g transform="translate(66 10) skewY(16)"><rect class="c" width="56" height="88"/><path d="M9 12h4m8 0h4m8 0h4m8 0h3M9 76h4m8 0h4m8 0h4m8 0h3"/><path class="s" d="M21 32v24l19-12Z"/></g><g transform="translate(122 26) skewY(-16)"><rect class="p" width="56" height="88"/><path d="M9 40v8m6-14v20m6-32v44m7-34v24m6-38v52m6-36v20m7-13v6"/></g><g transform="translate(178 10) skewY(16)"><rect class="c" width="56" height="88"/><path d="M10 24h36M10 35h28M10 46h36M10 57h20M10 68h32"/></g><g transform="translate(234 26) skewY(-16)"><rect class="m" width="56" height="88"/><circle class="s" cx="12" cy="68" r="2"/><circle class="s" cx="22" cy="63" r="2"/><circle class="s" cx="32" cy="52" r="2"/><circle class="s" cx="43" cy="28" r="2"/><path d="M12 68q22-3 31-40"/></g></svg><strong>Drop files here</strong><small>Images, video, audio, or text</small><span class="btn"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>Choose files</span></label>
+<p role="status" id="media-progress" class="progress"></p>
+<section id="batch-dash" class="card dash" hidden>
+<div id="dash-stats"></div>
+<div id="verdict-chips" class="chips"></div>
+<div class="toolbar">
+<input id="batch-search" type="search" placeholder="Search filename" aria-label="Search filename">
+<select id="type-filter" aria-label="Type"><option value="all">All types</option><option value="Image">Images</option><option value="Video">Videos</option><option value="Audio">Audio</option><option value="Unreadable">Unreadable</option></select>
+<select id="sort-by" aria-label="Sort"><option value="order">Upload order</option><option value="high">Highest AI score</option><option value="low">Lowest AI score</option><option value="rel">Most reliable</option><option value="type">By type</option><option value="name">Name A–Z</option></select>
+<button id="expand-all" class="btn ghost sm">Expand</button><button id="collapse-all" class="btn ghost sm">Collapse</button><button id="batch-csv" class="btn ghost sm">CSV</button><button id="batch-clear" class="btn ghost sm">Clear</button>
+</div>
+<p id="dash-count" class="tstat"></p>
+</section>
+<div id="media-out"></div>
+<dl class="proof"><div><dt>Can establish</dt><dd>A valid C2PA signature, a matching content hash and identical files.</dd></div><div><dt>Can suggest</dt><dd>Recompression, copied areas, a shared camera or generator-like texture.</dd></div><div><dt>Cannot prove</dt><dd>That an untagged file is real, or who made it.</dd></div></dl>
+<section class="samples"><h2>Try a sample</h2><div class="examples">
+<button data-demo="city.jpg"><img src="city.jpg" alt=""><span>Image<small>Cityscape</small></span></button>
+<button data-demo="flower.mp4"><div class="clip"><video src="flower.mp4#t=0.2" muted playsinline preload="metadata"></video></div><span>Video<small>Flower bloom</small></span></button>
+<button data-demo="melody.wav"><div class="music"></div><span>Audio<small>Piano tones</small></span></button>
+<button data-demo="text"><div class="type">Aa</div><span>Text<small>Mixed data</small></span></button>
+</div></section>
+<details class="card" id="prnu-card"><summary><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4q1 0 1 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 1-2Z"/><circle cx="12" cy="13" r="4"/></svg>Camera match <small>Sensor fingerprint (PRNU)</small></summary>
+<p>Every camera sensor leaves a faint, fixed noise pattern. Build a fingerprint from photos you know came from one camera, then test whether other photos share it. Works on original, uncropped, unresized files at least 512 px across. Use 10–20 bright, plain references such as sky or walls.</p>
+<div class="row"><label class="btn ghost sm">1 · Reference photos<input type="file" id="prnu-ref" class="vh" accept="image/*" multiple></label><label class="btn ghost sm">2 · Photos to test<input type="file" id="prnu-test" class="vh" accept="image/*" multiple></label></div>
+<p id="prnu-status" class="tstat"></p><div id="prnu-out"></div></details>
+</section>
+<section id="panel-text" class="panel">
+<h1>Text &amp; numbers</h1><p class="lede">Paste anything. Get tables, the rules behind the numbers, and the values that break them.</p>
+<details class="note"><summary>How it works</summary><ul>
+<li>Recognizes amounts, quantities with units, percentages, dates, times, emails, URLs, phones, IPs, UUIDs, IBANs, card numbers, coordinates, hex colours, versions, IDs, hashtags and mentions.</li>
+<li>Values are checked, not just matched: Luhn for cards, mod-97 for IBANs, real calendar dates, IP octet range, coordinate range. Number-like strings that fail Luhn are not listed as cards.</li>
+<li><b>Number patterns:</b> tests row equations (A + B, A × B, × constant, ratios, percent change, affine rules such as F = C × 1.8 + 32, running totals, previous row, averages, share of total), date offsets in days, weeks or months, rules that change once or depend on a category, column and list sequences (step with missing values, ratio, polynomials up to degree 5, linear recurrences such as Fibonacci or tribonacci, × a then + b, repeating cycles, interleaved halves, rules on the differences, alternating signs, one change point, and 17 known sequences such as primes, factorials and Catalan numbers, and four non-linear rules on whole numbers: previous value squared, product of the previous two, Collatz, and adding the digit sum), a <code>?</code> in a list is filled in when a rule fits, totals and digit habits. Lists and columns are read with exact integer arithmetic, so huge values stay exact. Each pattern shows how many rows it holds in and how often shuffled values match as well, corrected for everything that was tested.</li>
+<li><b>When there is more than one pattern:</b> the same rule written two ways is shown once. Two clean rules that fit equally well but continue differently are marked Ambiguous and shown side by side, with no next value. Other rules that fit, and relations that follow from the others, stay in collapsed lists. Each pattern has a <b>How this was found</b> block with worked rows and the chance worked out, and each card ends with <b>Tested but not shown</b>.</li>
+<li><b>Text relations:</b> unique columns, formats such as AAA-9999, ID sequences with missing or repeated IDs, one column that determines another (City → Country), names joined into another column, category counts and near-duplicate spellings. Rows that break a pattern are highlighted, hovering a pattern marks its columns and cells, and Findings exports everything as CSV.</li>
+<li>Groups lines that share the same shape into tables. Also handles delimited tables, Markdown tables, aligned columns and repeating key:value records. A column's decimal comma, currency, units and day/month order are detected once and used everywhere.</li>
+<li>Junk is removed automatically: HTML, dividers, repeated lines, boilerplate like "Sent from my…" or "Unsubscribe", and invisible characters. Everything removed is listed with the reason. Adjacent duplicate rows inside a table are kept and reported, not removed.</li>
+<li>Repeated passages show up to six matching runs of at least 12 words in inputs up to 300,000 characters. Short numeric lists show recorded values and exact differences, without filling gaps.</li>
+<li><b>Writing check</b> (English, 150+ words): marker vocabulary, stock phrases, sentence and paragraph burstiness, informal slips, leftover Markdown and self-disclosure. The score stays between 15 and 85 unless the text discloses itself (for example "as an AI language model"). Reliability is capped at 65%. It is never proof of authorship.</li>
+<li>Rule-based, with no AI model, so prose with unusual formatting stays as plain text.</li></ul></details>
+<textarea aria-label="Text and numbers" id="text-input" placeholder="Paste any messy text: invoices, logs, specs, chats, lists…"></textarea>
+<div class="row"><button id="text-run" class="btn">Extract</button><button id="text-sample" class="btn ghost">Try sample</button><button class="btn ghost" id="reset-text">Clear</button><output id="count"></output></div>
+<div id="text-out"></div>
+</section>
+<section id="panel-refs" class="panel">
+<h1>References</h1><p class="lede">Every check and the source behind it.</p>
+<details class="note"><summary>How it works</summary><ul><li>These are the sources behind each check. The weights are heuristics drawn from them, not trained values.</li><li>Every link opens the original paper or standard.</li></ul></details>
+<article class="card" id="landscape">
+<h3>How Tracefold compares to online detectors</h3>
+<p>Summary of public documentation and peer-reviewed evaluations. Vendor accuracy claims are self-reported and usually measured on generators the vendor trained on.</p>
+<div class="tablewrap"><table><thead><tr><th>Tool type</th><th>Examples</th><th>How it works</th><th>Where it is strong</th><th>Known weaknesses</th></tr></thead><tbody>
+<tr><td>Trained image classifiers</td><td>Hive, Sightengine, AI or Not, Illuminarty, Is It AI</td><td>Upload to a server; a neural network trained on real vs generated images returns a probability</td><td>High hit rates on images from generators in their training set, including stripped screenshots</td><td>Accuracy drops on new generators, after resizing, compression or noise (Ojha 2023, Corvi 2023). Usually no explanation. The file leaves your device</td></tr>
+<tr><td>Provenance verifiers</td><td>Content Credentials Verify (C2PA), Adobe Content Authenticity</td><td>Reads and cryptographically verifies a signed C2PA manifest</td><td>Close to certain when a valid manifest exists</td><td>Says nothing when metadata is stripped, which most social platforms and screenshots do</td></tr>
+<tr><td>Vendor watermark detectors</td><td>Google SynthID Detector, Meta Video Seal, OpenAI internal tools</td><td>Decodes an invisible watermark embedded by that vendor's own model</td><td>Robust to crops and compression for that vendor's outputs</td><td>Only detects one vendor. Mostly closed or limited access. Cannot run in a browser</td></tr>
+<tr><td>Forensic toolkits</td><td>FotoForensics, Forensically, InVID-WeVerify</td><td>ELA, noise, clone, metadata and JPEG analysis shown to a human analyst</td><td>Shows edits and splices, transparent</td><td>No verdict; needs expert interpretation; not designed for fully generated images</td></tr>
+<tr><td>AI text detectors</td><td>GPTZero, Originality.ai, Turnitin, Copyleaks</td><td>Perplexity from a language model (GPTZero, DetectGPT, Binoculars) or trained classifiers</td><td>Catches unedited output from popular models</td><td>OpenAI withdrew its own classifier in 2023 for low accuracy. Biased against non-native English writers (Liang et al. 2023). Easily defeated by paraphrasing</td></tr>
+<tr><td><b>Tracefold</b></td><td>This app</td><td>Parses and verifies C2PA, measures JPEG, pixel, temporal and audio statistics, all on-device</td><td>Privacy, transparency, cryptographic provenance, edit and recompression evidence, every number explained</td><td>No trained model, so it will miss many clean generated images that classifiers catch. Cannot read SynthID. The writing check uses style statistics only and has no language-model perplexity, so it is weaker than model-based detectors on unedited output. It is capped and gated for that reason</td></tr>
+</tbody></table></div>
+<h4>What that means for a result here</h4>
+<ul class="drivers"><li><b>Verified C2PA with a trusted chain</b>: checks signature and binding where supported, not the truth of the scene. Revocation is unchecked.</li><li><b>Writing check</b>: comparable signals to the vocabulary studies; never as evidence on its own.</li><li><b>Leans AI / Leans camera without a tag</b>: weaker than a trained classifier on known generators, but the reasons are visible and checkable.</li><li><b>Inconclusive</b> is a real answer: no tool can prove a clean, stripped image is authentic.</li></ul>
+</article>
+<div id="refs-out"></div>
+</section>
+</main>
+<footer><span class="colophon"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path class="up" d="M4 36 18 20v22L4 58ZM32 34 46 6v22L32 56Z"/><path class="down" d="M18 20 32 34v22L18 42ZM46 6 60 22v22L46 28Z"/></svg>tracefold</span><span>Files are never uploaded. Fonts and optional models are downloaded.</span></footer>
+<script src="js/util.js"></script>
+<script src="js/cells.js"></script>
+<script src="js/app.js"></script>
+<script src="js/provenance.js"></script>
+<script src="js/jpeg.js"></script>
+<script src="js/writing.js"></script>
+<script src="js/sequence.js"></script>
+<script src="js/relations.js"></script>
+<script src="js/textrel.js"></script>
+<script src="js/patterns.js"></script>
+<script src="js/numbers.js"></script>
+<script src="js/text.js"></script>
+<script src="js/textui.js"></script>
+<script src="js/prnu.js"></script>
+<script src="js/dropdown.js"></script>
+<script src="js/lens.js"></script>
+<script src="js/fold.js"></script>
+</body>
+</html>

@@ -1,0 +1,1611 @@
+{
+	"type": "gh",
+	"name": "datakid/harvest-studio",
+	"version": "main",
+	"default": null,
+	"files": [
+		{
+			"name": "/.github/workflows/harvest-icons.yml",
+			"hash": "foNJ1W3WEO3209Gq+Lj6muhW1k/WsI8Dh2mtAm1uX7w=",
+			"size": 6312
+		},
+		{
+			"name": "/.github/workflows/test.yml",
+			"hash": "Wl9MCUswImOad+akHRU1LJ0Ln8KtmyqYHUIBIyfW+oc=",
+			"size": 376
+		},
+		{
+			"name": "/.gitignore",
+			"hash": "yAFZSLbq795eqjhi8v5c4CRfzeTW5m90Qdzcu+1G5lI=",
+			"size": 18
+		},
+		{
+			"name": "/api/fetch.js",
+			"hash": "aVqikdg/4Pdf6URrD2wk+5CFZkp6MqAI6Q1uXK9EkoE=",
+			"size": 17275
+		},
+		{
+			"name": "/api/known-hosts.json",
+			"hash": "z0lernnqUEgM9Mr5EYhgQ+J4EAoU5930/WWlUeoSGRQ=",
+			"size": 2371
+		},
+		{
+			"name": "/cli/diff-links.mjs",
+			"hash": "pwJsYOBEb6aUZinYcc+4GizbnajcnrGx/tJcy5SKoq8=",
+			"size": 3901
+		},
+		{
+			"name": "/cli/harvest.mjs",
+			"hash": "v29AEFssQQHwxn6TbmNIUkNYbt/xc4QSW940rEtrjX4=",
+			"size": 9135
+		},
+		{
+			"name": "/cli/node-pool.mjs",
+			"hash": "DtfFzMl1aAGPvZOkW4O18K/0TQ9QrQcqhCt98eFUnO4=",
+			"size": 981
+		},
+		{
+			"name": "/cli/node-runtime.mjs",
+			"hash": "wjMAqUArKIE3CO7I7FYS9BWrO1aCNYL6QxdSJ1/yFD8=",
+			"size": 889
+		},
+		{
+			"name": "/cli/pool-worker.mjs",
+			"hash": "9FIPbuRpwG09/b5rznMWjaLqcZRvAEiURbxv58rBSKQ=",
+			"size": 528
+		},
+		{
+			"name": "/cli/workflow.mjs",
+			"hash": "H3GE1ttcUbdi2fJNW7Oyad+/tDEXIyoRt3A6mqW5zgc=",
+			"size": 4121
+		},
+		{
+			"name": "/config/catalogue.json",
+			"hash": "95DEzFhCx8PQu7/pM5znq4jedDdFeQY82H7Q/NEDOLY=",
+			"size": 11428
+		},
+		{
+			"name": "/config/extras.json",
+			"hash": "yj0WO6sFU4GCciYUBWjzvvfqrBh869doeOC2Pp5EI1Y=",
+			"size": 3
+		},
+		{
+			"name": "/config/fihrist.json",
+			"hash": "z0LqST+LbNiei4TX8TQhBoqzVFMhTDtncf24igixAwI=",
+			"size": 25489
+		},
+		{
+			"name": "/config/icon-adjust.json",
+			"hash": "yj0WO6sFU4GCciYUBWjzvvfqrBh869doeOC2Pp5EI1Y=",
+			"size": 3
+		},
+		{
+			"name": "/config/icon-overrides.json",
+			"hash": "yj0WO6sFU4GCciYUBWjzvvfqrBh869doeOC2Pp5EI1Y=",
+			"size": 3
+		},
+		{
+			"name": "/config/known-icons/alt.png",
+			"hash": "MG32FprvMdJ8dIYbJ8Sm8NI/iaUxtHRt6maCFbAIxIs=",
+			"size": 9694
+		},
+		{
+			"name": "/config/known-icons/criteria-builder--meridian.png",
+			"hash": "xp3msLzHG95qCgT6B61qk7wzNVnYskUdbjGGPcJrOVk=",
+			"size": 6936
+		},
+		{
+			"name": "/config/known-icons/criteria-builder--rubric.png",
+			"hash": "7X67sOPSSY6grl5rjbbY9u4n+1NlGENtpg4+rJly41Q=",
+			"size": 6497
+		},
+		{
+			"name": "/config/known-icons/dafter.png",
+			"hash": "Et7Y/VO3O5MDyeNrWD2I/WQKUowEaYc2YrfqBjboSQs=",
+			"size": 2262
+		},
+		{
+			"name": "/config/known-icons/dafter--dafter.png",
+			"hash": "Et7Y/VO3O5MDyeNrWD2I/WQKUowEaYc2YrfqBjboSQs=",
+			"size": 2262
+		},
+		{
+			"name": "/config/known-icons/draw.png",
+			"hash": "uPFSYorJWeuZS092nou7SzL6DR6mGN8fgc6z3jM+bJ4=",
+			"size": 4565
+		},
+		{
+			"name": "/config/known-icons/drug-list--free.png",
+			"hash": "63bcpAUjYcap3RgUf75KgpP11p5OjobetTU3N+hEnz4=",
+			"size": 4431
+		},
+		{
+			"name": "/config/known-icons/drug-list--full.png",
+			"hash": "X4H8CsjtTx4Z+mcwa2umKo2hWK+TwSUXAMwxU8rMF+I=",
+			"size": 38846
+		},
+		{
+			"name": "/config/known-icons/entity-tracker.png",
+			"hash": "CfYOC8QMv02vjxjzHtRJAGijjMfpvZBSI+R+tFDkNzE=",
+			"size": 11387
+		},
+		{
+			"name": "/config/known-icons/harvest.png",
+			"hash": "l6fGAG3OYs6jf1rx3S2mHvSzsQzjed98ybn/JMfVChk=",
+			"size": 3851
+		},
+		{
+			"name": "/config/known-icons/id-dates--contacts.png",
+			"hash": "sZ+Tp+6BB9Ah7gtzJxhTqvVw8engt6zNxsD2AgfeOtU=",
+			"size": 13206
+		},
+		{
+			"name": "/config/known-icons/id-dates--id.png",
+			"hash": "EPcwG1CuXPRFY0YKGyj/QeJ+7y16AQmJCIjDBCfi1uk=",
+			"size": 10460
+		},
+		{
+			"name": "/config/known-icons/index-builder.png",
+			"hash": "tFTcnDlgiZFzMOBSb5odr37NPNJPQbB8cMjuppxqLbw=",
+			"size": 3898
+		},
+		{
+			"name": "/config/known-icons/ledger-form--folio.png",
+			"hash": "KqfOI3yB32sFJlnASmfTNjuzhShLNrlhUNcquD0++T8=",
+			"size": 36323
+		},
+		{
+			"name": "/config/known-icons/ledger-form--tally.png",
+			"hash": "ROxYlCN8DIIn8ECpamAdz3Uga2atLQxzfrFBLWQeUM0=",
+			"size": 48869
+		},
+		{
+			"name": "/config/known-icons/paid-calculator--calc.png",
+			"hash": "wHV9Ab8LY+nPvhWA4ztYitMPPAuuy7QqlWeRKG+oskk=",
+			"size": 33190
+		},
+		{
+			"name": "/config/known-icons/paid-calculator--daleel.png",
+			"hash": "ePPi/lbfyHIH7Bt9WawUhfzyDKLNjEpZ1zS/wmmVkrA=",
+			"size": 4216
+		},
+		{
+			"name": "/config/known-icons/parser.png",
+			"hash": "OSut7LXRRLXenk+N16gmrbBOvpgVhgoTe0w+KadoD+8=",
+			"size": 5824
+		},
+		{
+			"name": "/config/known-icons/pharmacy-tools--bugvert.png",
+			"hash": "ihAQniV/aEMuDSl+v+W+iM2ZNf04/fq3/00wcGkybKw=",
+			"size": 72876
+		},
+		{
+			"name": "/config/known-icons/pharmacy-tools--pillbug.png",
+			"hash": "cZ832+sIqwjXZRcMYmb5pcQrldSb8+0ryx0lo59R0mM=",
+			"size": 4195
+		},
+		{
+			"name": "/config/known-icons/plan-maker--express.png",
+			"hash": "SyOyLy4cgNV77NVvQDqrZS7uhi7GZunQMouc3VzW84o=",
+			"size": 5054
+		},
+		{
+			"name": "/config/known-icons/plan-maker--full.png",
+			"hash": "SEFHyO8jnpyFJ4y7XncDc5aaJqaLGrXX17G1olgOEFU=",
+			"size": 5566
+		},
+		{
+			"name": "/config/known-icons/prep--floe.png",
+			"hash": "vOwddQxPt4atCpsFUDS+OsRQUKChT51e21eGdN9NDxs=",
+			"size": 9713
+		},
+		{
+			"name": "/config/known-icons/prep--prep.png",
+			"hash": "7y5MBuqaetfNdv/raCJHgC7dD40V/b1EmvuZuQ6CJ5Q=",
+			"size": 4005
+		},
+		{
+			"name": "/config/known-icons/protocols.ico",
+			"hash": "G45WrROwFMVODO64kFAtOHwZuZBowxDrHTljn55C7q0=",
+			"size": 15406
+		},
+		{
+			"name": "/config/known-icons/qisma-mizan--express.png",
+			"hash": "KwvXbX7Q1gn7vcooLvFwHwZYsso2QLThBV1FoIb/qWg=",
+			"size": 6506
+		},
+		{
+			"name": "/config/known-icons/qisma-mizan--full.png",
+			"hash": "JMBSlkmbLW11Ov6T+ArIWREWJS9alc0Z56lFQNe5wgs=",
+			"size": 9980
+		},
+		{
+			"name": "/config/known-icons/quoin--quoin.png",
+			"hash": "pNkj2r7PmM339GPDOZCtlj2oYw6uQcfI88f/nqxmba0=",
+			"size": 3067
+		},
+		{
+			"name": "/config/known-icons/roi--express.png",
+			"hash": "MXe0nk6O9sHrYWSoUCxqhWr5mN+jLqe1lDRB8rbQ7+c=",
+			"size": 13788
+		},
+		{
+			"name": "/config/known-icons/roi--full.png",
+			"hash": "S6TFzJiwsRudfh/TUp+7kWOunBJtc3eEPHFMqGlKbjA=",
+			"size": 33565
+		},
+		{
+			"name": "/config/known-icons/solver.png",
+			"hash": "9zph44UkS9WPD2AkfHuRVCRwunRtqb/O2k3w231PywY=",
+			"size": 33551
+		},
+		{
+			"name": "/config/known-icons/solver--alt.png",
+			"hash": "9zph44UkS9WPD2AkfHuRVCRwunRtqb/O2k3w231PywY=",
+			"size": 33551
+		},
+		{
+			"name": "/config/known-icons/survival-mirror.png",
+			"hash": "U54WqGXA5TaFcxumVhxSi/R8KDwsBpuEL2AUq+RVjAM=",
+			"size": 4044
+		},
+		{
+			"name": "/config/known-icons/text-tools--text.png",
+			"hash": "PrfI7R89MWjdTH4PF6EAXsIsPK+1yiNhvOVmnqldAW8=",
+			"size": 4858
+		},
+		{
+			"name": "/config/known-icons/text-tools--weft.png",
+			"hash": "Yh45fpwXmDpxSb8n5uFkDwbOE9MsDWQndT5pkxe+QtI=",
+			"size": 28946
+		},
+		{
+			"name": "/config/known-icons/to-do.png",
+			"hash": "elXQ1ppOz201EydFz56Vc+rnUlBv2fyjquM8V87jMLs=",
+			"size": 3666
+		},
+		{
+			"name": "/config/known-icons/typing--platen.png",
+			"hash": "PEwX8SOkv/Miggnr/FN0SVDpFvZK51htXzhAfJPU14I=",
+			"size": 4988
+		},
+		{
+			"name": "/config/known-icons/workspace.png",
+			"hash": "KO07eVGwCSz/RFm5fDWtx05lW2jVH1T2tpiAgZZsnbw=",
+			"size": 1445
+		},
+		{
+			"name": "/config/links.schema.json",
+			"hash": "LXzlmYSRN50sP5VhBZmoc0uiRv+u9l1RDJ4OHgDpKQo=",
+			"size": 10328
+		},
+		{
+			"name": "/config/manifest.v2.schema.json",
+			"hash": "U96pGyZEuN8AYJMa4wrrPcX87aXb7s+yoO4BDDEpEv4=",
+			"size": 3462
+		},
+		{
+			"name": "/config/marks/apple.svg",
+			"hash": "KhUJ3M0l5tK8ehGo5SlBB34aSFVeGSzmOGmbnwg8Knw=",
+			"size": 650
+		},
+		{
+			"name": "/config/marks/cloudflare.svg",
+			"hash": "QICW2ZkH/Znghjy11z93pyU3xqhf2NXicEF4qDqJHwg=",
+			"size": 1178
+		},
+		{
+			"name": "/config/marks/discord.svg",
+			"hash": "HTZLcsnq8f430XyojNj7VBMI3A87CeKrO4JPOAs0k9U=",
+			"size": 1374
+		},
+		{
+			"name": "/config/marks/docker.svg",
+			"hash": "ZVcSkcJh74acMVQKOPPKDw7ju3PxecFyIRyIYPGaY1k=",
+			"size": 1765
+		},
+		{
+			"name": "/config/marks/dribbble.svg",
+			"hash": "V3mmRsbXL3bAfYpth/2ng97lXDL3ZXhXZJRU3E9pakM=",
+			"size": 984
+		},
+		{
+			"name": "/config/marks/facebook.svg",
+			"hash": "sG0Y2ETtYhuJ+v+xozRAzA7E8f/qnzYZH1DbGaR8WaY=",
+			"size": 542
+		},
+		{
+			"name": "/config/marks/figma.svg",
+			"hash": "r5PbSpdSkPUBFSbdr391zUnLMCXWLEM8Sdp8z7MC9I4=",
+			"size": 323
+		},
+		{
+			"name": "/config/marks/framer.svg",
+			"hash": "xsgMm6iQ4ZnpTTU0D7TPLVeQ8znZhGgA1oKD4+WOYDE=",
+			"size": 146
+		},
+		{
+			"name": "/config/marks/github.svg",
+			"hash": "O/jM7q2CCuxQ1O6CWj/QLFoc1mZcyc9Mvz2ciGGiBLs=",
+			"size": 822
+		},
+		{
+			"name": "/config/marks/gitlab.svg",
+			"hash": "x8OQWL0bb59AM0ODvVE2u4xbpeaiQgDy0fGDZeJSbig=",
+			"size": 573
+		},
+		{
+			"name": "/config/marks/google.svg",
+			"hash": "W8rKRK3r7W3aUft/vmu01ZxkONtZFzb7/D+b+kJQELs=",
+			"size": 1344
+		},
+		{
+			"name": "/config/marks/instagram.svg",
+			"hash": "9Try0fxSkroUM7XB+vUABc5qmX+jAtGBaYmSnzeaWdw=",
+			"size": 2101
+		},
+		{
+			"name": "/config/marks/linear.svg",
+			"hash": "kLkbYQkPT5yU+cskdpZCJ48D6O7c/laAc4zzoYa/wA8=",
+			"size": 453
+		},
+		{
+			"name": "/config/marks/notion.svg",
+			"hash": "sX0qK1kqBiUu/vUi1SBfDHqVj3SNQN8QEe0IFBfkL4U=",
+			"size": 978
+		},
+		{
+			"name": "/config/marks/openai.svg",
+			"hash": "K0oE3cI5WyDRaGlNOFDOIFCnAsSgzetNizG5qXBIGow=",
+			"size": 1570
+		},
+		{
+			"name": "/config/marks/reddit.svg",
+			"hash": "AOUAjVZWdUPPlWVh5h1b+b9in1IMdIik2aABZMKd2Lo=",
+			"size": 1233
+		},
+		{
+			"name": "/config/marks/slack.svg",
+			"hash": "dq90ZI9GWVvkRhQ9fyT2RlKCasADUPBT5XvTaMMvJJ0=",
+			"size": 607
+		},
+		{
+			"name": "/config/marks/soundcloud.svg",
+			"hash": "ArrD0suMEJGurmEhmAPa27Q2TdY25Q9gVn0l383nwSw=",
+			"size": 1178
+		},
+		{
+			"name": "/config/marks/spotify.svg",
+			"hash": "cpQjqWcjwNX6FSM+Oc4x+UC/RhAcdnLC91XbEKAyvMI=",
+			"size": 712
+		},
+		{
+			"name": "/config/marks/vercel.svg",
+			"hash": "m2zasCbPlUoPNph50AjafUvNPiMlDLRJgubLM1MMjOw=",
+			"size": 141
+		},
+		{
+			"name": "/config/marks/vimeo.svg",
+			"hash": "h2ngJSAJ+bq8Xx3iumwGOEEaIQTn9vOvaxPMgxDL2ZI=",
+			"size": 697
+		},
+		{
+			"name": "/config/marks/x.svg",
+			"hash": "vgOtv85KRsTkLq5e57XmdrWWJ/ol4VoxfkU7sYFT/18=",
+			"size": 252
+		},
+		{
+			"name": "/config/marks/youtube.svg",
+			"hash": "UDiAisu8Tm7doWy+scxt7IDk5O5OIn4DnEEin6Iiqow=",
+			"size": 459
+		},
+		{
+			"name": "/config/proxy-cdn.json",
+			"hash": "EBxMlUByKMfX2jtXfHQSGU6WjQteVwYmv4F7n1YloF4=",
+			"size": 106
+		},
+		{
+			"name": "/config/source-pins.json",
+			"hash": "Guff5Iv+VelIDvfWbUjkJqwCLZa8Yr3b7nmpCKPSODU=",
+			"size": 86
+		},
+		{
+			"name": "/core/adjust.js",
+			"hash": "M6yulgYB4aVRawmepxcIKglgoe77Czze776Qj2FLF84=",
+			"size": 1985
+		},
+		{
+			"name": "/core/atlas.js",
+			"hash": "oiHr4VAIEBZj8M+G5SRs8rwPsHspOUDmWDioiNAgsJ0=",
+			"size": 3348
+		},
+		{
+			"name": "/core/codecs.js",
+			"hash": "xv1qy5+I92rlFc58FiFEtUZbinkIar5zTosAq63VKu0=",
+			"size": 9896
+		},
+		{
+			"name": "/core/color.js",
+			"hash": "p/nHRA7hOYdxY5pBVSQix6JnrJbHHiTZl5MvVfSnHg8=",
+			"size": 16600
+		},
+		{
+			"name": "/core/decode.js",
+			"hash": "f95XoQVolNzaN0X+039ZMzdThHFMJJxQa9ym1VA/o84=",
+			"size": 3395
+		},
+		{
+			"name": "/core/dedupe.js",
+			"hash": "xYTVGyJ8+37omug44H8XQ9HkqsSl98clwnZ2TK3GtXs=",
+			"size": 1987
+		},
+		{
+			"name": "/core/discover.js",
+			"hash": "akdqaVkrqMyec0X9JhigN0cYERYtfrEDe/GiJgz/2f0=",
+			"size": 7232
+		},
+		{
+			"name": "/core/encode.js",
+			"hash": "JT+UdipNK4QPtpHo80K6Mfh/L8Sm6IROOjj8rJ8YcVc=",
+			"size": 2008
+		},
+		{
+			"name": "/core/glyph.js",
+			"hash": "WmDpS/fUgVyjKTfGBpQAKtGBnAFRnknPaM8hnK4A7Yg=",
+			"size": 24953
+		},
+		{
+			"name": "/core/head.js",
+			"hash": "2mslsV4U3SmEgz4ApttLlD5bSqJWBjLoZHoOXG+6yuo=",
+			"size": 1372
+		},
+		{
+			"name": "/core/ico.js",
+			"hash": "2Mx/VRWur2fEKLpwVHPLiwy8OqhhgVuy1hwzhjTdqJo=",
+			"size": 6240
+		},
+		{
+			"name": "/core/index.js",
+			"hash": "Z3bThHcLEJZZT4K47+e/t2la+td5XzPuAsqNsaGWw90=",
+			"size": 644
+		},
+		{
+			"name": "/core/limiter.js",
+			"hash": "cbqPe8CznqSAossVasWfsPwFBt1Fwp2D3pDN8gTUMIk=",
+			"size": 1115
+		},
+		{
+			"name": "/core/package.json",
+			"hash": "1mPCMn8c/1YaMV5PV+tTXv3wxe7qK79fdlR1l846Pzk=",
+			"size": 495
+		},
+		{
+			"name": "/core/package-lock.json",
+			"hash": "dC0aExj53LV2bjIFrYAzPaHr0pj2mrdJVxJcou6IkJI=",
+			"size": 12748
+		},
+		{
+			"name": "/core/palettes.js",
+			"hash": "NjxMVDoj5evQqbIzXcbWEsh4lYc7JJ22yhY62C9TppM=",
+			"size": 1546
+		},
+		{
+			"name": "/core/pipeline.js",
+			"hash": "nCCX5XS73Y2p2HxMfOKgqJ+urwirzJcaRmgg8Z3zi5Q=",
+			"size": 35264
+		},
+		{
+			"name": "/core/pixels.js",
+			"hash": "6VZd+oG1OF3dHh5ALiGVRuj4qB5ApOH26t659XdZamU=",
+			"size": 12296
+		},
+		{
+			"name": "/core/polish.js",
+			"hash": "hemNL97aRApymDiTzTy4iobm8sT9Mf4YOEHHKSHm/a4=",
+			"size": 2171
+		},
+		{
+			"name": "/core/profiles.js",
+			"hash": "1UOP53w+Or4MLzmPiyu5FASB0KXeBLEnqIaNMxIvq/M=",
+			"size": 13087
+		},
+		{
+			"name": "/core/protection.js",
+			"hash": "tU/3IEfYuLYlJ3q/KvkGFNfg+o6rCBY06GQ6XTio2G0=",
+			"size": 792
+		},
+		{
+			"name": "/core/report.js",
+			"hash": "oXWhKx+xW6OMcxqOYCf9pKBcsQOEVVFwLbTR3uFzMf8=",
+			"size": 2189
+		},
+		{
+			"name": "/core/runtime.js",
+			"hash": "8mQYH9iOmV+rfFDoV6mBt1G6RjajQbeUlQMcxjom418=",
+			"size": 3611
+		},
+		{
+			"name": "/core/sources.js",
+			"hash": "YcQbgQ8sC30wLXN8zgGrBJbUGuyttlquwqV/E9aTuFw=",
+			"size": 10387
+		},
+		{
+			"name": "/core/targets.js",
+			"hash": "nrL3wgy4EDzqQhWD6Awzugc8RT504LrpnlOG7tW9WxU=",
+			"size": 5309
+		},
+		{
+			"name": "/core/tints.js",
+			"hash": "1hlGjizfWvwVt0iVjyf5aH88BGa6rZm/wcyP93zkuoY=",
+			"size": 16431
+		},
+		{
+			"name": "/core/workpool.js",
+			"hash": "QGx+LW0OtQfhVOaKYcMs0/6xpctL47yboI6HghubMbc=",
+			"size": 925
+		},
+		{
+			"name": "/docs/baseline.json",
+			"hash": "uUi6Jc8XCPUV5mgMLW5ekmD7CvkEgjRabgoc70GuEvU=",
+			"size": 2529
+		},
+		{
+			"name": "/docs/baseline.md",
+			"hash": "kW2CTjB5rJWxxtIXDAQwa8JPrZ63zDk20+J0wDSlBSE=",
+			"size": 5597
+		},
+		{
+			"name": "/docs/callers/fihrist-icons.yml",
+			"hash": "NvMOuaRqqr/xmLDMqpa8LBk7DthYGGar2ApBRF62BPo=",
+			"size": 467
+		},
+		{
+			"name": "/docs/callers/launcher-icons.yml",
+			"hash": "OHLF1t5OAyNzn3YhdAgRyxXwMK2/HdggBPPsuCxtjjI=",
+			"size": 464
+		},
+		{
+			"name": "/docs/harvest-fixes.md",
+			"hash": "zl+Tg2PrP5NaoeUz0kfUHbjbnyYQaaJD1wEgE7h7PVc=",
+			"size": 5358
+		},
+		{
+			"name": "/docs/launcher-v4-contract.md",
+			"hash": "HPAwgMoAQlt0WdlPwAoJIoB+oeFdye7qbz80MrDbzvs=",
+			"size": 3305
+		},
+		{
+			"name": "/docs/netlify-cors.md",
+			"hash": "nrni5di5Ky/G5l1AQH2Od+4xN+5Q58uMvW9LYwBB2MA=",
+			"size": 1682
+		},
+		{
+			"name": "/docs/REBUILD_PLAN.md",
+			"hash": "6qZN/GdGj6DSbKV0xzsCbrs78k2Djl753/MGIfaBF2M=",
+			"size": 21407
+		},
+		{
+			"name": "/docs/shots/phase4-polish-dialog.png",
+			"hash": "rl/Z72UOex5FlEAhHNH9yFVtzW9Br7DZTt8VHJZnoE0=",
+			"size": 252259
+		},
+		{
+			"name": "/docs/shots/phase4-strip-after-dark.png",
+			"hash": "YRPPG1YlBAa8UGgRmuSkOSMxtgfMV8uH+IbW3KzRHOw=",
+			"size": 226898
+		},
+		{
+			"name": "/docs/shots/phase4-strip-after-light.png",
+			"hash": "c+NFIe7F6ZI+OcJeVIsLG23ea963hGAAFw3C7ENh82Q=",
+			"size": 230156
+		},
+		{
+			"name": "/docs/shots/phase4-strip-before-light.png",
+			"hash": "7i00E3nW7FUcQyOIxCsbHD0VHhKcru7O6f4smY6P3AE=",
+			"size": 229570
+		},
+		{
+			"name": "/docs/shots/phase5-add-desktop.png",
+			"hash": "didZR95odEQ5a1pqqqzmOFMR5lCGES/mBHSfQjUcalg=",
+			"size": 195300
+		},
+		{
+			"name": "/docs/shots/phase5-add-mobile.png",
+			"hash": "uceNUChqO0Dna9fcSgZAGMAotWv21Rw/nJGQGBnYeQ8=",
+			"size": 83961
+		},
+		{
+			"name": "/docs/shots/phase5-add-rtl-dialog.png",
+			"hash": "vUjLu0tBEfijpzVvcmvODCBjSNmwL1DXGlsdJUFH9gA=",
+			"size": 174865
+		},
+		{
+			"name": "/docs/shots/phase5-drop-overlay.png",
+			"hash": "Y+MaZs2psuOaTEC5fx16fF+D2g1em1afk1+l1W/3+K8=",
+			"size": 113168
+		},
+		{
+			"name": "/package.json",
+			"hash": "YPxXdgZGr55/SzOFn8KWh6703tMutdVe5Ex8MK+Z188=",
+			"size": 722
+		},
+		{
+			"name": "/package-lock.json",
+			"hash": "dfY2EgoOhBPJxF3OgOYA2sPLdhwrH7SqFhCJjZOJ8os=",
+			"size": 29703
+		},
+		{
+			"name": "/public/apple-touch-icon.png",
+			"hash": "d+pqUFlgMpvzGvPy3VqPuvFPYLmB/jcKGP91Kn2CxHk=",
+			"size": 1161
+		},
+		{
+			"name": "/public/boot.js",
+			"hash": "v1AW4KnMZ4i66Kr72ikgLDkFOAJJ/iXOUKXza3wb434=",
+			"size": 534
+		},
+		{
+			"name": "/public/favicon.svg",
+			"hash": "fdmSU8yvBghqpKLiVvDAQwoTlNgkb89AU9R9t+IHSXA=",
+			"size": 357
+		},
+		{
+			"name": "/public/favicon-32.png",
+			"hash": "hD5gY9zGHHaFfbqIhgZz62DgrVzr+PGU8DTpSBZd5bo=",
+			"size": 453
+		},
+		{
+			"name": "/public/icon-192.png",
+			"hash": "Xj7Bj/jUl13UCmLJ+qQ4kPvo8S1IASP/z3fJ77I+Gfs=",
+			"size": 1910
+		},
+		{
+			"name": "/public/icon-512.png",
+			"hash": "RChncxOHaGykSFIx/QFmhAue6YCMRQNU+3qvo0PQvo0=",
+			"size": 5195
+		},
+		{
+			"name": "/README.md",
+			"hash": "Ky/JgzoF4E/w1nQJ2Ru4ow+NpK8L6tcCQLSE1WIsPNQ=",
+			"size": 31643
+		},
+		{
+			"name": "/scripts/brand.mjs",
+			"hash": "nKnujZfihqaCPpvT5+kULrxw4uZqTrOaEcuwT99g1gU=",
+			"size": 769
+		},
+		{
+			"name": "/scripts/build.mjs",
+			"hash": "aRRk6eu5l363Rmma+6PV/5V+0YfZ0q5A6hf7LWYcLaU=",
+			"size": 5101
+		},
+		{
+			"name": "/scripts/known-hosts.mjs",
+			"hash": "bAMAIlUcyR6ln+VkdI5nkIOnxV3l0OvQcjOPyU05Kuw=",
+			"size": 1321
+		},
+		{
+			"name": "/scripts/serve.mjs",
+			"hash": "WAZJ+pTHr4ifPnLebcGsMn4gO8kxQ2POcLANfDXisic=",
+			"size": 2091
+		},
+		{
+			"name": "/src/actions/add.js",
+			"hash": "jHaIdVS/f02tq7zvwme66yY4moTBfOXqPRvg+UZLdCM=",
+			"size": 6946
+		},
+		{
+			"name": "/src/actions/adjust.js",
+			"hash": "yx/sVvL+gmorKnLocW/HpKF2jMA0MHgUnlmjfMKw0iU=",
+			"size": 3921
+		},
+		{
+			"name": "/src/actions/colour.js",
+			"hash": "q27JudPEO3RYmopmh9PZmkM3EZG+YPFx3vHxtDjUB6Q=",
+			"size": 5872
+		},
+		{
+			"name": "/src/actions/export.js",
+			"hash": "/XgpXTndxUzQYqGKy/mNxALUYHLRyWPBKiiWpD1icP0=",
+			"size": 1408
+		},
+		{
+			"name": "/src/actions/harvest.js",
+			"hash": "HTdyFRhYCuT2bF10iqx91yTkDJ7CF4zCxMplMUf3mIY=",
+			"size": 5646
+		},
+		{
+			"name": "/src/actions/links.js",
+			"hash": "3SGFZBv4WJZfnLTWTZLNJiuz6Nmapl8zw4rjl6jlAYY=",
+			"size": 812
+		},
+		{
+			"name": "/src/actions/meta.js",
+			"hash": "qLHoAuyXSYm8igs1vXhUq5vGjA7h5CML6k/eIfGfxFc=",
+			"size": 1116
+		},
+		{
+			"name": "/src/actions/project.js",
+			"hash": "sG30YALJScwtCvvj37hW8gCzqNnshTFadQ97R51kJD0=",
+			"size": 5415
+		},
+		{
+			"name": "/src/actions/records.js",
+			"hash": "aamXoSBdF02ATxbs3ZxOFh5RzkgZ+U1Qm3Yd88ejpT0=",
+			"size": 4965
+		},
+		{
+			"name": "/src/actions/select.js",
+			"hash": "kc2InEepapTh5kIIz8NNubsBNw1sbcYtdcnu79TU6lw=",
+			"size": 1336
+		},
+		{
+			"name": "/src/add.js",
+			"hash": "zSfgXqMhwiFr2Eq8lbGKJoiqYNKQP2KKdOtide1Kk6k=",
+			"size": 1340
+		},
+		{
+			"name": "/src/cache.js",
+			"hash": "SyY5FBCQWXbJ/yktyEfLtCE844/24sb1UXJfauo2gpc=",
+			"size": 2502
+		},
+		{
+			"name": "/src/colour.js",
+			"hash": "N4e6n0Yc1/EQe8HU1qxve9mlwAuiHcSjBuAF2lG4vw4=",
+			"size": 3969
+		},
+		{
+			"name": "/src/dom.js",
+			"hash": "8CJQcgL1CZxwMteoCbdCu7OZorEXQvy+zjkVgWgGNjo=",
+			"size": 5920
+		},
+		{
+			"name": "/src/history.js",
+			"hash": "AxKduZJOJ8y1JCF6CY8in4fiMwdHpm0l6NjXPqavcYY=",
+			"size": 911
+		},
+		{
+			"name": "/src/i18n.js",
+			"hash": "afzd7BFlYXW8fsb+Zx/UdF2TiVPLfqD8gjMXZuZDVLo=",
+			"size": 13469
+		},
+		{
+			"name": "/src/i18n-ar.js",
+			"hash": "oTvz/Ic0q7xkKg/t+oap7Z8Dy5F1xce6SKhx6SgVs3o=",
+			"size": 16460
+		},
+		{
+			"name": "/src/index.html",
+			"hash": "af/k8jNKdWVtDNqrygwet0Pg9z3N2EW4A/DN+5tUuI4=",
+			"size": 806
+		},
+		{
+			"name": "/src/inputs.js",
+			"hash": "Wzco6OAbYFk4StLW6YWrcFoSViKT4/yG3aNqGbHx7OI=",
+			"size": 2486
+		},
+		{
+			"name": "/src/keyboard.js",
+			"hash": "23vXsukLqgh3xXsqAwK2hJQzI54JdD3l3ixG+Ely5n4=",
+			"size": 3113
+		},
+		{
+			"name": "/src/links.js",
+			"hash": "PCOcjieipPPcn2VHzh+h14YVTYG/11MCCMZG8ubXM0Q=",
+			"size": 494
+		},
+		{
+			"name": "/src/links-format.js",
+			"hash": "/M5P+ihNwPg4RQ3SLjcvZ7zQHpCYbNTwpzzCGSMeRSE=",
+			"size": 1438
+		},
+		{
+			"name": "/src/links-ui.js",
+			"hash": "uaZ24jTiq3OgCSYfpvWlh9uncugohTpd8E5VoLWlJdU=",
+			"size": 6506
+		},
+		{
+			"name": "/src/main.js",
+			"hash": "5X2tri0gh3uXrSrsieH+Fano0Vx2oI8HaXn5LIglXPo=",
+			"size": 1790
+		},
+		{
+			"name": "/src/model.js",
+			"hash": "4W2KriTccKISiC55FhcJmxzJKrOt1yP/ZcBPDFgGHnM=",
+			"size": 8264
+		},
+		{
+			"name": "/src/palette.js",
+			"hash": "Z9xyNlvo4lO20BnNOx+e/hB1c1FuTbfDXYh7wuEdXL4=",
+			"size": 3682
+		},
+		{
+			"name": "/src/prefs.js",
+			"hash": "XQtL8DleSGQj9KXGDrXhMNENDroQ1XBoctEnT1l/8Yc=",
+			"size": 921
+		},
+		{
+			"name": "/src/projects.js",
+			"hash": "0x91CmaVuuUDAOftRCKG0exjuhalHPyTi6icq+4S4wQ=",
+			"size": 2509
+		},
+		{
+			"name": "/src/search.js",
+			"hash": "qtluuKYpF6B7O5qPm2RIQTtOZOlSVYNBf3Ex0dqGRHM=",
+			"size": 4689
+		},
+		{
+			"name": "/src/shims/wasm-feature-detect.js",
+			"hash": "NDiYAdzOrda6cYz4fhmX0ZZvn0JXO5Z1Jj9WpTiXp30=",
+			"size": 227
+		},
+		{
+			"name": "/src/site-marks.js",
+			"hash": "YPgKLOOGDTUK3EudnfIZA0mg1KIpoHHt12r7pn7xSkU=",
+			"size": 1330
+		},
+		{
+			"name": "/src/store.js",
+			"hash": "OSZkrw5RoHcDosTTv4qRsZK9BuABXb8xb5A1DS9HVx8=",
+			"size": 2157
+		},
+		{
+			"name": "/src/studio-tools.js",
+			"hash": "dLVz9ro5Qf0KlvK1cxAKyUAVixxF91Brihw3Tj6JBUM=",
+			"size": 6099
+		},
+		{
+			"name": "/src/ui/components.css",
+			"hash": "JFFIctgVdfuGTPn6BTqKAP4zy7PEz4t2lBlBv4zqP2s=",
+			"size": 14845
+		},
+		{
+			"name": "/src/ui/controls.css",
+			"hash": "2M5uWKkOnhOsupYO27o3Wl0KzNp9nNQtrZZ1KXKvNFc=",
+			"size": 6656
+		},
+		{
+			"name": "/src/ui/controls.js",
+			"hash": "uoasFX+TqZ51X9ngCLrrT7g75+u9yxFmt1EOm+96sNM=",
+			"size": 1929
+		},
+		{
+			"name": "/src/ui/dialogs.js",
+			"hash": "oB6jZJ56qzRVzVUgYf2zdSVXNMaz2xCUdJAK9FrsuaA=",
+			"size": 2648
+		},
+		{
+			"name": "/src/ui/download.js",
+			"hash": "YmnN70CIzghZHpIvrK8o8qhqLJ7kCYDvJrqvoSPddgw=",
+			"size": 325
+		},
+		{
+			"name": "/src/ui/fonts.css",
+			"hash": "JXbM5TvK2oNW1EXIJpVKCJiE1q1lCKLOKFr/lNWLhGI=",
+			"size": 1041
+		},
+		{
+			"name": "/src/ui/menu.js",
+			"hash": "Ayo3lhAZu2Vyl4Y0BQlYXEhMQJBgaO4A8Km+FbBovFE=",
+			"size": 719
+		},
+		{
+			"name": "/src/ui/popover.js",
+			"hash": "nAeq2zbO88AQfRaEaKEvunFu+AYzJpEVXRHJeWxGG98=",
+			"size": 2857
+		},
+		{
+			"name": "/src/ui/seg.js",
+			"hash": "VhcqMom8jaV4CFpJ4ei7DGjkvUUNSOAZvKiFLhXNbe4=",
+			"size": 576
+		},
+		{
+			"name": "/src/ui/sheet.js",
+			"hash": "hQ1xEXZQkr/34M0BhRIrxpbbpuj9phc/jVp7gH0dnbY=",
+			"size": 886
+		},
+		{
+			"name": "/src/ui/tile.js",
+			"hash": "aW2Jfh0HOsilJMHSUzXDQIMkYGp6O7eGhqEbEOD3Udw=",
+			"size": 2356
+		},
+		{
+			"name": "/src/ui/toast.js",
+			"hash": "SOyzEDmxWTT1RmamyeDxm7Vd1EWfgwxD0R2WytJm1lE=",
+			"size": 744
+		},
+		{
+			"name": "/src/ui/tokens.css",
+			"hash": "gxL0SVkcS3Ux7onpftu1qCTO3A/G/pDaSURZccBnnto=",
+			"size": 2828
+		},
+		{
+			"name": "/src/views/add-popover.js",
+			"hash": "qxG11v9zfQZV65OWtHEKZ0kCD29KbCpUJSnc5/5+CNk=",
+			"size": 3633
+		},
+		{
+			"name": "/src/views/app-tab.js",
+			"hash": "MoVdOFol+wHVgxKFHFp8Zpm8CdCAeInv82YU+rViUAY=",
+			"size": 4178
+		},
+		{
+			"name": "/src/views/busy.js",
+			"hash": "ep8OKBC28G4PvNpj4/pQ6/mPqouClCEbThICdqw2NC4=",
+			"size": 2547
+		},
+		{
+			"name": "/src/views/canvas.js",
+			"hash": "lb1sGhTr+04fJBAc1fd3TRmdVkEcTbJWEMxHjesiJCQ=",
+			"size": 10815
+		},
+		{
+			"name": "/src/views/colour-popover.js",
+			"hash": "z8CDQTZ5ZKHFONBkbmtXfFT7hC7FmANDvjXytCDqX94=",
+			"size": 6383
+		},
+		{
+			"name": "/src/views/dnd.js",
+			"hash": "N0VB9izcXEqYNaIiHEb7ggVX9FZ+J6Zk8EJNfkfd4cU=",
+			"size": 2700
+		},
+		{
+			"name": "/src/views/export-sheet.js",
+			"hash": "1KnsuRvmD9tmHBRSx4UqR9dgnWpaQOMW3DgMRZLZ5YA=",
+			"size": 11334
+		},
+		{
+			"name": "/src/views/home.css",
+			"hash": "Ib+P7Bb+Ub9vhEATnBXSFwgV3smnGbbtK7uB2TG0Q4Y=",
+			"size": 7611
+		},
+		{
+			"name": "/src/views/home.js",
+			"hash": "Tbv+mzc9RPW6vuHBXF3DwJCCUfVaDbU7CAZ1YcB1ccU=",
+			"size": 7598
+		},
+		{
+			"name": "/src/views/inspector.js",
+			"hash": "6uZC9icAsVy42IcvdUAUYeJOxxidbiyiNflphsifvT8=",
+			"size": 6431
+		},
+		{
+			"name": "/src/views/intake.js",
+			"hash": "bMCn2dnwasu7nMhUm7RahSxfA/a7SdNCoSefz4sBZx0=",
+			"size": 10225
+		},
+		{
+			"name": "/src/views/link-row.js",
+			"hash": "2nQqGuOhn0Emvqlvrs0UEsWjqx3L1xkMuwUjGVZGpzs=",
+			"size": 1223
+		},
+		{
+			"name": "/src/views/links-kit.js",
+			"hash": "xb/RVRUD2gxY3f6cD9v7U/g2Owec9BMmxHxlNDfk8o4=",
+			"size": 883
+		},
+		{
+			"name": "/src/views/links-lazy.js",
+			"hash": "HZ++ajlBBOf8W48o1PlMgD9b8YDHp8d9OhZFluUe2is=",
+			"size": 771
+		},
+		{
+			"name": "/src/views/look.js",
+			"hash": "vH6XE60F8vJNJpY441x7GppskrYIVCA0kqsM3st6fx4=",
+			"size": 12170
+		},
+		{
+			"name": "/src/views/polish.js",
+			"hash": "A84b58Umf1u8TRK8BTdFdRp2ae/+oIVx6WBVT2MWvGg=",
+			"size": 2030
+		},
+		{
+			"name": "/src/views/quick-edit.js",
+			"hash": "ryT6UBctu4uaN8c9BrSchGXcIrYsEI3N7SBQwflGtho=",
+			"size": 772
+		},
+		{
+			"name": "/src/views/rail.js",
+			"hash": "AY4Hylk1AezhAKs0udzPr1tTVJwS1UiTpe9PgDtEZLw=",
+			"size": 4469
+		},
+		{
+			"name": "/src/views/selection-bar.js",
+			"hash": "ufcOgF/y+ZN5hgUdIZyBTQuaDHadgihe1gJp94QeMQ4=",
+			"size": 4248
+		},
+		{
+			"name": "/src/views/settings-sheet.js",
+			"hash": "8QG70eWMrfyxygOFhMZc59eqgjVwnFemVWWH8R4jl7o=",
+			"size": 3248
+		},
+		{
+			"name": "/src/views/shell.js",
+			"hash": "3xYGMtccW71zhseo0i53s1pzKJC6TrTicOyju6IKtto=",
+			"size": 1981
+		},
+		{
+			"name": "/src/views/shortcuts.js",
+			"hash": "cqkAs3o5DqZsF82Hge76QUgMG5ZZF1R5Tl1ATLd4ewY=",
+			"size": 1028
+		},
+		{
+			"name": "/src/views/size-presets.js",
+			"hash": "BrFz30uezWoHJr1kOeuudnjHQqytkCA/4ML6wDe0DTs=",
+			"size": 878
+		},
+		{
+			"name": "/src/views/source.js",
+			"hash": "zsBDkK6UPvVuV9kYncdH26vvxihgR96b2uvkmwacILM=",
+			"size": 4895
+		},
+		{
+			"name": "/src/views/studio-kit.js",
+			"hash": "irUhegYLCTCmOI4TGOXwte5scyoVRmJCh47xkEMhVmo=",
+			"size": 459
+		},
+		{
+			"name": "/src/views/studio-lazy.js",
+			"hash": "yKztD/XCdY+rxVbLIo9B+YqRVfQp0zCnGXVacfPL6ts=",
+			"size": 651
+		},
+		{
+			"name": "/src/views/topbar.js",
+			"hash": "uIn4lK0nSPJOTrDGgC9TS1MLvRkVw2m/x4jI3D7FsEQ=",
+			"size": 4087
+		},
+		{
+			"name": "/src/views/views.css",
+			"hash": "4ubBl2Z3yrt4d2sVUvuBNIzTjNLeW6iAgEQHXRMnbOM=",
+			"size": 26601
+		},
+		{
+			"name": "/src/worker.js",
+			"hash": "wpl0Knb8mv6MymkCB4cGj8CeLb80AprJfqBHb2cmHfg=",
+			"size": 18239
+		},
+		{
+			"name": "/src/worker-client.js",
+			"hash": "SEs5QNuNzSN6GCL3jTP+cDq0TfeFfOMJpD2mLQylSdI=",
+			"size": 1101
+		},
+		{
+			"name": "/test/accent.mjs",
+			"hash": "7j6h49RnGHU18e26pgq1v1RBVhu9jJiVDUA5QO+VEUE=",
+			"size": 2086
+		},
+		{
+			"name": "/test/additive.mjs",
+			"hash": "QZaRlyZayll3jFR79wLRsdhEh7CBbrromN+EGkU9fUg=",
+			"size": 14441
+		},
+		{
+			"name": "/test/adjust.mjs",
+			"hash": "k7yiZ5Q/0HPD5hpjcO7JIrFE6ak65xGlBq7OdLOs70A=",
+			"size": 7827
+		},
+		{
+			"name": "/test/adjust-ui.mjs",
+			"hash": "9w3cPZ7i5QCC/L1kafQbFIc/OXIxOkpHfbA7MAWSUtw=",
+			"size": 7028
+		},
+		{
+			"name": "/test/annotate.mjs",
+			"hash": "vyWdny1OISk4W/I9CJc6iP92uPnFv+8v5Z22u3ue+rY=",
+			"size": 853
+		},
+		{
+			"name": "/test/background.mjs",
+			"hash": "1FJ/V1fjxFglTr6fbRTmwIIlRlxffCUvQl/JCXAmrYw=",
+			"size": 5544
+		},
+		{
+			"name": "/test/catalogue.mjs",
+			"hash": "joLggC3EB6qSgFq14CvrLdx67OElWs3ABjL4WaJV+IQ=",
+			"size": 7960
+		},
+		{
+			"name": "/test/colour-truth.mjs",
+			"hash": "UDbFNnbq1GdEi5XQ5Gui99s1OwArArA1aJOUV2Hk8YQ=",
+			"size": 8698
+		},
+		{
+			"name": "/test/corners.mjs",
+			"hash": "DIFuwZHZ5UbngtpPhtNEXzhMywADU/mWcWzabe4Bd0k=",
+			"size": 2553
+		},
+		{
+			"name": "/test/discover.mjs",
+			"hash": "FYrIBFJBtPgcIrvT4d6QDvBHSlVlxnpQ+JwcHa/Ekqo=",
+			"size": 9855
+		},
+		{
+			"name": "/test/export-scope.mjs",
+			"hash": "AzcC6GZ6yXPEkpF2ZbVOYslLf/c5b6NZXX0fEjlbyp0=",
+			"size": 20378
+		},
+		{
+			"name": "/test/faithful.mjs",
+			"hash": "8az9ZE6+UGKgb4rg4bHMzU/swv1xSgvNKhL0BacCUR4=",
+			"size": 16462
+		},
+		{
+			"name": "/test/features.mjs",
+			"hash": "Ycqs9XgrTCN1hANq9oGaYvXtmZIcfBHzu7G/3Pdj+8A=",
+			"size": 9219
+		},
+		{
+			"name": "/test/fihrist.mjs",
+			"hash": "sDZ9WaJR5L3Gkxid9eAf9dAEj8lEUdaxm6V5Kjfl5Mo=",
+			"size": 10456
+		},
+		{
+			"name": "/test/fixtures/alt.png",
+			"hash": "MG32FprvMdJ8dIYbJ8Sm8NI/iaUxtHRt6maCFbAIxIs=",
+			"size": 9694
+		},
+		{
+			"name": "/test/fixtures/criteria-builder--meridian.png",
+			"hash": "xp3msLzHG95qCgT6B61qk7wzNVnYskUdbjGGPcJrOVk=",
+			"size": 6936
+		},
+		{
+			"name": "/test/fixtures/criteria-builder--rubric.png",
+			"hash": "7X67sOPSSY6grl5rjbbY9u4n+1NlGENtpg4+rJly41Q=",
+			"size": 6497
+		},
+		{
+			"name": "/test/fixtures/dafter.png",
+			"hash": "Et7Y/VO3O5MDyeNrWD2I/WQKUowEaYc2YrfqBjboSQs=",
+			"size": 2262
+		},
+		{
+			"name": "/test/fixtures/draw.png",
+			"hash": "uPFSYorJWeuZS092nou7SzL6DR6mGN8fgc6z3jM+bJ4=",
+			"size": 4565
+		},
+		{
+			"name": "/test/fixtures/drug-list--free.png",
+			"hash": "63bcpAUjYcap3RgUf75KgpP11p5OjobetTU3N+hEnz4=",
+			"size": 4431
+		},
+		{
+			"name": "/test/fixtures/drug-list--full.png",
+			"hash": "X4H8CsjtTx4Z+mcwa2umKo2hWK+TwSUXAMwxU8rMF+I=",
+			"size": 38846
+		},
+		{
+			"name": "/test/fixtures/entity-tracker.png",
+			"hash": "CfYOC8QMv02vjxjzHtRJAGijjMfpvZBSI+R+tFDkNzE=",
+			"size": 11387
+		},
+		{
+			"name": "/test/fixtures/harvest.png",
+			"hash": "l6fGAG3OYs6jf1rx3S2mHvSzsQzjed98ybn/JMfVChk=",
+			"size": 3851
+		},
+		{
+			"name": "/test/fixtures/ico/protocols.ico",
+			"hash": "G45WrROwFMVODO64kFAtOHwZuZBowxDrHTljn55C7q0=",
+			"size": 15406
+		},
+		{
+			"name": "/test/fixtures/id-dates--contacts.png",
+			"hash": "sZ+Tp+6BB9Ah7gtzJxhTqvVw8engt6zNxsD2AgfeOtU=",
+			"size": 13206
+		},
+		{
+			"name": "/test/fixtures/id-dates--id.png",
+			"hash": "EPcwG1CuXPRFY0YKGyj/QeJ+7y16AQmJCIjDBCfi1uk=",
+			"size": 10460
+		},
+		{
+			"name": "/test/fixtures/index-builder.png",
+			"hash": "tFTcnDlgiZFzMOBSb5odr37NPNJPQbB8cMjuppxqLbw=",
+			"size": 3898
+		},
+		{
+			"name": "/test/fixtures/ledger-form--folio.png",
+			"hash": "KqfOI3yB32sFJlnASmfTNjuzhShLNrlhUNcquD0++T8=",
+			"size": 36323
+		},
+		{
+			"name": "/test/fixtures/ledger-form--tally.png",
+			"hash": "ROxYlCN8DIIn8ECpamAdz3Uga2atLQxzfrFBLWQeUM0=",
+			"size": 48869
+		},
+		{
+			"name": "/test/fixtures/no-network.cjs",
+			"hash": "FYksmDJOi8cRtZ1BOmCbPOmiPa/KeqKR2Fc/f6wBvdw=",
+			"size": 75
+		},
+		{
+			"name": "/test/fixtures/pages/dark-touch.jpg",
+			"hash": "YL/6+vvSEe4tNkxvTxBd/9GZiAVnzOqKJPVro8uiBbw=",
+			"size": 8806
+		},
+		{
+			"name": "/test/fixtures/paid-calculator--calc.png",
+			"hash": "wHV9Ab8LY+nPvhWA4ztYitMPPAuuy7QqlWeRKG+oskk=",
+			"size": 33190
+		},
+		{
+			"name": "/test/fixtures/paid-calculator--daleel.png",
+			"hash": "ePPi/lbfyHIH7Bt9WawUhfzyDKLNjEpZ1zS/wmmVkrA=",
+			"size": 4216
+		},
+		{
+			"name": "/test/fixtures/parser.png",
+			"hash": "OSut7LXRRLXenk+N16gmrbBOvpgVhgoTe0w+KadoD+8=",
+			"size": 5824
+		},
+		{
+			"name": "/test/fixtures/pharmacy-tools--bugvert.png",
+			"hash": "ihAQniV/aEMuDSl+v+W+iM2ZNf04/fq3/00wcGkybKw=",
+			"size": 72876
+		},
+		{
+			"name": "/test/fixtures/pharmacy-tools--pillbug.png",
+			"hash": "cZ832+sIqwjXZRcMYmb5pcQrldSb8+0ryx0lo59R0mM=",
+			"size": 4195
+		},
+		{
+			"name": "/test/fixtures/plan-maker--express.png",
+			"hash": "SyOyLy4cgNV77NVvQDqrZS7uhi7GZunQMouc3VzW84o=",
+			"size": 5054
+		},
+		{
+			"name": "/test/fixtures/plan-maker--full.png",
+			"hash": "SEFHyO8jnpyFJ4y7XncDc5aaJqaLGrXX17G1olgOEFU=",
+			"size": 5566
+		},
+		{
+			"name": "/test/fixtures/prep--floe.png",
+			"hash": "vOwddQxPt4atCpsFUDS+OsRQUKChT51e21eGdN9NDxs=",
+			"size": 9713
+		},
+		{
+			"name": "/test/fixtures/prep--prep.png",
+			"hash": "7y5MBuqaetfNdv/raCJHgC7dD40V/b1EmvuZuQ6CJ5Q=",
+			"size": 4005
+		},
+		{
+			"name": "/test/fixtures/protocols.png",
+			"hash": "fRjUD8XA0s09sB11QFcT6o8LDyNoJmrh1UNZfJyPcS8=",
+			"size": 17302
+		},
+		{
+			"name": "/test/fixtures/qisma-mizan--express.png",
+			"hash": "KwvXbX7Q1gn7vcooLvFwHwZYsso2QLThBV1FoIb/qWg=",
+			"size": 6506
+		},
+		{
+			"name": "/test/fixtures/qisma-mizan--full.png",
+			"hash": "JMBSlkmbLW11Ov6T+ArIWREWJS9alc0Z56lFQNe5wgs=",
+			"size": 9980
+		},
+		{
+			"name": "/test/fixtures/roi--express.png",
+			"hash": "MXe0nk6O9sHrYWSoUCxqhWr5mN+jLqe1lDRB8rbQ7+c=",
+			"size": 13788
+		},
+		{
+			"name": "/test/fixtures/roi--full.png",
+			"hash": "S6TFzJiwsRudfh/TUp+7kWOunBJtc3eEPHFMqGlKbjA=",
+			"size": 33565
+		},
+		{
+			"name": "/test/fixtures/solver.png",
+			"hash": "9zph44UkS9WPD2AkfHuRVCRwunRtqb/O2k3w231PywY=",
+			"size": 33551
+		},
+		{
+			"name": "/test/fixtures/survival-mirror.png",
+			"hash": "U54WqGXA5TaFcxumVhxSi/R8KDwsBpuEL2AUq+RVjAM=",
+			"size": 4044
+		},
+		{
+			"name": "/test/fixtures/text-tools--text.png",
+			"hash": "PrfI7R89MWjdTH4PF6EAXsIsPK+1yiNhvOVmnqldAW8=",
+			"size": 4858
+		},
+		{
+			"name": "/test/fixtures/text-tools--weft.png",
+			"hash": "Yh45fpwXmDpxSb8n5uFkDwbOE9MsDWQndT5pkxe+QtI=",
+			"size": 28946
+		},
+		{
+			"name": "/test/fixtures/to-do.png",
+			"hash": "elXQ1ppOz201EydFz56Vc+rnUlBv2fyjquM8V87jMLs=",
+			"size": 3666
+		},
+		{
+			"name": "/test/fixtures/workspace.png",
+			"hash": "KO07eVGwCSz/RFm5fDWtx05lW2jVH1T2tpiAgZZsnbw=",
+			"size": 1445
+		},
+		{
+			"name": "/test/golden/hashes.json",
+			"hash": "lVwrk8paieFcEP3/PIKQTIvMMm6C84K7huE1spStelc=",
+			"size": 1113
+		},
+		{
+			"name": "/test/golden/hooks.json",
+			"hash": "jb1Mi18+q6yUdeO/f2G6QJuX75Lr3LoHhpGDbab2i60=",
+			"size": 1060
+		},
+		{
+			"name": "/test/golden/links.json",
+			"hash": "EoDLh0lx0zOwmZOK8WL9sTkiWzJI8kqox4H5/JsiUSk=",
+			"size": 27428
+		},
+		{
+			"name": "/test/golden/make.mjs",
+			"hash": "dhMbY6ItNeKB3eG1ZRJToylapj0KJRrr7P0solDCbqc=",
+			"size": 3597
+		},
+		{
+			"name": "/test/head.mjs",
+			"hash": "JDKTpKvJh+59vAeAM56o/8vNU4ZEBIvTFdNfRW9jCWs=",
+			"size": 4378
+		},
+		{
+			"name": "/test/home.mjs",
+			"hash": "xNasf+15qh0BMHDZZcHStuXZDiI6lyaByWH5AqDueTE=",
+			"size": 9367
+		},
+		{
+			"name": "/test/i18n.mjs",
+			"hash": "8paUoaLfroV+Bkqs3nHeS+nRvSGy7JTJS4fYWBhAj3Y=",
+			"size": 2603
+		},
+		{
+			"name": "/test/ico.mjs",
+			"hash": "a77O7TKW4i2OcDYYRfcdQoSmGyLoQoPXAhWpdkKr+ao=",
+			"size": 6404
+		},
+		{
+			"name": "/test/ico-fixtures.mjs",
+			"hash": "rKCTJyHe0xksjg8o0ihkNoBQ3X5+cIVnwl57redYKrg=",
+			"size": 4526
+		},
+		{
+			"name": "/test/icoexport.mjs",
+			"hash": "sUWQk2+/DOKGxIpAlIjN4liP1j/9B15FK5hmmyKpi70=",
+			"size": 3558
+		},
+		{
+			"name": "/test/known.mjs",
+			"hash": "oXVTG5SjaF8PItNaQvDXyHC4bRsxbzHaoLm1S30Bl84=",
+			"size": 6119
+		},
+		{
+			"name": "/test/launcher.mjs",
+			"hash": "XHjrxKtciQArTRuWdKLCMbzyw6N2Zxa66Iwqx8I4A5w=",
+			"size": 8900
+		},
+		{
+			"name": "/test/links.json",
+			"hash": "yS8Azjmnv9L6UuEaz8Kw5PSkVfuNukEpYPuHZ73eEf4=",
+			"size": 9873
+		},
+		{
+			"name": "/test/links-export.mjs",
+			"hash": "Ix64bFy9nCD/fV0QKtpvci5nbP+0SCQO7i/ju7xS9xA=",
+			"size": 21273
+		},
+		{
+			"name": "/test/links-read.mjs",
+			"hash": "/3Ba0N0cE5E359IIVcz+Sc/YyWGRgYBwCp/3g9x1oeQ=",
+			"size": 4001
+		},
+		{
+			"name": "/test/lowres.mjs",
+			"hash": "zMyiohziS52HGEaqce4N5ptJFFvYSf5NbsNZM5MCjHI=",
+			"size": 3334
+		},
+		{
+			"name": "/test/markup.mjs",
+			"hash": "iBXXCvfb4imQ3UXYtSa/qpfss0YQfsJYXsY9fetuFKk=",
+			"size": 8566
+		},
+		{
+			"name": "/test/netlify.mjs",
+			"hash": "bPS7mcDTCjpgXOGxE8zkrCJoQdNWKyaU0XX3v73lJHc=",
+			"size": 21870
+		},
+		{
+			"name": "/test/nocomments.mjs",
+			"hash": "ybDKq1VmeSn5E4hfUQUpFee3LmndZHs30HbbNoJLPSA=",
+			"size": 8200
+		},
+		{
+			"name": "/test/only.mjs",
+			"hash": "wA6GXJHPgPybRWiYlGbPpLbKAtg1D4zOZ/rrOwP32E0=",
+			"size": 4758
+		},
+		{
+			"name": "/test/parity.mjs",
+			"hash": "1E/Qvz4JNnTYLSz27PxpWvbML8OOKYSJZCltOvdX48Y=",
+			"size": 2051
+		},
+		{
+			"name": "/test/perf.mjs",
+			"hash": "3HDF9MeRDLaRXH+lqanWIyhvXtlaZIpPA1PTMQYSEpc=",
+			"size": 12843
+		},
+		{
+			"name": "/test/pin-ui.mjs",
+			"hash": "iz18Uf1l9dnY3E0hXH6qUxuNuc+UrU6roaoX0iKzxr4=",
+			"size": 5722
+		},
+		{
+			"name": "/test/pins.mjs",
+			"hash": "Sj7cOYSFeDcJyehJlXNYV/RE0c5QY+3dMgJpIpGRTYE=",
+			"size": 6060
+		},
+		{
+			"name": "/test/polish.mjs",
+			"hash": "d4vlGsWsNPqC1yO7wykRjEgS1Z9Z2J+fqqKv17Wp12I=",
+			"size": 4886
+		},
+		{
+			"name": "/test/polish-ui.mjs",
+			"hash": "OmMZ8oxGWON+PWG+K8VA0IaBmqiWqEFIEnZofXkUtzQ=",
+			"size": 4623
+		},
+		{
+			"name": "/test/protocols.mjs",
+			"hash": "jZ6GogQb2Xxrm1nlJN39RUiQOvHzhYa3Z1mgF4rKWPk=",
+			"size": 2951
+		},
+		{
+			"name": "/test/proxy.mjs",
+			"hash": "b48Y8pcsrhTsiVdi2I9XBKI8bB6Nyf7tGE1Nd1sZCOU=",
+			"size": 14322
+		},
+		{
+			"name": "/test/proxy-request.mjs",
+			"hash": "6nDRvrgqrUbX5BRtZjFp5Kpx2y7UYNRGAqOZdcpA83o=",
+			"size": 1259
+		},
+		{
+			"name": "/test/run-all.mjs",
+			"hash": "1LRXSS6NPkQB7Vm+QUMWwHYNhKtW8+MoQ0n50rR/wGE=",
+			"size": 1630
+		},
+		{
+			"name": "/test/sample-output/atlas.6b81ef06.webp",
+			"hash": "a4HvBhPU/3zx+F3d6lnVpl37x+gYPX9AgeA0tERh4vU=",
+			"size": 87216
+		},
+		{
+			"name": "/test/sample-output/glyph-atlas.0497b0ac.webp",
+			"hash": "BJewrJaskSBlUHryzJq3sU4+bhE2G2qXks4jmHuSqsE=",
+			"size": 12860
+		},
+		{
+			"name": "/test/sample-output/glyphs.3ae1d408.svg",
+			"hash": "OuHUCBBWKqgbMKcw+FEtuPEOjQCbDVWK3B5Lq14XJXU=",
+			"size": 15917
+		},
+		{
+			"name": "/test/sample-output/harvest-report.json",
+			"hash": "d9uwILsFnVDTBHzFQ+DWmDpD2pk+7gfXS3AUebTvCF0=",
+			"size": 19968
+		},
+		{
+			"name": "/test/sample-output/manifest.v2.json",
+			"hash": "ql1dOyyE0yAZgNzd5qDOjBrrDIarN1q62Q7KriKuICM=",
+			"size": 19005
+		},
+		{
+			"name": "/test/search.mjs",
+			"hash": "GzN4snrmL5TAPcG6DRsezsuvk/XNY22UMr1G/SP7IdE=",
+			"size": 4537
+		},
+		{
+			"name": "/test/site-reports.mjs",
+			"hash": "VNc+oGuNXftB8oGU+MdXI9gli2QvKI6M1HDhpzlgTO0=",
+			"size": 4587
+		},
+		{
+			"name": "/test/sources.mjs",
+			"hash": "NfHzKFLqsnYYVn/AYD6gXIvPxNHFUrlORYRuB2PzSpo=",
+			"size": 8056
+		},
+		{
+			"name": "/test/speed.mjs",
+			"hash": "Ddbeu6CmDWqNYs7RVMxtngd76CsQ7i91dIu1zxj8ifI=",
+			"size": 2075
+		},
+		{
+			"name": "/test/stability.mjs",
+			"hash": "aMnynjNB7xfrkgrarN3473JrspTBShtZBlnAO3lUNRk=",
+			"size": 4245
+		},
+		{
+			"name": "/test/stall.mjs",
+			"hash": "aqJ7I7z930phyPPmzGPPQADuaWvuCyroPFNMNTha0Vc=",
+			"size": 4905
+		},
+		{
+			"name": "/test/stall-ui.mjs",
+			"hash": "+uiWfl4P340NAZ/Oq1p1OHIGzV/z9vxqMosatSw1MRY=",
+			"size": 7177
+		},
+		{
+			"name": "/test/svgtext.mjs",
+			"hash": "R8DMsjnq0MNJN+Afzb0DwWiEdsfYnZ6Ah0SCIOEtk+g=",
+			"size": 3507
+		},
+		{
+			"name": "/test/trace.mjs",
+			"hash": "H8b6gqffGWyQzA295ULg0dzCHelO2ffWz4266EPLcJ4=",
+			"size": 5082
+		},
+		{
+			"name": "/test/ui.mjs",
+			"hash": "3xC0TpRhfoQHrvxxqdTT2o6CAI+liptdGi4sqQ5jRGw=",
+			"size": 18770
+		},
+		{
+			"name": "/test/util.mjs",
+			"hash": "UPmMw60g61e7zUHDhs47j6DcxaVHUUR2tBNDAxyaXNU=",
+			"size": 2658
+		},
+		{
+			"name": "/test/v4-contract.mjs",
+			"hash": "8pz3oC+GfQ4QyrZNKXny0HSKJa97W16qTpDeDvinxvY=",
+			"size": 9869
+		},
+		{
+			"name": "/test/v4-ui.mjs",
+			"hash": "fs+Osrw+unijv4Un5Jcv8hym8W4za2QjsOpLh3yHh/c=",
+			"size": 7954
+		},
+		{
+			"name": "/test/workflow.mjs",
+			"hash": "VeKoWpkTumL4wLsoOD6LUuABFiX6101jixK+GqT40WU=",
+			"size": 9242
+		},
+		{
+			"name": "/test/workflow-fixtures/links-base.json",
+			"hash": "c6Eje4eIffdzFZ+xpeNvfsHIc29jqAZmLGXwgreycKc=",
+			"size": 1524
+		},
+		{
+			"name": "/test/workflow-fixtures/links-head.json",
+			"hash": "PQzfJ1mzf+SnLpfRMFRnS4qphHjm/sqagfviYAqBVbg=",
+			"size": 1548
+		},
+		{
+			"name": "/test/workflow-fixtures/links-labels.json",
+			"hash": "rI69PClpeqkXEZNsaT9dmElA54fWdbhDn0gyXiPS5Uo=",
+			"size": 1537
+		},
+		{
+			"name": "/test/workflow-fixtures/pr-body.snap.md",
+			"hash": "rsGVih5IGhTVF5VBfWxXhYdql85FCyEOl2nVPYsevyI=",
+			"size": 904
+		},
+		{
+			"name": "/test/workflow-fixtures/report.json",
+			"hash": "QfO9Lovgj+mu8eMTXiw35rL/g14tsfuGRgNK5w/ES4E=",
+			"size": 1966
+		},
+		{
+			"name": "/test/workspace.mjs",
+			"hash": "QLfs2Ox2lZvE+JhkCgRqxZ7FDiuaFpyZNt+bJCsK1HY=",
+			"size": 14004
+		},
+		{
+			"name": "/vercel.json",
+			"hash": "UI3otsKf6iHGOyxdOo7W9pqpn/lrgtq8p5500Oa++LE=",
+			"size": 1094
+		}
+	],
+	"links": {
+		"stats": "https://data.jsdelivr.com/v1/stats/packages/gh/datakid/harvest-studio@main"
+	}
+}

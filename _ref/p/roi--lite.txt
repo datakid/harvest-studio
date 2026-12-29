@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f1f4f5">
+<meta name="description" content="حساب العائد على حالات العجز وتوزيعه بالتساوي">
+<title>العائد السريع</title>
+<link rel="icon" type="image/svg+xml" href="images/icon.svg">
+<link rel="alternate icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@200;300;400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<script src="js/engine.js" defer></script>
+<script src="js/i18n.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/report.js" defer></script>
+<script src="js/export.js" defer></script>
+</head>
+<body data-view="cases">
+<svg class="defs" width="0" height="0" aria-hidden="true"><defs id="pearlDefs"></defs></svg>
+
+<header class="bar">
+  <div class="brand"><img src="images/icon.svg" alt="" width="34" height="34"><h1 data-t="title"></h1></div>
+  <nav class="tabs">
+    <button type="button" data-act="tab" data-tab="cases" data-t="navCases"></button>
+    <button type="button" data-act="tab" data-tab="people" data-t="navPeople"></button>
+    <button type="button" data-act="tab" data-tab="report" data-t="navReport"></button>
+  </nav>
+  <div class="tools">
+    <button type="button" class="textBtn" data-act="lang" data-t="language"></button>
+    <a class="iconBtn" href="https://roi-calculator-eight-omega.vercel.app/" target="_blank" rel="noopener noreferrer" data-tip="fullApp"><svg viewBox="0 0 24 24"><path d="M8 16 17 7M9 7h8v8"/></svg></a>
+    <button type="button" class="iconBtn" data-act="theme" data-tip="theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+    <button type="button" class="iconBtn" data-act="settings" data-tip="settings"><svg viewBox="0 0 24 24"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg></button>
+  </div>
+</header>
+
+<main class="shell">
+  <aside class="stage" id="stage">
+    <div class="pearl" id="stagePearl"></div>
+    <div class="stageText">
+      <p class="label" data-t="grand"></p>
+      <p class="total" id="stageTotal"></p>
+      <p class="note" id="pearlNote" aria-live="off"></p>
+      <dl class="split" id="stageSplit"></dl>
+    </div>
+    <ul class="layers" id="stageLayers"></ul>
+  </aside>
+
+  <section class="view" id="view-cases">
+    <div class="viewHead">
+      <div><h2 data-t="casesTitle"></h2><p data-t="casesHint"></p></div>
+      <div class="row">
+        <button type="button" class="btn" data-act="togglePanel" data-panel="pasteCases" data-t="pasteCases"></button>
+        <button type="button" class="btn primary" data-act="addCase" data-t="addCase"></button>
+      </div>
+    </div>
+    <div class="paste" id="pasteCases" hidden>
+      <label for="pasteCasesArea" data-t="pasteCasesHint"></label>
+      <textarea id="pasteCasesArea" rows="4" data-ph="pasteCasesPh"></textarea>
+      <div class="row end">
+        <button type="button" class="btn" data-act="togglePanel" data-panel="pasteCases" data-t="cancel"></button>
+        <button type="button" class="btn primary" data-act="applyPasteCases" data-t="addCase"></button>
+      </div>
+    </div>
+    <div id="casesList"></div>
+  </section>
+
+  <section class="view" id="view-people">
+    <div class="viewHead">
+      <div><h2 data-t="peopleTitle"></h2><p data-t="peopleHint"></p></div>
+      <div class="row">
+        <button type="button" class="btn" data-act="togglePanel" data-panel="pasteNames" data-t="pasteNames"></button>
+        <button type="button" class="btn primary" data-act="addPerson" data-t="addPerson"></button>
+      </div>
+    </div>
+    <div class="paste" id="pasteNames" hidden>
+      <label for="pasteNamesArea" data-t="pasteNamesHint"></label>
+      <textarea id="pasteNamesArea" rows="4" data-ph="namesPh"></textarea>
+      <div class="row end">
+        <button type="button" class="btn" data-act="togglePanel" data-panel="pasteNames" data-t="cancel"></button>
+        <button type="button" class="btn primary" data-act="applyPasteNames" data-t="addNames"></button>
+      </div>
+    </div>
+    <div class="row peopleTools">
+      <div class="batch">
+        <input type="text" id="batchPrefix" maxlength="20" data-in="prefix" data-tip="prefixLabel">
+        <input type="text" id="batchCount" inputmode="numeric" maxlength="3" value="5" data-in="digits" data-tip="countLabel">
+        <button type="button" class="btn" data-act="addMany" data-t="addMany"></button>
+      </div>
+      <button type="button" class="btn quiet" data-act="pickPeopleFile" data-t="importFile"></button>
+      <button type="button" class="btn quiet" data-act="template" data-t="template"></button>
+      <input type="file" id="peopleFile" accept=".xlsx,.xls,.csv" hidden>
+    </div>
+    <div class="row peopleBar" id="peopleBar">
+      <label class="tick"><input type="checkbox" id="selectAll" data-ch="selectAll"><span data-t="selectAll"></span></label>
+      <input type="search" id="peopleSearch" data-in="search" data-ph="search" data-tip="search" autocomplete="off">
+      <button type="button" class="btn quiet" id="removeSelected" data-act="removeSelected"></button>
+      <button type="button" class="btn quiet" data-act="clearPeople" data-t="clearAll"></button>
+    </div>
+    <div id="peopleList"></div>
+  </section>
+
+  <section class="view" id="view-report"><div id="report"></div></section>
+</main>
+
+<dialog class="sheet" id="settings" aria-labelledby="settingsTitle">
+  <div class="sheetHead"><h2 id="settingsTitle" data-t="settings"></h2><button type="button" class="iconBtn" data-act="closeDialog" data-tip="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="sheetBody" id="settingsBody"></div>
+  <input type="file" id="backupFile" accept=".json,application/json" hidden>
+</dialog>
+
+<dialog class="modal" id="exportWarn" aria-labelledby="exportWarnTitle">
+  <h2 id="exportWarnTitle" data-t="exportWarnTitle"></h2>
+  <p id="exportWarnBody"></p>
+  <div class="row end">
+    <button type="button" class="btn" data-act="closeDialog" data-t="cancel"></button>
+    <button type="button" class="btn primary" data-act="exportAnyway" data-t="exportAnyway"></button>
+  </div>
+</dialog>
+
+<div class="cal" id="calendar" role="dialog" hidden></div>
+<div class="toasts" id="toasts" role="status"></div>
+</body>
+</html>

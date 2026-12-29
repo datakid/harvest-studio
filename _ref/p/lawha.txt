@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Write plain text and download slides, documents, spreadsheets or PDF. Convert PPTX, PDF, DOCX and HTML with the layout kept or as clean text.">
+<title>Lawha: text to office files</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="lib/pptx.js"></script>
+<script defer src="lib/zip.js"></script>
+<script defer src="lib/pdf.js"></script>
+<script defer src="app.js"></script>
+<script defer src="layout.js"></script>
+<script defer src="print.js"></script>
+<script defer src="editor.js"></script>
+<script defer src="pages.js"></script>
+<script defer src="live.js"></script>
+<script defer src="ui.js"></script>
+<script defer src="export.js"></script>
+<script defer src="office.js"></script>
+</head>
+<body>
+<header>
+<div class="brand"><img src="mark.svg" width="32" height="32" alt="">Lawha</div>
+<nav aria-label="Output type">
+<button data-mode="0"><i data-i="doc"></i>Document</button>
+<button data-mode="1"><i data-i="grid"></i>Spreadsheet</button>
+<button data-mode="2"><i data-i="slides"></i>Slides</button>
+<button data-mode="3"><i data-i="printer"></i>PDF</button>
+</nav>
+<div class="actions">
+<span class="local"><i data-i="lock"></i><span class="offline">Local only</span></span>
+<button id="help" title="How to use Lawha" aria-label="Help"><i data-i="help"></i></button>
+<div class="drop download"><button id="save"><i data-i="save"></i>Download <span id="extension"></span></button><button id="formats" aria-label="Choose download format" aria-expanded="false"><i data-i="down"></i></button><div class="menu" id="files" hidden></div></div>
+</div>
+</header>
+<main>
+<canvas id="scene" width="1280" height="720" aria-hidden="true"></canvas>
+<button id="peek" title="Show preview" aria-label="Show preview"><canvas width="416" height="234"></canvas><span></span></button>
+<section class="source">
+<div class="bar"><h2>Source text</h2><button id="paste"><i data-i="paste"></i>Paste</button><button id="officeOpen"><i data-i="upload"></i>Convert file</button><button id="focus" title="Focus on text (Ctrl/⌘ + .)" aria-label="Focus on text" aria-pressed="false"><i data-i="type"></i><span>Focus</span></button></div>
+<div id="imported" hidden><span></span><button id="restore">Back to draft</button></div>
+<div id="workflow" class="switch" role="group" aria-label="Conversion" hidden><button id="preserve">Keep layout</button><button id="reflow">Text only</button></div>
+<div id="fixedInfo" hidden>
+<label class="route">Convert to<select id="target"><option value="HTML">Web page · HTML</option><option value="PPTX">PowerPoint · PPTX</option><option value="PDF">PDF</option><option value="DOCX">Word · DOCX</option><option value="PNG">PNG images · ZIP</option></select></label>
+<div id="liveMode" class="switch" role="group" aria-label="Text in the new file"><button id="liveOn">Live text</button><button id="liveOff">Flat picture</button></div>
+<p id="fixedNote" role="status"></p>
+<div id="boxes"></div>
+</div>
+<div id="tools" role="group" aria-label="Formatting"><button id="bold" title="Bold (Ctrl+B)" aria-label="Bold"><strong>B</strong></button><button id="heading" title="Heading" aria-label="Heading">H2</button><span></span><button id="bullets" title="Bulleted list" aria-label="Bulleted list"><i data-i="list"></i></button><button id="numbered" title="Numbered list" aria-label="Numbered list"><i data-i="ordered"></i></button><span></span><button id="direction" title="Text direction: automatic"><i data-i="direction"></i><small>Auto</small></button><button id="insert" title="Insert break (Ctrl+Enter)"><i data-i="break"></i><span id="insertLabel"></span></button></div>
+<textarea dir="auto" aria-label="Source text" id="input" placeholder="Paste or type your text here…" spellcheck="false"></textarea>
+<div class="foot"><span id="count"></span><span id="tip"></span><button id="clear" title="Clear text"><i data-i="trash"></i>Clear</button></div>
+</section>
+<section class="preview">
+<div class="bar"><h2>Preview</h2><button id="setup"><i data-i="sliders"></i>Page setup</button><div class="drop"><button id="theme" aria-expanded="false" aria-label="Theme"><canvas width="160" height="90"></canvas><span id="preset"></span><i data-i="down"></i></button><div class="menu" id="themes" hidden></div></div><button id="expand" title="Expand preview" aria-label="Expand preview"><i data-i="expand"></i></button></div>
+<div class="stage"><canvas id="page" aria-label="Output preview"></canvas><p id="empty" hidden>Type or paste text to see your preview</p></div>
+<div class="stepper"><button id="earlier" aria-label="Previous"><i data-i="left"></i></button><span id="position"></span><button id="later" aria-label="Next"><i data-i="right"></i></button></div>
+<div class="film"><div id="thumbs"></div></div>
+</section>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle">
+<div class="bar"><h2 id="guideTitle">Working with Lawha</h2><button id="close" aria-label="Close">✕</button></div>
+<article>
+<p><b>Write.</b> Type or paste text, pick an output at the top, then download. Start headings with # or ##, bullets with a dash, and put --- on its own line for a new slide or page.</p>
+<p><b>Focus.</b> Press Focus or Ctrl/⌘ + . to clear everything but your words. A small live page stays in the corner on wide screens. Press Esc to return.</p>
+<p><b>Convert.</b> Choose Convert file or drop a file anywhere. Then choose one of two ways.</p>
+<p><b>Keep layout</b> holds artwork and positions in place and keeps text live. Edit the lines on the left, or click text in the preview to find it. Works with PPTX, HTML, PDF, DOCX and images. Rotated, gradient and overlapping text may stay in the picture or move in front.</p>
+<p><b>Text only</b> takes the words and sets them in a clean Lawha layout. Images and original positions are dropped. For a simple web page that adapts to any screen, download HTML · Clean text. This also works with XLSX and OpenDocument.</p>
+<p><b>Tables.</b> In Spreadsheet, paste a table from a web page or any tab, comma, pipe or semicolon text. Change the delimiter in Page setup if columns look wrong.</p>
+<p><b>Before you send it.</b> Fonts are named, not embedded, so another computer may substitute them. Scans need OCR elsewhere first. Imported files stay in memory only, so download before closing.</p>
+<button id="sample">Load an example</button>
+</article>
+</dialog>
+<dialog id="settings" aria-labelledby="setupTitle">
+<div class="bar"><h2 id="setupTitle">PDF and print setup</h2><button id="done" aria-label="Close settings">✕</button></div>
+<div class="config"><div class="proof"><canvas id="proof"></canvas><div><button id="back" aria-label="Previous proof page">‹</button><span id="sheetInfo"></span><button id="forward" aria-label="Next proof page">›</button></div></div>
+<div class="controls">
+<label data-for="3">Design<select id="design"><option>Editorial</option><option>Simple</option><option>Compact</option></select></label>
+<label data-for="2">New slide at<select id="split"><option value="manual">Separators only</option><option value="headings">Separators + headings</option></select></label>
+<label data-for="1">Delimiter<select id="delimiter"><option value="auto">Automatic</option><option value="tab">Tab</option><option value=",">Comma</option><option value=";">Semicolon</option><option value="|">Pipe</option><option value="spaces">Spaces</option></select></label>
+<label data-for="1">Scaling<select id="fit"><option value="width">Fit all columns</option><option value="one">Fit sheet on one page</option><option value="panels">Split wide tables</option></select></label>
+<label>Paper<select id="paper"><option data-for="2" value="Slide">16:9 slide</option><option>A4</option><option>Letter</option><option>Legal</option><option>A3</option></select></label>
+<label>Orientation<select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+<label>Margins<select id="margin"><option value="0">None</option><option value="18">Narrow · ¼ in</option><option value="36">Normal · ½ in</option><option value="72">Wide · 1 in</option></select></label>
+<label data-for="013">Text size<select id="size"><option value="8">8 pt</option><option value="10">10 pt</option><option value="12">12 pt</option><option value="14">14 pt</option><option value="16">16 pt</option></select></label>
+<label data-for="1"><input type="checkbox" id="header"> Repeat first row as header</label>
+<label><input type="checkbox" id="number"> Page numbers</label>
+<label>Pages<input id="range" placeholder="All, or 1-3, 5"></label>
+<small id="status" role="status"></small>
+</div></div>
+<div class="bottom"><button id="reset">Reset</button><button id="print"><i data-i="printer"></i>Print</button><button id="makePDF"><i data-i="save"></i>Download PDF</button></div>
+</dialog>
+<dialog id="pdfJob" aria-labelledby="pdfLabel"><div class="bar"><h2 id="pdfLabel">Creating PDF</h2></div><article><p id="pdfState" role="status"></p><progress id="pdfMeter"></progress><div class="reviewActions"><button id="pdfCancel">Cancel</button></div></article></dialog>
+<dialog id="review" aria-labelledby="reviewTitle">
+<div class="bar"><h2 id="reviewTitle">Reading file</h2></div>
+<article>
+<strong id="filename"></strong>
+<progress id="progress"></progress>
+<div class="choices"><button id="keepImport" hidden><b>Keep layout</b><span>Artwork and positions stay. Text stays live.</span></button><button id="acceptImport" hidden><b>Text only</b><span>Just the words, in a clean new layout.</span></button></div>
+<p id="report" role="status"></p>
+<pre id="excerpt" dir="auto" hidden></pre>
+<small id="temporary" hidden>Imports stay in memory. Download your edits before closing.</small>
+<div class="reviewActions"><button id="cancelImport">Cancel</button></div>
+</article>
+</dialog>
+<input type="file" hidden accept=".html,.htm,.png,.jpg,.jpeg,.webp,.pdf,.docx,.pptx,.xlsx,.txt,.md,.tsv,.csv,.ods,.odt,.odp" id="pick">
+<div id="dropzone" hidden><canvas width="1280" height="720"></canvas><p>Drop to convert</p></div>
+<div id="printout"></div>
+<div role="status" hidden id="toast"></div>
+</body>
+</html>

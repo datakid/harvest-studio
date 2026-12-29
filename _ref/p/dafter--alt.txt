@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbfaf6">
+<meta name="description" content="Add items with a price, stock and what was dispensed. See what is left and what it is worth.">
+<title>Materia — stock ledger</title>
+<link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
+<script>(function(){try{var p=localStorage.getItem('materia.theme')||'system';document.documentElement.dataset.theme=p==='dark'||(p!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}catch(e){}})()</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><img class="mark" src="favicon.svg" alt="" width="26" height="26"><em>Materia</em></div>
+    <button class="btn ghost" id="ledgers" aria-haspopup="dialog"><svg viewBox="0 0 16 16"><path d="M2 2.5h12v9H2zM4.5 5h7M4.5 7.5h4M3 14h10"/></svg>Ledgers</button>
+    <input id="title" class="title" dir="auto" autocomplete="off" spellcheck="false" placeholder="Untitled ledger" aria-label="Ledger title">
+    <div class="find">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+      <input id="find" placeholder="Filter" autocomplete="off" spellcheck="false" aria-label="Filter records">
+      <button id="clearFind" aria-label="Clear filter" hidden><svg viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8"/></svg></button>
+    </div>
+    <button class="btn ghost" id="colsBtn">Columns</button>
+    <button class="btn ghost" id="impBtn">Import</button>
+    <button class="btn solid" id="outBtn">Print &amp; export</button>
+    <div class="themes" id="themeBtn" role="group" aria-label="Theme"></div>
+  </header>
+
+  <section class="add" id="add" aria-label="Add an item">
+    <input id="qName" dir="auto" placeholder="Add an item…" autocomplete="off" spellcheck="false" enterkeyhint="next" aria-label="Item name">
+    <div class="nums" id="qNums">
+      <label><span data-for="price">Price</span><input id="qPrice" inputmode="decimal" placeholder="0" autocomplete="off" enterkeyhint="next"></label>
+      <label><span data-for="stock">Stock</span><input id="qStock" inputmode="decimal" placeholder="0" autocomplete="off" enterkeyhint="next"></label>
+      <label><span data-for="exp">Dispensed</span><input id="qExp" inputmode="decimal" placeholder="0" autocomplete="off" enterkeyhint="done"></label>
+      <div class="worth"><span data-for="val">Value</span><output id="qVal">0.00</output></div>
+    </div>
+    <div class="step" id="qCopies" data-min="1" data-max="50" data-tip="Same item at several prices">
+      <button data-d="-1" tabindex="-1" aria-label="Fewer rows">−</button>
+      <span class="x">×</span>
+      <input value="1" inputmode="numeric" autocomplete="off" aria-label="Number of rows">
+      <button data-d="1" tabindex="-1" aria-label="More rows">+</button>
+    </div>
+    <button class="btn solid" id="qAdd">Add <kbd>↵</kbd></button>
+    <p class="hint" id="qHint"></p>
+  </section>
+
+  <section class="sum" id="sum" aria-label="Value" hidden>
+    <div class="big"><span id="vLabel">Value left</span><strong id="vLeft">0.00</strong></div>
+    <div class="flow">
+      <div class="bar" aria-hidden="true"><i id="vBar"></i></div>
+      <div class="figs"><span>Stock value <b id="vAll"></b></span><span>Dispensed value <b id="vOut"></b></span></div>
+    </div>
+  </section>
+
+  <main class="grid" id="grid">
+    <table id="tbl"><thead></thead><tbody></tbody><tfoot></tfoot></table>
+    <div class="empty" id="noHits" hidden><h2>No matching items</h2><button class="btn ghost" id="resetFind">Clear filter</button></div>
+    <div class="empty" id="empty" hidden>
+      <h2>What do you have in stock?</h2>
+      <p>Type your first item above, or bring in a list you already keep.</p>
+      <div class="start"><button class="btn solid" id="goFile">Choose a file</button><button class="btn ghost" id="goPaste">Paste rows</button><button class="btn ghost" id="goSample">Load sample</button></div>
+    </div>
+  </main>
+
+  <footer class="bottom">
+    <div class="history"><button id="undo" aria-label="Undo" title="Undo (Ctrl / ⌘ Z)" disabled><svg viewBox="0 0 16 16"><path d="M6 2.5 2 6l4 3.5M2 6h7.5a3.5 3.5 0 0 1 0 7H7"/></svg></button><button id="redo" aria-label="Redo" title="Redo (Ctrl / ⌘ Shift Z)" disabled><svg viewBox="0 0 16 16"><path d="m10 2.5 4 3.5-4 3.5M14 6H6.5a3.5 3.5 0 0 0 0 7H9"/></svg></button></div>
+    <div class="status" id="status"></div>
+  </footer>
+</div>
+
+<div class="pop" id="sug" role="listbox" hidden></div>
+<div class="pop cols" id="cols" hidden></div>
+<form class="pop move" id="move" aria-label="Dispense or receive" novalidate hidden>
+  <h3 id="mvName" dir="auto"></h3>
+  <div class="seg two" id="mvDir"><button type="button" data-dir="1">Dispense</button><button type="button" data-dir="-1">Receive</button></div>
+  <div class="mvline"><input id="mvQty" inputmode="decimal" placeholder="How many?" autocomplete="off" enterkeyhint="done" aria-label="Quantity"><button class="btn solid" id="mvGo">Dispense</button></div>
+  <p class="hint" id="mvNote" role="status"></p>
+</form>
+<div class="scrim" id="scrim"></div>
+
+<aside class="sheet" id="sheet" aria-label="Print and export">
+  <header>
+    <h2>Print <em>&amp;</em> export</h2>
+    <button class="ic" id="sheetX" aria-label="Close"><svg viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8"/></svg></button>
+  </header>
+  <div class="fld">
+    <span>Rows per page</span>
+    <div class="line">
+      <div class="step" id="pPer" data-min="5" data-max="200">
+        <button data-d="-1" tabindex="-1" aria-label="Fewer">−</button>
+        <input value="25" inputmode="numeric" autocomplete="off" aria-label="Rows per page">
+        <button data-d="1" tabindex="-1" aria-label="More">+</button>
+      </div>
+      <div class="chips" id="pPre"></div>
+    </div>
+  </div>
+  <div class="fld">
+    <span>Cumulative sum</span>
+    <div class="seg" id="pMode">
+      <button data-v="none">Off</button>
+      <button data-v="run">Running</button>
+      <button data-v="page">Page end</button>
+    </div>
+    <p class="hint" id="pModeHint"></p>
+  </div>
+  <div class="fld" id="pSumF">
+    <span>Sum these columns</span>
+    <div class="chips" id="pSum"></div>
+  </div>
+  <div class="pv" id="pv"></div>
+  <p class="hint" id="pInfo"></p>
+  <div class="acts">
+    <button class="btn ghost" id="xlsxBtn">Export .xlsx</button>
+    <button class="btn solid" id="printBtn">Print</button>
+  </div>
+</aside>
+
+<dialog class="imp" id="imp" aria-labelledby="impH">
+  <header>
+    <h2 id="impH">Import <em>items</em></h2>
+    <button class="ic" id="impX" aria-label="Close"><svg viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8"/></svg></button>
+  </header>
+  <div class="ibody">
+    <button class="drop" id="impDrop"><b>Choose a file</b><span id="impName"></span></button>
+    <input type="file" id="impFile" accept=".xlsx,.xlsm,.xls,.ods,.csv" hidden>
+    <textarea id="impPaste" rows="3" placeholder="…or paste rows copied from Excel or Google Sheets here" aria-label="Paste rows"></textarea>
+    <div class="isec" id="impBody" hidden>
+      <div class="fld" id="impSheetsF"><span>Sheet</span><div class="chips" id="impSheets"></div></div>
+      <div class="fld"><span>Preview</span><div class="ipv" id="impPv"></div><p class="hint" id="impInfo" role="status"></p></div>
+      <div class="fld" id="impHeldF"><span>The stock number in this file is</span><div class="seg two" id="impHeld"><button data-held="0">Before dispensing</button><button data-held="1">What is left now</button></div></div>
+      <div class="fld" id="impModeF"><span>Items already here</span><div class="seg two" id="impMode"><button data-m="append">Keep and add</button><button data-m="replace">Replace all</button></div></div>
+      <details id="impMore"><summary>Columns and options</summary><div class="isec">
+      <div class="fld">
+        <span>Header row</span>
+        <div class="line">
+          <div class="step" id="impHdr" data-min="0" data-max="60">
+            <button data-d="-1" tabindex="-1" aria-label="Earlier row">−</button>
+            <input value="1" inputmode="numeric" autocomplete="off" aria-label="Header row number">
+            <button data-d="1" tabindex="-1" aria-label="Later row">+</button>
+          </div>
+          <p class="hint" id="impHdrHint"></p>
+        </div>
+      </div>
+      <div class="fld">
+        <span>Columns</span>
+        <div class="maps" id="impMap"></div>
+        <p class="hint">Green: header matched · yellow: likely · red: guessed from the data · violet: set by you.</p>
+      </div>
+      <div class="fld">
+        <span>Rows</span>
+        <label class="ck"><input type="checkbox" id="impDup"> Skip rows already in the ledger</label>
+        <label class="ck"><input type="checkbox" id="impCarry"> A blank name means the same item as the row above</label>
+      </div>
+      </div></details>
+    </div>
+  </div>
+  <footer class="iacts">
+    <button class="btn ghost" id="tplBtn">Download template</button>
+    <span></span>
+    <button class="btn ghost" id="impCancel">Cancel</button>
+    <button class="btn solid" id="impGo" disabled>Import</button>
+  </footer>
+</dialog>
+
+<dialog class="imp compact" id="books" aria-labelledby="bookHeading">
+  <header><h2 id="bookHeading">My <em>ledgers</em></h2><button class="ic" aria-label="Close" data-close><svg viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8"/></svg></button></header>
+  <div class="ibody">
+    <div class="choices" id="bookList"></div>
+    <form id="newBook" novalidate>
+      <input id="bookName" placeholder="New ledger title" aria-label="New ledger title" autocomplete="off" dir="auto">
+      <button class="btn solid">Create</button>
+      <label class="ck"><input type="checkbox" id="reuse">Use current columns and print settings</label>
+    </form>
+    <div class="fld"><span>Saved in this browser</span><div class="chips"><button class="btn ghost" id="backup">Back up current</button><button class="btn ghost" id="restore">Restore as new</button></div><input hidden type="file" id="restoreFile" accept=".json"><p class="hint" id="bookNote" role="status"></p></div>
+  </div>
+</dialog>
+<dialog class="imp compact" id="picker" aria-labelledby="pickHeading"><header><h2 id="pickHeading"></h2><button class="ic" aria-label="Close" data-close><svg viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8"/></svg></button></header><div class="ibody"><div class="choices" id="options"></div></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<div id="print"></div>
+
+<script src="js/vendor/xlsx.full.min.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

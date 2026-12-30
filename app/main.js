@@ -4,6 +4,7 @@ import { readLauncher, readFihrist } from './data.js';
 import { buildFiles, countFiles, saveFiles, save, contactSheet, svgFile, pngOf } from './export.js';
 import { readBlob, readFile, siteIcon, kept } from './source.js';
 import { t, say, lang } from './text.js';
+import { launcherPanel } from './launcher.js';
 
 const $ = (id) => document.getElementById(id);
 const h = (tag, props = {}, ...kids) => {
@@ -750,6 +751,7 @@ const openExport = () => {
   let stop = false;
   const foot = h('footer', {});
   const main = h('div', { className: 'ex' });
+  const launch = current === 'launcher' ? launcherPanel(h, { token: token(), start: prefs.target, remember: (v) => pref('target', v) }) : null;
   const pool = () => (out.where === 'sel' ? chosen() : out.where === 'set' ? sets[current].icons : [...sets.launcher.icons, ...sets.fihrist.icons].map((i) => ({ ...i, key: i.set + '/' + i.key }))).filter((i) => i.data);
   const job = () => ({ kind: out.kind, formats: out.formats, sizes: [...out.sizes].sort((a, b) => a - b), icons: pool(), look: lookOf, name: nameOf, faithful });
   const choice = (text, on, run, extra = {}) => h('button', { type: 'button', className: 'chip', 'aria-pressed': String(on), onclick: () => (run(), draw()), ...extra }, text);
@@ -808,12 +810,14 @@ const openExport = () => {
             out.formats.has('png') || out.formats.has('webp') ? h('h3', {}, t('sizes')) : '',
             out.formats.has('png') || out.formats.has('webp') ? h('div', { className: 'row' }, [32, 64, 128, 192, 256, 512, 1024].map((s) => choice(String(s), out.sizes.has(s), () => flip(out.sizes, s)))) : ''
           ]),
-      h('label', { className: 'check' }, h('input', { type: 'checkbox', checked: faithful, onchange: (e) => ((faithful = e.target.checked), draw()) }), h('span', {}, t('origArt')))
+      h('label', { className: 'check' }, h('input', { type: 'checkbox', checked: faithful, onchange: (e) => ((faithful = e.target.checked), draw()) }), h('span', {}, t('origArt'))),
+      ...(launch ? [launch.el] : [])
     );
     foot.replaceChildren(h('button', { type: 'button', className: 'text', onclick: sheet, disabled: !pool().length }, t('sheet')), h('button', { type: 'button', className: 'primary', disabled: !n, onclick: run }, n === 1 ? t('goOne') : t('go', { n })));
   };
   box.replaceChildren(h('header', {}, h('h2', {}, t('export')), h('button', { type: 'button', className: 'x', 'aria-label': t('close'), onclick: () => ((stop = true), box.close()) }, '×')), main, foot);
   box.oncancel = () => (stop = true);
+  box.onclose = () => launch && launch.stop();
   draw();
   box.showModal();
 };

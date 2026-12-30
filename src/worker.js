@@ -1,3 +1,4 @@
+import { unzipSync } from 'fflate';
 import {
   configureRuntime,
   runHarvest,
@@ -249,7 +250,52 @@ const restoreOne = async (r) => {
   records.set(r.key, { key: r.key, appId: r.appId, status: r.status, image, original, glyphImage, trace: r.trace || null, base: r.base || null, tint: r.tint || null, sourceTint: r.sourceTint || null, locked: !!r.locked, hash: r.hash || null, adjust: r.adjust ? cleanAdjust(r.adjust) : null });
 };
 
+const readSet = (files) => {
+  const set = {};
+  for (const [name, bytes] of Object.entries(files)) {
+    for (const [path, data] of /\.zip$/i.test(name) ? Object.entries(unzipSync(bytes)) : [[name, bytes]]) set[path.split('/').pop()] = data;
+  }
+  if (!set['manifest.v2.json']) throw new Error('manifest.v2.json is missing');
+  const manifest = JSON.parse(new TextDecoder().decode(set['manifest.v2.json']));
+  if (!manifest || !manifest.icons) throw new Error('manifest.v2.json has no icons');
+  const missing = [manifest.atlas, manifest.glyphAtlas, manifest.glyphSprite].filter(Boolean).map((p) => p.file.split('/').pop()).filter((n) => !set[n]);
+  if (missing.length) throw new Error('missing ' + missing.join(', '));
+  return { set, icons: manifest.icons };
+};
+
 const handlers = {
+  async inspect(p) {
+    const list = Object.values(readSet(p.files).icons);
+    return { icons: list.length, locked: list.filter((i) => i.locked).length };
+  },
+
+  async launcher(p, post) {
+    const previous = p.previous ? readSet(p.previous) : { set: {}, icons: {} };
+    const io = makeIo();
+    io.readOutput = async (name) => previous.set[name] || null;
+    const root = wasmBase.replace(/wasm\/$/, '');
+    const pins = await fetch(root + 'source-pins.json').then((r) => (r.ok ? r.json() : {}));
+    const keys = p.targets.map((t) => t.key);
+    const result = await runHarvest(
+      { targets: p.targets, overrides: {}, pins, adjust: {}, launcherIds: keys },
+      { profile: 'launcher', target: p.target, onTarget: async (r) => post({ progress: { key: r.key } }) },
+      io
+    );
+    const { gate, files } = result.export;
+    const made = gate.ok ? JSON.parse(new TextDecoder().decode(files['manifest.v2.json'])).icons : {};
+    const items = result.report.items;
+    const zip = gate.ok ? zipFiles(files, 'icons/') : null;
+    const value = {
+      gate,
+      zip,
+      count: Object.keys(made).length,
+      lost: gate.ok ? [...new Set([...keys, ...Object.keys(previous.icons)])].filter((k) => !made[k]) : [],
+      stale: items.filter((i) => i.status === 'stale').length,
+      copies: items.filter((i) => i.source && i.source.type === 'bundled').length
+    };
+    return { value, transfer: zip ? [zip.buffer] : [] };
+  },
+
   async configure(p) {
     if (p.wasmBase) wasmBase = p.wasmBase;
     settings = { ...settings, ...(p.settings || {}) };

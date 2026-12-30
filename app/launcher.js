@@ -39,17 +39,16 @@ const json = async (name) => {
   return r.json();
 };
 
-const make = async (worker, target, token, progress) => {
+const make = async (worker, target, token, previous, progress) => {
   const { buildTargets, extrasToTargets, mergeTargets } = await import('/launcher-targets.js');
   const targets = mergeTargets(buildTargets(await json('catalogue.json')), extrasToTargets(await json('extras.json')));
   const done = new Set();
   progress(0, targets.length);
   await worker.call('configure', { wasmBase: '/wasm/', settings: { proxyUrl: '/api/fetch', proxyToken: token } });
-  const run = await worker.call('harvest', { targets, seed: SEED, target, mode: 'separate' }, (e) => e && e.phase === 'tile' && progress(done.add(e.key).size, targets.length));
-  const out = await worker.call('build', { kind: 'launcher', patches: {}, seed: SEED, target });
-  const lost = run.items.filter((i) => i.status === 'notfound' || i.status === 'blocked').map((i) => i.key);
-  return { ...out, lost, copies: run.items.filter((i) => i.source && i.source.type === 'bundled').length, count: targets.length - lost.length };
+  return worker.call('launcher', { targets, target, previous }, (e) => progress(done.add(e.key).size, targets.length));
 };
+
+let held = null;
 
 export const launcherPanel = (h, { token, start, remember }) => {
   let target = start === 'v4' ? 'v4' : 'v3';
@@ -57,13 +56,34 @@ export const launcherPanel = (h, { token, start, remember }) => {
   const seg = h('div', { className: 'seg', role: 'group', 'aria-label': t('contract') });
   const go = h('button', { type: 'button', className: 'soft', id: 'launcherGo' }, t('launcherGo'));
   const report = h('div', { className: 'report', role: 'status' });
+  const current = h('div', { className: 'current' });
   const say = (...lines) => report.replaceChildren(...lines.filter(Boolean).map((text) => h('p', { className: 'hint' }, text)));
-  const draw = () =>
+  const picker = h('input', { type: 'file', id: 'launcherFiles', multiple: true, hidden: true, accept: '.zip,.json,.webp,.svg' });
+  const draw = () => {
     seg.replaceChildren(
       ...['v3', 'v4'].map((v) =>
         h('button', { type: 'button', 'aria-pressed': String(v === target), disabled: !!worker, onclick: () => ((target = v), remember(v), say(), draw()) }, v)
       )
     );
+    current.replaceChildren(
+      h('p', { className: 'hint' }, held ? t('setHeld', { n: held.icons, k: held.locked }) : t('setHint')),
+      h('button', { type: 'button', className: 'soft', id: 'launcherSet', disabled: !!worker, onclick: () => (held ? ((held = null), say(), draw()) : picker.click()) }, t(held ? 'setDrop' : 'setOpen'))
+    );
+  };
+  picker.addEventListener('change', async () => {
+    const reader = client();
+    try {
+      const files = {};
+      for (const file of picker.files) files[file.name] = new Uint8Array(await file.arrayBuffer());
+      held = { ...(await reader.call('inspect', { files })), files };
+      say();
+    } catch (e) {
+      say(t('setBad', { why: e.message }));
+    }
+    reader.stop();
+    picker.value = '';
+    draw();
+  });
   const stop = () => {
     if (worker) worker.stop();
     worker = null;
@@ -76,12 +96,12 @@ export const launcherPanel = (h, { token, start, remember }) => {
     go.textContent = t('cancel');
     draw();
     try {
-      const r = await make(mine, target, token, (a, b) => say(t('working', { a, b })));
+      const r = await make(mine, target, token, held && held.files, (a, b) => say(t('working', { a, b })));
       if (worker !== mine) return;
       if (!r.gate.ok) say(t('launcherGate'), ...r.gate.failures.map((f) => f.message));
       else {
         save(new Blob([r.zip], { type: 'application/zip' }), NAME);
-        say(t('launcherDone', { name: NAME, n: r.count }), r.copies ? t('launcherCopies', { n: r.copies }) : '', r.lost.length ? t('launcherLost', { list: r.lost.join(', ') }) : '');
+        say(t('launcherDone', { name: NAME, n: r.count }), r.stale ? t('launcherStale', { n: r.stale }) : '', r.copies ? t('launcherCopies', { n: r.copies }) : '', r.lost.length ? t('launcherLost', { list: r.lost.join(', ') }) : '');
       }
     } catch (e) {
       if (worker !== mine) return;
@@ -90,5 +110,5 @@ export const launcherPanel = (h, { token, start, remember }) => {
     stop();
   });
   draw();
-  return { el: h('section', { className: 'launcher' }, h('h3', {}, t('launcher')), h('p', { className: 'hint' }, t('launcherNote')), seg, go, report), stop };
+  return { el: h('section', { className: 'launcher' }, h('h3', {}, t('launcher')), h('p', { className: 'hint' }, t('launcherNote')), current, picker, seg, go, report), stop };
 };

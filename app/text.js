@@ -11,7 +11,6 @@ const T = {
   badList: ['That list has no site addresses the app can read.', 'لا تحتوي هذه القائمة على عناوين مواقع يمكن قراءتها.'],
   listSome: ['Added {n}. Not read: {list}.', 'أُضيف {n}. تعذّرت قراءة: {list}.'],
   listHeld: ['Every site in this list is already in My icons.', 'كل مواقع هذه القائمة موجودة في أيقوناتي.'],
-  contract: ['Launcher version', 'إصدار المشغّل'],
   setHint: ['To keep colours set by hand, open your current set: the zip, or manifest.v2.json with its images.', 'للإبقاء على الألوان المحددة يدويًا، افتح مجموعتك الحالية: ملف zip، أو manifest.v2.json مع صوره.'],
   setOpen: ['Open current set', 'فتح المجموعة الحالية'],
   setDrop: ['Remove current set', 'إزالة المجموعة الحالية'],

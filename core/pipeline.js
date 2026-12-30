@@ -421,7 +421,7 @@ export const readPrevious = async (targets, io) => {
           prev.set(k, {
             image: favs.get(k) || null,
             glyphImage: glyphs.get(k) || null,
-            trace: sym ? { accepted: true, d: sym.d, ...(sym.layers ? { layers: sym.layers } : {}), bytes: 0, iou: 1, reason: null } : null,
+            trace: sym ? { accepted: true, d: sym.d, ...(sym.layers ? { layers: sym.layers } : {}), bytes: 0, iou: 1, reason: null, carried: true } : null,
             tint: v.tint || null,
             tintRole: v.tintRole || null,
             v4: v.ink !== undefined && v.bbox ? { ink: v.ink, bbox: v.bbox, layers: v.layers || 1 } : null,

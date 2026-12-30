@@ -18,15 +18,18 @@ await page.click('#export');
 
 const atlases = (names) => names.filter((n) => /^(glyph-atlas|atlas|glyphs)\./.test(n)).sort();
 
-for (const target of ['v3', 'v4']) {
-  await check('the Launcher files from the screen match the command line, ' + target, async () => {
-    await page.click(`.launcher .seg button:text-is("${target}")`);
+for (const target of ['v4']) {
+  await check('the Launcher files match what the launcher workflow builds', async () => {
+    assert.equal(await page.locator('.launcher .seg').count(), 0);
     const [download] = await Promise.all([page.waitForEvent('download', { timeout: 150000 }), page.click('#launcherGo')]);
     const zip = unzipSync(new Uint8Array(fs.readFileSync(await download.path())));
     const out = fs.mkdtempSync(path.join(os.tmpdir(), 'set-'));
     execFileSync(process.execPath, ['cli/harvest.mjs', '--set', 'launcher', '--links', 'config/catalogue.json', '--from', 'config/known-icons', '--target', target, '--out', out], { cwd: studioDir });
     const names = Object.keys(zip).map((n) => n.replace('icons/', ''));
     assert.deepEqual(atlases(names), atlases(fs.readdirSync(out)));
+    const built = JSON.parse(strFromU8(zip['icons/manifest.v2.json']));
+    assert.equal(built.version, 2);
+    assert.ok(Object.values(built.icons).every((i) => !i.glyph || 'ink' in i));
     const tints = (text) => Object.fromEntries(Object.entries(JSON.parse(text).icons).map(([k, v]) => [k, v.tint]));
     assert.deepEqual(tints(strFromU8(zip['icons/manifest.v2.json'])), tints(fs.readFileSync(path.join(out, 'manifest.v2.json'), 'utf8')));
     assert.match(await page.textContent('.launcher .report'), /Saved launcher-icons\.zip/);
@@ -57,6 +60,17 @@ await check('an earlier set keeps its hand-set colour, as on the command line', 
   await page.click('#launcherSet');
   await page.setInputFiles('#launcherFiles', archive);
   await page.waitForSelector('.launcher .current :text("Colours kept by hand: 1.")');
+});
+
+await check('a symbol carried over from the current set never refuses the download', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'big-'));
+  run(dir, 'v4');
+  const file = path.join(dir, path.basename(manifest(dir).glyphSprite.file));
+  const sprite = fs.readFileSync(file, 'utf8').replace(/(<symbol id="g-parser".*?<path[^>]* d=")/s, '$1' + 'M0 0Z'.repeat(600));
+  fs.writeFileSync(file, sprite);
+  run(dir, 'v4');
+  assert.equal(manifest(dir).icons.parser.glyph.symbol, 'g-parser');
+  assert.match(fs.readFileSync(path.join(dir, path.basename(manifest(dir).glyphSprite.file)), 'utf8'), /(M0 0Z){600}/);
 });
 
 await check('a set with missing images is refused with their names', async () => {

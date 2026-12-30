@@ -96,7 +96,7 @@ export const buildLauncherExport = async (records, { cell = DEFAULT_CELL, genera
     const accepted = r.trace && r.trace.accepted;
     if (accepted) {
       symbolSizes.set(r.key, utf8(symbolOf(r)).length);
-      symbolLimits.set(r.key, symbolLimitOf(r));
+      symbolLimits.set(r.key, r.trace.carried ? Infinity : symbolLimitOf(r));
     }
     const glyph = accepted ? { symbol: 'g-' + r.key } : r.glyphImage && glyphPack ? { atlas: glyphPack.positions.get(r.key) } : null;
     const tint = r.tint || null;

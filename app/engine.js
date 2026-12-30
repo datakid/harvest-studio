@@ -178,11 +178,14 @@ const thin = (pts, eps) => {
     const [x0, y0] = pts[a];
     const dx = pts[b][0] - x0;
     const dy = pts[b][1] - y0;
-    const len = Math.hypot(dx, dy) || 1e-6;
+    const len2 = dx * dx + dy * dy;
     let best = eps;
     let at = -1;
     for (let i = a + 1; i < b; i++) {
-      const d = Math.abs((pts[i][0] - x0) * dy - (pts[i][1] - y0) * dx) / len;
+      const px = pts[i][0] - x0;
+      const py = pts[i][1] - y0;
+      const s = len2 > 1e-9 ? clamp((px * dx + py * dy) / len2, 0, 1) : 0;
+      const d = Math.hypot(px - s * dx, py - s * dy);
       if (d > best) (best = d), (at = i);
     }
     if (at > 0) {

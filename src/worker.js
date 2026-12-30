@@ -272,11 +272,19 @@ const handlers = {
 
   async inspect(p) {
     const list = Object.values(readSet(p.files).icons);
-    return { icons: list.length, locked: list.filter((i) => i.locked).length };
+    const kept = Object.fromEntries(Object.entries(readSet(p.files).icons).filter(([, i]) => i.locked && i.tint).map(([key, i]) => [key, i.tint[0]]));
+    return { icons: list.length, locked: list.filter((i) => i.locked).length, kept };
   },
 
   async launcher(p, post) {
     const previous = p.previous ? readSet(p.previous) : { set: {}, icons: {} };
+    const colours = Object.entries(p.colours || {});
+    const released = colours.filter(([, hex]) => !hex).map(([key]) => key);
+    if (p.previous && released.length) {
+      const manifest = JSON.parse(new TextDecoder().decode(previous.set['manifest.v2.json']));
+      for (const icon of released.map((key) => manifest.icons[key]).filter((i) => i && i.locked)) Object.assign(icon, { locked: false, tint: icon.sourceTint || icon.tint });
+      previous.set['manifest.v2.json'] = new TextEncoder().encode(JSON.stringify(manifest));
+    }
     const io = makeIo();
     io.readOutput = async (name) => previous.set[name] || null;
     const root = wasmBase.replace(/wasm\/$/, '');
@@ -284,7 +292,7 @@ const handlers = {
     const keys = p.targets.map((t) => t.key);
     const result = await runHarvest(
       { targets: p.targets, overrides: {}, pins, adjust: {}, launcherIds: keys },
-      { profile: 'launcher', target: p.target, onTarget: async (r) => post({ progress: { key: r.key } }) },
+      { profile: 'launcher', target: p.target, colours: Object.fromEntries(colours.filter(([, hex]) => hex)), onTarget: async (r) => post({ progress: { key: r.key } }) },
       io
     );
     const { gate, files } = result.export;

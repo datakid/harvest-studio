@@ -662,6 +662,10 @@ export const runHarvest = async (input, options = {}, io) => {
     adjusted = separateTints(entries, appOf);
   } else {
     const mode = options.mode || DEFAULT_MODE;
+    for (const rec of records) {
+      const hex = options.colours && options.colours[rec.key];
+      if (hex) Object.assign(rec, { sourceTint: rec.sourceTint || rec.tint, tint: target === 'v4' ? tintV4(hex) : tintFromHex(hex), locked: true });
+    }
     const unlocked = new Set(records.filter((r) => !r.locked && !r.kept && r.image && (mode === 'mono' || r.tint)).map((r) => r.key));
     for (const rec of records) if (rec.tint && !rec.sourceTint) rec.sourceTint = rec.tint;
     const res = applyMode(entries, appOf, { constrain: target === 'v4' ? conformV4 : null, mode, seed, color: options.monoColor, vary: options.monoVary !== false, spread: options.spread || 1, keys: unlocked, groupOf });

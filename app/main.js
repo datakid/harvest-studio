@@ -789,7 +789,7 @@ const openExport = () => {
   let stop = false;
   const foot = h('footer', {});
   const main = h('div', { className: 'ex' });
-  const launch = current === 'launcher' ? launcherPanel(h, { token: token() }) : null;
+  const launch = current === 'launcher' ? launcherPanel(h, { token: token(), apps: sets.launcher.icons.map((i) => ({ key: i.key, name: [...new Set([say(i.name), say(i.part)].filter(Boolean))].join(' ') })), colours: prefs.colours, remember: (v) => pref('colours', v) }) : null;
   const pool = () => (out.where === 'sel' ? chosen() : out.where === 'set' ? sets[current].icons : [...sets.launcher.icons, ...sets.fihrist.icons].map((i) => ({ ...i, key: i.set + '/' + i.key }))).filter((i) => i.data);
   const job = () => ({ kind: out.kind, formats: out.formats, sizes: [...out.sizes].sort((a, b) => a - b), icons: pool(), look: lookOf, name: nameOf, faithful });
   const choice = (text, on, run, extra = {}) => h('button', { type: 'button', className: 'chip', 'aria-pressed': String(on), onclick: () => (run(), draw()), ...extra }, text);

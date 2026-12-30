@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { unzipSync, strFromU8 } from 'fflate';
 import { chromium } from 'playwright-core';
+import { tintV4 } from '../core/color.js';
 import { serve } from '../scripts/serve.mjs';
 import { check, finish, chromiumPath, studioDir } from './util.mjs';
 
@@ -36,6 +37,7 @@ for (const target of ['v4']) {
   });
 }
 
+let saved;
 const run = (out, target) => execFileSync(process.execPath, ['-r', './test/fixtures/no-network.cjs', 'cli/harvest.mjs', '--set', 'launcher', '--links', 'config/catalogue.json', '--target', target, '--out', out], { cwd: studioDir, stdio: 'ignore' });
 const manifest = (dir) => JSON.parse(fs.readFileSync(path.join(dir, 'manifest.v2.json'), 'utf8'));
 
@@ -57,6 +59,7 @@ await check('an earlier set keeps its hand-set colour, as on the command line', 
   assert.deepEqual(atlases(Object.keys(zip).map((n) => n.replace('icons/', ''))), atlases(fs.readdirSync(dir)));
   const archive = path.join(dir, 'set.zip');
   fs.writeFileSync(archive, fs.readFileSync(await download.path()));
+  saved = archive;
   await page.click('#launcherSet');
   await page.setInputFiles('#launcherFiles', archive);
   await page.waitForSelector('.launcher .current :text("Colours kept by hand: 1.")');
@@ -77,6 +80,26 @@ await check('a set with missing images is refused with their names', async () =>
   await page.click('#launcherSet');
   await page.setInputFiles('#launcherFiles', { name: 'manifest.v2.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ icons: {}, atlas: { file: 'icons/atlas.00000000.webp' } })) });
   await page.waitForSelector('.launcher .report :text("missing atlas.00000000.webp")');
+});
+
+await check('a colour set by hand is kept, and a kept one can go back to automatic', async () => {
+  await page.setInputFiles('#launcherFiles', saved);
+  await page.waitForSelector('.colours li[data-key="parser"]');
+  await page.fill('#colourApp', 'tally');
+  await page.click('.colours .found button');
+  await page.fill('#colourHex', '7655BD');
+  await page.click('#colourKeep');
+  await page.click('.colours li[data-key="parser"] button');
+  assert.equal(await page.locator('.colours li').count(), 1);
+  const [download] = await Promise.all([page.waitForEvent('download', { timeout: 150000 }), page.click('#launcherGo')]);
+  const icons = JSON.parse(strFromU8(unzipSync(new Uint8Array(fs.readFileSync(await download.path())))['icons/manifest.v2.json'])).icons;
+  assert.equal(icons['ledger-form--tally'].locked, true);
+  assert.deepEqual(icons['ledger-form--tally'].tint, tintV4('#7655bd'));
+  assert.equal(icons.parser.locked, false);
+  assert.notDeepEqual(icons.parser.tint, ['#2f6f4f', '#3f8f6f', '#1f4f3f']);
+  await page.click('#exportBox .x');
+  await page.click('#export');
+  assert.equal(await page.locator('.colours li[data-key="ledger-form--tally"] code').textContent(), '#7655bd');
 });
 
 await check('closing the sheet while building stops it cleanly', async () => {

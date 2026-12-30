@@ -210,3 +210,14 @@ summary { padding: 6px 0; cursor: pointer; }
 .launcher { display: grid; justify-items: start; gap: 8px; margin-top: 18px; padding-top: 2px; border-top: 1px solid var(--line); }
 .launcher .report { display: grid; gap: 4px; }
 .launcher .current { display: grid; justify-items: start; gap: 6px; }
+.colours { display: grid; justify-items: start; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; width: 100%; }
+.colours h4 { margin: 4px 0 0; }
+.colours .held { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; width: 100%; }
+.colours .held:empty { display: none; }
+.colours .held li { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 8px; }
+.colours input { font: inherit; color: inherit; background: var(--raise); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; min-width: 0; width: 100%; }
+.colours .found, .colours .swatches { display: flex; flex-wrap: wrap; gap: 6px; }
+.colours .found:empty { display: none; }
+.colours .mix { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; width: 100%; }
+.colours .dot { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); flex: none; }
+.colours .swatches button { width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; }

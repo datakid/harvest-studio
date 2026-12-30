@@ -795,7 +795,12 @@ const openExport = () => {
       save(await contactSheet(pool(), lookOf, faithful, nameOf, getComputedStyle(document.documentElement).colorScheme === 'dark'), name);
       return t('saved', { name });
     });
+  const sized = () => ['png', 'webp', 'avif', 'jxl'].some((f) => out.formats.has(f));
+  const needed = () => (out.where === 'both' ? ['launcher', 'fihrist'] : [current]).filter((id) => id !== 'mine');
+  const waiting = () => (out.where === 'sel' ? chosen() : needed().flatMap((id) => sets[id].icons)).some((i) => i.file && !i.data && !i.broken);
   const draw = () => {
+    const loads = waiting();
+    if (loads) Promise.all(needed().map(loadSet)).then(() => box.open && !busy && draw());
     const n = countFiles(job());
     main.replaceChildren(
       h('h3', {}, t('which')),
@@ -806,14 +811,14 @@ const openExport = () => {
         ? [h('p', { className: 'hint' }, t('packNote'))]
         : [
             h('h3', {}, t('formats')),
-            h('div', { className: 'row' }, ['svg', 'png', 'webp', 'ico'].map((f) => choice(f.toUpperCase(), out.formats.has(f), () => flip(out.formats, f), { disabled: f === 'webp' && !webp }))),
-            out.formats.has('png') || out.formats.has('webp') ? h('h3', {}, t('sizes')) : '',
-            out.formats.has('png') || out.formats.has('webp') ? h('div', { className: 'row' }, [32, 64, 128, 192, 256, 512, 1024].map((s) => choice(String(s), out.sizes.has(s), () => flip(out.sizes, s)))) : ''
+            h('div', { className: 'row' }, ['svg', 'png', 'webp', 'avif', 'jxl', 'ico'].map((f) => choice(f.toUpperCase(), out.formats.has(f), () => flip(out.formats, f), { disabled: f === 'webp' && !webp }))),
+            sized() ? h('h3', {}, t('sizes')) : '',
+            sized() ? h('div', { className: 'row' }, [32, 64, 128, 192, 256, 512, 1024].map((s) => choice(String(s), out.sizes.has(s), () => flip(out.sizes, s)))) : ''
           ]),
-      h('label', { className: 'check' }, h('input', { type: 'checkbox', checked: faithful, onchange: (e) => ((faithful = e.target.checked), draw()) }), h('span', {}, t('origArt'))),
+      h('button', { type: 'button', className: 'check', role: 'switch', 'aria-checked': String(faithful), onclick: () => ((faithful = !faithful), draw()) }, h('i', {}), h('span', {}, t('origArt'))),
       ...(launch ? [launch.el] : [])
     );
-    foot.replaceChildren(h('button', { type: 'button', className: 'text', onclick: sheet, disabled: !pool().length }, t('sheet')), h('button', { type: 'button', className: 'primary', disabled: !n, onclick: run }, n === 1 ? t('goOne') : t('go', { n })));
+    foot.replaceChildren(h('button', { type: 'button', className: 'text', onclick: sheet, disabled: loads || !pool().length }, t('sheet')), h('button', { type: 'button', className: 'primary', disabled: loads || !n, onclick: run }, loads ? t('loadingIcons') : n === 1 ? t('goOne') : t('go', { n })));
   };
   box.replaceChildren(h('header', {}, h('h2', {}, t('export')), h('button', { type: 'button', className: 'x', 'aria-label': t('close'), onclick: () => ((stop = true), box.close()) }, '×')), main, foot);
   box.oncancel = () => (stop = true);

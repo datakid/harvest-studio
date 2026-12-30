@@ -4,7 +4,7 @@ import { t } from './text.js';
 const SEED = '1f2e3d4c';
 const NAME = 'launcher-icons.zip';
 
-const client = () => {
+export const client = () => {
   const worker = new Worker('/launcher-worker.js', { type: 'module' });
   const jobs = new Map();
   let ticket = 0;

@@ -1,3 +1,4 @@
+import { client } from './launcher.js';
 import { render, original } from './styles.js';
 
 const enc = new TextEncoder();
@@ -170,15 +171,33 @@ const packFiles = async (icon, look, faithful, name, base) => {
 
 export const countFiles = (job) => {
   if (job.kind === 'pack') return job.icons.length * 7 + (job.faithful ? 0 : job.icons.filter((i) => job.look(i).style !== 'faithful').length);
-  const per = (job.formats.has('svg') ? 1 : 0) + (job.formats.has('ico') ? 1 : 0) + ['png', 'webp'].filter((t) => job.formats.has(t)).length * job.sizes.length;
+  const per = (job.formats.has('svg') ? 1 : 0) + (job.formats.has('ico') ? 1 : 0) + ['png', 'webp', 'avif', 'jxl'].filter((t) => job.formats.has(t)).length * job.sizes.length;
   return job.icons.length * per;
 };
 
+const pixels = async (png, size) => {
+  const bitmap = await createImageBitmap(new Blob([png], { type: 'image/png' }));
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const g = canvas.getContext('2d', { willReadFrequently: true });
+  g.drawImage(bitmap, 0, 0, size, size);
+  return g.getImageData(0, 0, size, size).data;
+};
+
 export const buildFiles = async (job, step, stopped) => {
+  let encoder = null;
+  const encode = async (at, size, type) => {
+    if (type === 'png' || type === 'webp') return raster(at, size, 'image/' + type);
+    encoder ||= client();
+    return encoder.call('encode', { type, size, data: await pixels(await raster(at, size, 'image/png'), size) });
+  };
   const files = [];
   const failed = [];
   for (let n = 0; n < job.icons.length; n++) {
-    if (stopped()) return null;
+    if (stopped()) {
+      if (encoder) encoder.stop();
+      return null;
+    }
     const icon = job.icons[n];
     const look = job.look(icon);
     const at = drawer(icon, job.faithful ? FAITHFUL : look);
@@ -189,8 +208,8 @@ export const buildFiles = async (job, step, stopped) => {
         const many = job.formats.size > 1;
         const dir = (t) => (many ? t + '/' : '');
         if (job.formats.has('svg')) mine.push({ name: dir('svg') + icon.key + '.svg', bytes: enc.encode(svgFile(icon, look, job.faithful)) });
-        for (const t of ['png', 'webp'])
-          if (job.formats.has(t)) for (const s of job.sizes) mine.push({ name: dir(t) + icon.key + (job.sizes.length > 1 ? '-' + s : '') + '.' + t, bytes: await raster(at, s, 'image/' + t) });
+        for (const t of ['png', 'webp', 'avif', 'jxl'])
+          if (job.formats.has(t)) for (const s of job.sizes) mine.push({ name: dir(t) + icon.key + (job.sizes.length > 1 ? '-' + s : '') + '.' + t, bytes: await encode(at, s, t) });
         if (job.formats.has('ico')) mine.push({ name: dir('ico') + icon.key + '.ico', bytes: await icoOf(at) });
       }
       files.push(...mine);
@@ -200,6 +219,7 @@ export const buildFiles = async (job, step, stopped) => {
     step(n + 1);
     await new Promise((r) => setTimeout(r));
   }
+  if (encoder) encoder.stop();
   return { files, failed };
 };
 

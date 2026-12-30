@@ -163,7 +163,10 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border: 0; bo
 .box input[type="text"], .box input[type="password"] { flex: 1; width: 100%; min-width: 0; height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--raise); }
 .ex[inert] { opacity: .5; }
 .check { display: flex; align-items: center; gap: 10px; min-height: 40px; margin-top: 14px; cursor: pointer; }
-.check input { width: 18px; height: 18px; accent-color: var(--sage); }
+.check i { position: relative; flex: none; width: 34px; height: 20px; border-radius: 10px; background: var(--line); transition: background .14s; }
+.check i::after { content: ""; position: absolute; top: 3px; inset-inline-start: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--raise); transition: inset-inline-start .14s; }
+.check[aria-checked="true"] i { background: var(--go); }
+.check[aria-checked="true"] i::after { inset-inline-start: 17px; }
 .well { width: 100%; padding: 34px 16px; border: 2px dashed var(--sage); border-radius: var(--leaf-big); font-size: 16px; }
 .well:hover { background: var(--raise); }
 .line { display: flex; gap: 8px; margin-bottom: 8px; }

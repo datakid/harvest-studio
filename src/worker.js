@@ -1,4 +1,5 @@
 import { unzipSync } from 'fflate';
+import { encodeImage } from '../core/encode.js';
 import {
   configureRuntime,
   runHarvest,
@@ -264,6 +265,11 @@ const readSet = (files) => {
 };
 
 const handlers = {
+  async encode(p) {
+    const bytes = await encodeImage({ data: p.data, width: p.size, height: p.size }, { format: p.type, quality: 90, lossless: false });
+    return { value: bytes, transfer: [bytes.buffer] };
+  },
+
   async inspect(p) {
     const list = Object.values(readSet(p.files).icons);
     return { icons: list.length, locked: list.filter((i) => i.locked).length };

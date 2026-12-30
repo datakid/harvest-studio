@@ -18,7 +18,7 @@ const run = (file) => new Promise((resolve) => {
   child.on('close', (status) => resolve({ status, text }));
 });
 
-for (const file of ['parity.mjs', 'i18n.mjs', 'adjust.mjs', 'launcher.mjs', 'proxy.mjs', 'sources.mjs', 'ico.mjs', 'catalogue.mjs', 'head.mjs', 'only.mjs', 'discover.mjs', 'svgtext.mjs', 'icoexport.mjs', 'protocols.mjs', 'speed.mjs', 'known.mjs', 'accent.mjs', 'stall.mjs', 'nocomments.mjs', 'netlify.mjs', 'background.mjs', 'pins.mjs', 'links-read.mjs', 'trace.mjs', 'app-trace.mjs', 'studio.mjs', 'app-icons.mjs', 'app-launcher.mjs', 'app-formats.mjs', 'corners.mjs', 'lowres.mjs', 'colour-truth.mjs', 'polish.mjs', 'proxy-request.mjs', 'site-reports.mjs', 'perf.mjs', 'workflow.mjs', 'v4-contract.mjs', 'markup.mjs', 'search.mjs']) {
+for (const file of ['parity.mjs', 'i18n.mjs', 'adjust.mjs', 'launcher.mjs', 'proxy.mjs', 'sources.mjs', 'ico.mjs', 'catalogue.mjs', 'head.mjs', 'only.mjs', 'discover.mjs', 'svgtext.mjs', 'icoexport.mjs', 'protocols.mjs', 'speed.mjs', 'known.mjs', 'accent.mjs', 'stall.mjs', 'nocomments.mjs', 'netlify.mjs', 'background.mjs', 'pins.mjs', 'links-read.mjs', 'trace.mjs', 'app-trace.mjs', 'studio.mjs', 'app-icons.mjs', 'app-launcher.mjs', 'app-formats.mjs', 'app-list.mjs', 'corners.mjs', 'lowres.mjs', 'colour-truth.mjs', 'polish.mjs', 'proxy-request.mjs', 'site-reports.mjs', 'perf.mjs', 'workflow.mjs', 'v4-contract.mjs', 'markup.mjs', 'search.mjs']) {
   console.log('== ' + file);
   const r = await run(file);
   if (r.status !== 0) {

@@ -5,6 +5,7 @@ import { buildFiles, countFiles, saveFiles, save, contactSheet, svgFile, pngOf }
 import { readBlob, readFile, siteIcon, kept } from './source.js';
 import { t, say, lang } from './text.js';
 import { launcherPanel } from './launcher.js';
+import { readList } from './list.js';
 
 const $ = (id) => document.getElementById(id);
 const h = (tag, props = {}, ...kids) => {
@@ -625,7 +626,9 @@ const showAdded = (added) => {
   select(added.map((i) => i.id));
   toast(t('added', { n: added.length }));
 };
-const addFiles = async (files) => {
+const addFiles = async (all) => {
+  const lists = all.filter((f) => /\.json$/i.test(f.name));
+  const files = all.filter((f) => !lists.includes(f));
   const added = [];
   const bad = [];
   for (const f of files) {
@@ -637,6 +640,7 @@ const addFiles = async (files) => {
   }
   showAdded(added);
   if (bad.length) toast(t('badFile', { name: bad.join(', ') }));
+  if (lists.length) openAdd(lists);
 };
 const removeMine = async (icon) => {
   sets.mine.icons = sets.mine.icons.filter((i) => i !== icon);
@@ -689,7 +693,7 @@ const latest = async (icon) => {
   }
 };
 
-const openAdd = () => {
+const openAdd = (lists) => {
   const box = $('addBox');
   const note = h('p', { className: 'hint', role: 'status' });
   const site = h('input', { type: 'text', inputMode: 'url', placeholder: t('siteHold'), 'aria-label': t('orSite'), dir: 'ltr', autocomplete: 'off' });
@@ -722,6 +726,39 @@ const openAdd = () => {
     }
     go.disabled = false;
   };
+  const runList = async () => {
+    const alive = () => box.open && note.isConnected;
+    let rows;
+    try {
+      rows = readList(await Promise.all(lists.map((f) => f.text())));
+    } catch {
+      note.textContent = t('badList');
+      return;
+    }
+    go.disabled = true;
+    const have = new Set(sets.mine.icons.map((i) => i.url));
+    const todo = rows.filter((r) => !have.has(r.url));
+    const added = [];
+    const failed = [];
+    for (const [n, row] of todo.entries()) {
+      if (!alive()) break;
+      note.textContent = t('working', { a: n + 1, b: todo.length });
+      try {
+        const got = await siteIcon(row.url, token());
+        if (!alive()) break;
+        added.push(await addMine(got.blob, got.file, row.name, row.url, got.read));
+      } catch {
+        failed.push(row.name);
+      }
+    }
+    go.disabled = false;
+    if (alive()) {
+      if (failed.length) note.textContent = t('listSome', { n: added.length, list: failed.join(', ') });
+      else if (added.length) box.close();
+      else note.textContent = t('listHeld');
+    }
+    showAdded(added);
+  };
   go.addEventListener('click', run);
   site.addEventListener('keydown', (e) => e.key === 'Enter' && run());
   box.replaceChildren(
@@ -732,7 +769,8 @@ const openAdd = () => {
     note,
     h('details', {}, h('summary', {}, t('token')), pass)
   );
-  box.showModal();
+  if (!box.open) box.showModal();
+  if (Array.isArray(lists)) runList();
 };
 
 const webp = (() => {

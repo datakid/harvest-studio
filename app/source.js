@@ -45,6 +45,30 @@ const study = (px) => {
   });
 };
 
+const digest = async (data) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1', data)), (v) => v.toString(16).padStart(2, '0')).join('');
+
+let memory = null;
+const open = () =>
+  (memory ||= (async () => {
+    const code = await (await fetch(new URL('./engine.js', import.meta.url))).arrayBuffer();
+    const name = 'art-' + (await digest(code));
+    for (const old of await caches.keys()) if (old.startsWith('art-') && old !== name) await caches.delete(old);
+    return caches.open(name);
+  })().catch(() => null));
+
+const recall = async (px) => {
+  const shelf = await open();
+  const key = shelf && '/art/' + (await digest(px));
+  const hit = shelf && (await shelf.match(key).catch(() => null));
+  if (hit) {
+    const art = await hit.json();
+    return { ...art, grid: Uint8Array.from(art.grid), tint: Uint8Array.from(art.tint) };
+  }
+  const art = await study(px);
+  if (shelf && art) shelf.put(key, new Response(JSON.stringify({ ...art, grid: Array.from(art.grid), tint: Array.from(art.tint) }))).catch(() => {});
+  return art;
+};
+
 const square = (img, size) => {
   const c = document.createElement('canvas');
   c.width = c.height = size;
@@ -92,7 +116,7 @@ export const readBlob = async (blob, name = '') => {
     }
   }
   const px = square(img, N).getContext('2d').getImageData(0, 0, N, N).data;
-  return { data, svg, art: await study(px) };
+  return { data, svg, art: await recall(px) };
 };
 
 const shelf = new Map();

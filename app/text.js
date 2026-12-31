@@ -35,7 +35,7 @@ const T = {
   setHeld: ['Current set icons: {n}. Colours kept by hand: {k}.', 'أيقونات المجموعة الحالية: {n}. الألوان المحددة يدويًا: {k}.'],
   setBad: ['The set was not opened: {why}', 'لم تُفتح المجموعة: {why}'],
   launcherStale: ['Kept from your current set: {n}.', 'بقيت من مجموعتك الحالية: {n}.'],
-  launcher: ['Launcher files', 'ملفات المشغّل'],
+  launcherTitle: ['Launcher files', 'ملفات المشغّل'],
   launcherNote: ['Made from each app’s own icon. Looks chosen here do not change these files.', 'تُصنع من أيقونة كل تطبيق. الأنماط المختارة هنا لا تغيّر هذه الملفات.'],
   launcherGo: ['Download launcher files', 'تنزيل ملفات المشغّل'],
   launcherDone: ['Saved {name}. Icons: {n}.', 'تم حفظ {name}. عدد الأيقونات: {n}.'],

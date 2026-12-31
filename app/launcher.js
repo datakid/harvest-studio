@@ -111,5 +111,5 @@ export const launcherPanel = (h, { token, apps, colours, remember, pinned, remem
     stop();
   });
   draw();
-  return { el: h('section', { className: 'launcher' }, h('h3', {}, t('launcher')), h('p', { className: 'hint' }, t('launcherNote')), current, picker, editor.el, sources.el, go, report), stop };
+  return { el: h('section', { className: 'launcher' }, h('h3', {}, t('launcherTitle')), h('p', { className: 'hint' }, t('launcherNote')), current, picker, editor.el, sources.el, go, report), stop };
 };

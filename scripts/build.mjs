@@ -25,7 +25,7 @@ await copy('config/source-pins.json', 'source-pins.json');
 const coreDir = path.join(root, 'core');
 const coreRequire = createRequire(path.join(coreDir, 'index.js'));
 await build({
-  entryPoints: { 'launcher-worker': path.join(root, 'src/worker.js'), 'launcher-targets': path.join(coreDir, 'targets.js') },
+  entryPoints: { 'launcher-worker': path.join(root, 'launcher/worker.js'), 'launcher-targets': path.join(coreDir, 'targets.js') },
   outdir: dist,
   bundle: true,
   format: 'esm',
@@ -33,7 +33,7 @@ await build({
   platform: 'browser',
   minify: true,
   legalComments: 'none',
-  alias: { 'wasm-feature-detect': path.join(root, 'src/shims/wasm-feature-detect.js') },
+  alias: { 'wasm-feature-detect': path.join(root, 'launcher/wasm-feature-detect.js') },
   loader: { '.wasm': 'empty' },
   external: ['node:*'],
   nodePaths: [path.join(coreDir, 'node_modules'), path.join(root, 'node_modules')],

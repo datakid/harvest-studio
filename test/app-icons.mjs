@@ -17,7 +17,7 @@ const icons = await page.evaluate(async () => {
   const out = [];
   for (const icon of all) {
     const art = icon.file ? (await source.readFile(icon.file)).art : null;
-    out.push({ id: icon.id, url: icon.url, file: icon.file, d: art && art.m, ink: art && art.fill * art.box[2] * art.box[3] });
+    out.push({ id: icon.id, url: icon.url, file: icon.file, d: art && art.m, ink: art && art.area });
   }
   return out;
 });

@@ -358,6 +358,20 @@ const cluster = (F, lab, n) => {
   return { label, groups: kept.map((_, k) => ({ id: k, lab: mean(bins[k]), share: bins[k].length / core.length })) };
 };
 
+const enclosed = (label, F, n, k) => {
+  let edge = 0;
+  let inner = 0;
+  for (let i = n; i < F.length - n; i++) {
+    if (label[i] !== k || F[i] < 0.5) continue;
+    for (const j of [i - 1, i + 1, i - n, i + n]) {
+      if (label[j] === k && F[j] >= 0.5) continue;
+      edge++;
+      if (F[j] >= 0.5) inner++;
+    }
+  }
+  return edge ? inner / edge : 0;
+};
+
 export const analyse = (px, n = N) => {
   const total = n * n;
   const A = new Float32Array(total);
@@ -421,7 +435,9 @@ export const analyse = (px, n = N) => {
     }
   }
   const { label, groups } = cluster(F, lab, n);
-  const m = trace(F, n);
+  const cut = groups.map((_, k) => k).filter((k) => k && Math.abs(groups[k].lab[0] - groups[0].lab[0]) > 0.28 && enclosed(label, F, n, k) > 0.8);
+  const solid = cut.length ? F.map((v, i) => (cut.includes(label[i]) ? 0 : v)) : F;
+  const m = trace(solid, n);
   if (!m) return null;
   const part = (k) => {
     if (!groups[k]) return '';
@@ -480,6 +496,8 @@ export const analyse = (px, n = N) => {
     box,
     outer: [x0, y0, bw, bh],
     fill: ink / (box[2] * box[3]),
+    cut,
+    area: solid.reduce((sum, v) => sum + (v >= 0.5), 0),
     grid,
     tint,
     tile,

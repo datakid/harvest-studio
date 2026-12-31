@@ -243,6 +243,19 @@ const change = (make, { live = null, icons = scope() } = {}) => {
   persistSoon();
 };
 
+const after = (run) => requestAnimationFrame(() => setTimeout(run));
+let panelDue = false;
+const panelSoon = () => {
+  if (panelDue) return;
+  panelDue = true;
+  after(() => {
+    panelDue = false;
+    drawPanel();
+  });
+};
+const press = (button, attribute) => {
+  for (const other of button.parentNode.children) other.setAttribute(attribute, String(other === button));
+};
 const select = (ids, from = null) => {
   picked = new Set(ids);
   if (from) anchor = from;
@@ -253,7 +266,7 @@ const select = (ids, from = null) => {
       tile.el.setAttribute('aria-pressed', on);
     }
   }
-  drawPanel();
+  panelSoon();
 };
 const pick = (icon, e) => {
   const order = shown().map((i) => i.id);
@@ -434,7 +447,11 @@ const drawTabs = () => {
     ...names.map((n, i) =>
       h('button', {
         type: 'button', role: 'tab', id: 'tab-' + n, 'aria-selected': String(tab === n), tabIndex: tab === n ? 0 : -1,
-        onclick: () => { tab = n; $('body').scrollTop = 0; drawTabs(); drawBody(); },
+        onclick: (e) => {
+          tab = n;
+          press(e.currentTarget, 'aria-selected');
+          after(() => { $('body').scrollTop = 0; drawTabs(); drawBody(); });
+        },
         onkeydown: (e) => {
           if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
           e.stopPropagation();
@@ -597,7 +614,7 @@ const showSet = (id) => {
   $('bed').scrollTop = 0;
   loadSet(id);
 };
-const drawSets = () => $('sets').replaceChildren(...Object.keys(sets).map((id) => h('button', { type: 'button', 'aria-pressed': String(id === current), onclick: () => showSet(id) }, t(id), h('span', {}, String(sets[id].icons.length)))));
+const drawSets = () => $('sets').replaceChildren(...Object.keys(sets).map((id) => h('button', { type: 'button', 'aria-pressed': String(id === current), onclick: (e) => (press(e.currentTarget, 'aria-pressed'), after(() => showSet(id))) }, t(id), h('span', {}, String(sets[id].icons.length)))));
 
 const putAway = async (row) => {
   try {
@@ -907,11 +924,17 @@ $('zoom').value = clamp(Number(prefs.zoom) || (innerWidth < 760 ? 76 : 104), 64,
 zoom($('zoom').value);
 $('zoom').oninput = (e) => zoom(e.target.value);
 $('zoom').onchange = (e) => pref('zoom', Number(e.target.value));
+let gridDue = false;
 $('search').oninput = (e) => {
   query = e.target.value;
   picked = new Set();
-  drawGrid();
-  drawPanel();
+  if (gridDue) return;
+  gridDue = true;
+  after(() => {
+    gridDue = false;
+    drawGrid();
+    panelSoon();
+  });
 };
 $('files').onchange = (e) => {
   const list = [...e.target.files];

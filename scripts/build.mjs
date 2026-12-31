@@ -55,5 +55,16 @@ for (const t of mergeTargets(buildTargets(await read('catalogue.json')), extrasT
   if (id && index[t.key]) byUrl[id] = index[t.key];
 }
 await fs.writeFile(path.join(dist, 'known', 'urls.json'), JSON.stringify(byUrl));
+await build({
+  entryPoints: [path.join(root, 'app', 'main.js')],
+  outfile: path.join(dist, 'app', 'main.js'),
+  bundle: true,
+  format: 'esm',
+  target: 'es2022',
+  minify: true,
+  legalComments: 'none',
+  external: ['/launcher-targets.js'],
+  logLevel: 'warning'
+});
 await writeKnownHosts(root);
 console.log('built', (await fs.readdir(dist)).join(' '));

@@ -66,7 +66,7 @@ a { color: inherit; text-underline-offset: 3px; }
 .zoom input { width: 96px; }
 .tools .soft { margin-inline-start: auto; }
 
-.group { margin-top: 14px; }
+.group { margin-top: 14px; content-visibility: auto; contain-intrinsic-size: auto 360px; }
 .group header { display: flex; align-items: baseline; gap: 10px; padding: 6px 0 8px; }
 .group h2 { font-size: 19px; font-weight: 500; }
 .count { color: var(--soft-ink); font-size: 13px; }

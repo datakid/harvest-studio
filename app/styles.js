@@ -85,8 +85,9 @@ const dots = (list) => list.map(([x, y, r]) => `M${f(x - r)} ${f(y)}a${f(r)} ${f
 const rect = (fill, extra = '') => `<rect width="512" height="512" fill="${fill}"${extra}/>`;
 
 const context = (icon, look, uid) => {
-  const holed = (k) => look.mark !== 'true' && icon.art.cut && icon.art.cut.includes(k);
-  const art = { ...icon.art, b: holed(1) ? '' : icon.art.b, c: holed(2) ? '' : icon.art.c };
+  const base = (look.mark !== 'true' && icon.art.hand) || icon.art;
+  const holed = (k) => look.mark !== 'true' && base.cut && base.cut.includes(k);
+  const art = { ...base, b: holed(1) ? '' : base.b, c: holed(2) ? '' : base.c };
   const p = colours(icon, look);
   const [bx, by, bw, bh] = art.box;
   const span = Math.max(bw, bh);

@@ -96,7 +96,7 @@ export const readBlob = async (blob, name = '') => {
 };
 
 const shelf = new Map();
-export const readFile = (path) => {
+const read = (path) => {
   if (!shelf.has(path))
     shelf.set(
       path,
@@ -113,6 +113,18 @@ export const readFile = (path) => {
     );
   return shelf.get(path);
 };
+
+const DRAWN = {
+  'config/known-icons/drug-list--full.png': 'drug-full',
+  'config/known-icons/roi--express.png': 'roi-express',
+  'app/icons/seam.svg': 'seam',
+  'app/icons/entity-alt.svg': 'entity-alt',
+  'app/icons/ledger-alt.ico': 'ledger-alt',
+  'app/icons/bitshelf.svg': 'bitshelf'
+};
+
+export const readFile = (path) =>
+  DRAWN[path] ? Promise.all([read(path), read('app/glyphs/' + DRAWN[path] + '.svg')]).then(([got, drawn]) => ({ ...got, art: { ...got.art, hand: drawn.art } })) : read(path);
 
 const fromDataUrl = (url) => {
   const cut = url.indexOf(',');

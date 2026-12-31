@@ -1,3 +1,4 @@
+import { appFinder } from './finder.js';
 import { t } from './text.js';
 
 const SWATCHES = ['#b4453a', '#b8652c', '#9a7a1f', '#6c8a2e', '#2f8a57', '#1f8a86', '#2b78b0', '#4a63c4', '#7655bd', '#a2489f', '#b84470', '#5f6b73'];
@@ -6,8 +7,6 @@ const HEX = /^#?([0-9a-f]{6})$/i;
 export const colourEditor = (h, { apps, chosen, kept, change }) => {
   let picked = null;
   const list = h('ul', { className: 'held' });
-  const found = h('div', { className: 'found' });
-  const name = h('input', { type: 'text', id: 'colourApp', placeholder: t('colourApp'), 'aria-label': t('colourApp'), autocomplete: 'off' });
   const hex = h('input', { type: 'text', id: 'colourHex', placeholder: '#2F6F4F', 'aria-label': t('colourHex'), autocomplete: 'off', maxLength: 7, dir: 'ltr' });
   const preview = h('i', { className: 'dot' });
   const keep = h('button', { type: 'button', className: 'soft', id: 'colourKeep' }, t('colourKeep'));
@@ -42,20 +41,13 @@ export const colourEditor = (h, { apps, chosen, kept, change }) => {
     );
     ready();
   };
-  const search = () => {
-    const q = name.value.trim().toLowerCase();
-    const hits = q ? apps.filter((app) => app.name.toLowerCase().includes(q)).slice(0, 6) : [];
-    found.replaceChildren(
-      ...(q && !hits.length ? [h('p', { className: 'hint' }, t('colourNone'))] : []),
-      ...hits.map((app) => h('button', { type: 'button', className: 'chip', onclick: () => ((picked = app), (name.value = app.name), found.replaceChildren(), ready()) }, app.name))
-    );
-  };
-  name.addEventListener('input', () => ((picked = null), search(), ready()));
+  const finder = appFinder(h, apps, 'colourApp', (app) => ((picked = app), ready()));
   hex.addEventListener('input', ready);
   keep.addEventListener('click', () => {
     chosen[picked.key] = value();
     picked = null;
-    name.value = hex.value = '';
+    finder.clear();
+    hex.value = '';
     change(chosen);
     draw();
   });
@@ -70,7 +62,7 @@ export const colourEditor = (h, { apps, chosen, kept, change }) => {
   );
   draw();
   return {
-    el: h('fieldset', { className: 'colours' }, h('h4', {}, t('colours')), list, name, found, h('div', { className: 'mix' }, preview, hex, keep), swatches, h('p', { className: 'hint' }, t('colourNote'))),
+    el: h('fieldset', { className: 'colours' }, h('h4', {}, t('colours')), list, ...finder.el, h('div', { className: 'mix' }, preview, hex, keep), swatches, h('p', { className: 'hint' }, t('colourNote'))),
     draw
   };
 };

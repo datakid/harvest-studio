@@ -221,3 +221,12 @@ summary { padding: 6px 0; cursor: pointer; }
 .colours .mix { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; width: 100%; }
 .colours .dot { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); flex: none; }
 .colours .swatches button { width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; }
+.sources .held li { grid-template-columns: 1fr auto auto; }
+.sources .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.sources .choices:empty { display: none; }
+.sources .choices button { display: grid; justify-items: center; gap: 4px; max-width: 110px; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--raise); color: inherit; font: inherit; cursor: pointer; }
+.sources .choices img { width: 48px; height: 48px; object-fit: contain; }
+.sources .choices small { max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sources .manual { display: grid; grid-template-columns: 1fr auto; gap: 8px; width: 100%; }
+.sources .manual[hidden] { display: none; }
+.sources pre { max-width: 100%; overflow: auto; margin: 0; }

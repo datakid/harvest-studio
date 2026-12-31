@@ -1,5 +1,6 @@
 import { colourEditor } from './colours.js';
 import { save } from './export.js';
+import { sourceEditor } from './sources.js';
 import { t } from './text.js';
 
 const SEED = '1f2e3d4c';
@@ -40,18 +41,20 @@ const json = async (name) => {
   return r.json();
 };
 
-const make = async (worker, token, previous, colours, progress) => {
+const make = async (worker, token, previous, colours, pins, progress) => {
   const { buildTargets, extrasToTargets, mergeTargets } = await import('/launcher-targets.js');
   const targets = mergeTargets(buildTargets(await json('catalogue.json')), extrasToTargets(await json('extras.json')));
   const done = new Set();
   progress(0, targets.length);
   await worker.call('configure', { wasmBase: '/wasm/', settings: { proxyUrl: '/api/fetch', proxyToken: token } });
-  return worker.call('launcher', { targets, target: 'v4', previous, colours }, (e) => progress(done.add(e.key).size, targets.length));
+  return worker.call('launcher', { targets, target: 'v4', previous, colours, pins }, (e) => progress(done.add(e.key).size, targets.length));
 };
 
 let held = null;
 
-export const launcherPanel = (h, { token, apps, colours, remember }) => {
+export const launcherPanel = (h, { token, apps, colours, remember, pinned, rememberPins }) => {
+  const pins = { ...pinned };
+  const sources = sourceEditor(h, { apps, pins, token, change: rememberPins });
   const chosen = { ...colours };
   const editor = colourEditor(h, { apps, chosen, kept: () => (held ? held.kept : {}), change: remember });
   let worker = null;
@@ -61,7 +64,7 @@ export const launcherPanel = (h, { token, apps, colours, remember }) => {
   const say = (...lines) => report.replaceChildren(...lines.filter(Boolean).map((text) => h('p', { className: 'hint' }, text)));
   const picker = h('input', { type: 'file', id: 'launcherFiles', multiple: true, hidden: true, accept: '.zip,.json,.webp,.svg' });
   const draw = () => {
-    editor.el.disabled = !!worker;
+    editor.el.disabled = sources.el.disabled = !!worker;
     editor.draw();
     current.replaceChildren(
       h('p', { className: 'hint' }, held ? t('setHeld', { n: held.icons, k: held.locked }) : t('setHint')),
@@ -94,12 +97,12 @@ export const launcherPanel = (h, { token, apps, colours, remember }) => {
     go.textContent = t('cancel');
     draw();
     try {
-      const r = await make(mine, token, held && held.files, chosen, (a, b) => say(t('working', { a, b })));
+      const r = await make(mine, token, held && held.files, chosen, pins, (a, b) => say(t('working', { a, b })));
       if (worker !== mine) return;
       if (!r.gate.ok) say(t('launcherGate'), ...r.gate.failures.map((f) => f.message));
       else {
         save(new Blob([r.zip], { type: 'application/zip' }), NAME);
-        say(t('launcherDone', { name: NAME, n: r.count }), r.stale ? t('launcherStale', { n: r.stale }) : '', r.copies ? t('launcherCopies', { n: r.copies }) : '', r.lost.length ? t('launcherLost', { list: r.lost.join(', ') }) : '');
+        say(t('launcherDone', { name: NAME, n: r.count }), r.stale ? t('launcherStale', { n: r.stale }) : '', r.copies ? t('launcherCopies', { n: r.copies }) : '', r.lost.length ? t('launcherLost', { list: r.lost.join(', ') }) : '', r.missed.length ? t('pinFailed', { list: r.missed.join(', ') }) : '');
       }
     } catch (e) {
       if (worker !== mine) return;
@@ -108,5 +111,5 @@ export const launcherPanel = (h, { token, apps, colours, remember }) => {
     stop();
   });
   draw();
-  return { el: h('section', { className: 'launcher' }, h('h3', {}, t('launcher')), h('p', { className: 'hint' }, t('launcherNote')), current, picker, editor.el, go, report), stop };
+  return { el: h('section', { className: 'launcher' }, h('h3', {}, t('launcher')), h('p', { className: 'hint' }, t('launcherNote')), current, picker, editor.el, sources.el, go, report), stop };
 };

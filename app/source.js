@@ -144,7 +144,7 @@ const reach = async (url, token, head) => {
   return { blob: await r.blob(), url: r.url || url };
 };
 
-export const siteIcon = async (address, token) => {
+const iconLinks = async (address, token) => {
   const page = await reach(address, token, true);
   const doc = new DOMParser().parseFromString(await page.blob.text(), 'text/html');
   const base = doc.querySelector('base[href]');
@@ -161,6 +161,30 @@ export const siteIcon = async (address, token) => {
     .filter((l) => l.score >= 0)
     .sort((a, b) => b.score - a.score);
   list.push({ href: '/favicon.ico' }, { href: '/apple-touch-icon.png' }, { href: '/favicon.svg' });
+  return { root, list };
+};
+
+export const siteIcons = async (address, token) => {
+  const { root, list } = await iconLinks(address, token);
+  const found = new Map();
+  for (const { href } of list.filter((l) => !l.href.startsWith('data:'))) {
+    try {
+      const url = new URL(href, root).href;
+      if (found.has(url)) continue;
+      const blob = (await reach(url, token)).blob;
+      if (/text\/html/.test(blob.type)) continue;
+      const svg = /\.svg$/i.test(new URL(url).pathname);
+      await readBlob(blob, new URL(url).pathname);
+      found.set(url, { url, blob: svg ? new Blob([blob], { type: 'image/svg+xml' }) : blob });
+    } catch {
+      continue;
+    }
+  }
+  return [...found.values()];
+};
+
+export const siteIcon = async (address, token) => {
+  const { root, list } = await iconLinks(address, token);
   for (const { href } of list) {
     try {
       const url = href.startsWith('data:') ? href : new URL(href, root).href;

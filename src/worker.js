@@ -288,7 +288,9 @@ const handlers = {
     const io = makeIo();
     io.readOutput = async (name) => previous.set[name] || null;
     const root = wasmBase.replace(/wasm\/$/, '');
-    const pins = await fetch(root + 'source-pins.json').then((r) => (r.ok ? r.json() : {}));
+    const shipped = await fetch(root + 'source-pins.json').then((r) => (r.ok ? r.json() : {}));
+    const own = Object.entries(p.pins || {});
+    const pins = { ...shipped, ...Object.fromEntries(own.map(([key, href]) => [key, { href }])) };
     const keys = p.targets.map((t) => t.key);
     const result = await runHarvest(
       { targets: p.targets, overrides: {}, pins, adjust: {}, launcherIds: keys },
@@ -304,6 +306,7 @@ const handlers = {
       zip,
       count: Object.keys(made).length,
       lost: gate.ok ? [...new Set([...keys, ...Object.keys(previous.icons)])].filter((k) => !made[k]) : [],
+      missed: own.map(([key]) => key).filter((key) => !items.some((i) => i.key === key && i.source && i.source.type === 'pinned')),
       stale: items.filter((i) => i.status === 'stale').length,
       copies: items.filter((i) => i.source && i.source.type === 'bundled').length
     };

@@ -5,7 +5,8 @@ Icons for LinkExpress and Fihrist, styled in the browser and exported as files.
 ## The app
 
 - Launcher, Fihrist and My icons on one screen, in English and Arabic.
-- Add icons from images, a site address or a JSON list.
+- Add links: paste one or many, drop them in, or press L. Images and JSON lists work too.
+- Right-click an icon, a selection or the background for quick actions. Shift and right-click opens the browser's own menu.
 - Style one icon or a whole set. Undo and redo.
 - Export SVG, PNG, WebP, AVIF, JPEG XL, ICO or a favicon pack per app.
 

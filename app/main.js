@@ -5,7 +5,8 @@ import { buildFiles, countFiles, saveFiles, save, contactSheet, svgFile, pngOf }
 import { readBlob, readFile, siteIcon, kept } from './source.js';
 import { t, say, lang } from './text.js';
 import { launcherPanel } from './launcher.js';
-import { readList } from './list.js';
+import { readList, readLinks } from './list.js';
+import { openMenu } from './menu.js';
 
 const $ = (id) => document.getElementById(id);
 const h = (tag, props = {}, ...kids) => {
@@ -308,7 +309,7 @@ const drawGrid = () => {
     const ids = mine.map((i) => i.id);
     parts.push(h('section', { className: 'group' }, h('header', {}, h('h2', {}, g.name ? say(g.name) : t('mine')), h('span', { className: 'count' }, String(mine.length)), h('button', { type: 'button', className: 'text', onclick: () => select(ids.every((i) => picked.has(i)) ? [...picked].filter((i) => !ids.includes(i)) : new Set([...picked, ...ids])) }, t('selectGroup'))), row));
   }
-  if (!parts.length) parts.push(h('p', { className: 'empty' }, query ? t('empty') : current === 'mine' ? t('emptyMine') : ''));
+  if (!parts.length) parts.push(h('div', { className: 'empty' }, query ? t('empty') : current === 'mine' ? t('emptyMine') : '', !query && current === 'mine' ? h('div', { className: 'row' }, btn(t('addLinks'), () => openAdd()), btn(t('addImages'), () => $('files').click())) : null));
   fill($('grid'), parts);
 };
 
@@ -467,6 +468,7 @@ const drawTabs = () => {
   $('body').setAttribute('aria-labelledby', 'tab-' + tab);
 };
 
+const mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const btn = (text, run, extra = {}) => h('button', { type: 'button', className: 'soft', onclick: run, ...extra }, text);
 const quick = async (icon, type) => {
   const plain = view === 'faithful';
@@ -499,6 +501,11 @@ const toggleLock = () => {
   buttons();
   persistSoon();
 };
+const copyLook = (icon) => {
+  clip = { ...lookOf(icon) };
+  toast(t('copied'));
+  drawFocus();
+};
 const drawFocus = () => {
   const box = $('focus');
   const list = chosen();
@@ -508,14 +515,14 @@ const drawFocus = () => {
   const keptHere = shown().filter((i) => locks.has(i.id)).length;
   const acts = [
     list.length ? btn(list.every((i) => locks.has(i.id)) ? t('kept') : t('keep'), toggleLock, { 'aria-pressed': String(list.every((i) => locks.has(i.id))) }) : null,
-    one ? btn(t('copyLook'), () => ((clip = { ...lookOf(one) }), toast(t('copied')), drawFocus())) : null,
+    one ? btn(t('copyLook'), () => copyLook(one)) : null,
     clip ? btn(t('pasteLook'), () => change(() => ({ ...clip }))) : null,
     btn(t('saveLook'), () => ((saved = [{ ...lookOf(icon) }, ...saved].slice(0, 12)), persist(), (tab = 'styles'), drawTabs(), drawBody(), ($('body').scrollTop = 0)))
   ];
   if (!one) {
     const title = list.length ? t('some', { n: list.length }) : t('all', { n: shown().length });
     const hint = list.length ? t('someHint') : keptHere ? t('allKept', { n: keptHere }) : t('allHint');
-    return fill(box, h('div', { className: 'who' }, h('h2', {}, title), h('p', { className: 'hint' }, hint)), h('div', { className: 'row' }, acts, list.length ? btn(t('clear'), () => select([])) : null));
+    return fill(box, h('div', { className: 'who' }, h('h2', {}, title), h('p', { className: 'hint' }, hint + (mouse ? ' ' + t('menuHint') : ''))), h('div', { className: 'row' }, acts, list.length ? btn(t('clear'), () => select([])) : null));
   }
   let host = '';
   try {
@@ -547,7 +554,7 @@ const drawFocus = () => {
       one.url ? btn(t('latest'), () => latest(one)) : null,
       btn(t('replace'), () => $('swap').click()),
       one.swapped && one.set !== 'mine' ? btn(t('shipped'), () => unswap(one)) : null,
-      one.set === 'mine' ? btn(t('remove'), () => removeMine(one)) : null
+      one.set === 'mine' ? btn(t('remove'), () => removeMine([one])) : null
     )
   );
 };
@@ -657,19 +664,33 @@ const addFiles = async (all) => {
   }
   showAdded(added);
   if (bad.length) toast(t('badFile', { name: bad.join(', ') }));
-  if (lists.length) openAdd(lists);
+  if (lists.length) openAdd({ lists });
 };
-const removeMine = async (icon) => {
-  sets.mine.icons = sets.mine.icons.filter((i) => i !== icon);
-  picked.delete(icon.id);
+const redrawMine = () => {
   drawSets();
+  if (current !== 'mine') return;
   drawGrid();
   drawPanel();
+};
+const removeMine = async (list) => {
+  const ids = new Set(list.map((i) => i.id));
+  sets.mine.icons = sets.mine.icons.filter((i) => !ids.has(i.id));
+  for (const id of ids) picked.delete(id);
+  redrawMine();
+  let rows;
   try {
-    await kept.drop(icon.id);
+    rows = (await kept.all()).filter((r) => ids.has(r.id));
+    for (const id of ids) await kept.drop(id);
   } catch {
-    toast(t('noSave'));
+    return toast(t('noSave'));
   }
+  const back = async () => {
+    $('toast').hidden = true;
+    sets.mine.icons.push(...list);
+    redrawMine();
+    for (const row of rows) await putAway(row);
+  };
+  toast(t('removed', { n: list.length }), { text: t('undo'), run: back });
 };
 const swapImage = async (icon, blob, file, got) => {
   take(icon, got || (await readBlob(blob, file)));
@@ -710,41 +731,69 @@ const latest = async (icon) => {
   }
 };
 
-const openAdd = (lists) => {
+const openAdd = ({ lists = null, text = '' } = {}) => {
   const box = $('addBox');
   const note = h('p', { className: 'hint', role: 'status' });
-  const site = h('input', { type: 'text', inputMode: 'url', placeholder: t('siteHold'), 'aria-label': t('orSite'), dir: 'ltr', autocomplete: 'off' });
+  const area = h('textarea', { rows: 4, value: text, placeholder: t('linksHold'), 'aria-label': t('linksAsk'), dir: 'ltr', autocapitalize: 'off' });
+  area.spellcheck = false;
   const pass = h('input', { type: 'password', value: token(), 'aria-label': t('token'), dir: 'ltr', autocomplete: 'off' });
   const go = h('button', { type: 'button', className: 'primary' }, t('fetch'));
-  const run = async () => {
-    let url;
-    try {
-      const raw = site.value.trim();
-      url = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw);
-      if (!url.hostname.includes('.')) throw new Error('host');
-    } catch {
+  const count = () => {
+    const n = readLinks(area.value).rows.length;
+    go.textContent = n > 1 ? t('fetchMany', { n }) : t('fetch');
+  };
+  const gather = async (rows, bad) => {
+    const alive = () => box.open && note.isConnected;
+    const have = new Set(sets.mine.icons.map((i) => i.url));
+    const todo = rows.filter((r) => !have.has(r.url));
+    const added = [];
+    const failed = [];
+    let next = 0;
+    let done = 0;
+    go.disabled = area.readOnly = true;
+    note.textContent = todo.length > 1 ? t('working', { a: 0, b: todo.length }) : t('fetching');
+    const lane = async () => {
+      while (next < todo.length && alive()) {
+        const row = todo[next++];
+        try {
+          const got = await siteIcon(row.url, token());
+          if (!alive()) return;
+          added.push(await addMine(got.blob, got.file, row.name, row.url, got.read));
+        } catch {
+          failed.push(row);
+        }
+        done++;
+        if (todo.length > 1) note.textContent = t('working', { a: done, b: todo.length });
+      }
+    };
+    await Promise.all([lane(), lane(), lane(), lane()]);
+    go.disabled = area.readOnly = false;
+    if (alive()) {
+      const missed = [...failed.map((r) => r.name), ...bad];
+      if (missed.length) {
+        note.textContent = rows.length === 1 && failed.length && !bad.length ? t('siteFail') : t('listSome', { n: added.length, list: missed.join(', ') });
+        area.value = [...failed.map((r) => (r.name.includes('.') ? r.url : r.name + ' ' + r.url)), ...bad].join('\n');
+        count();
+      } else if (added.length) box.close();
+      else note.textContent = t('listHeld');
+    }
+    showAdded(added);
+  };
+  const run = () => {
+    if (go.disabled) return;
+    const { rows, bad } = readLinks(area.value);
+    if (!rows.length) {
       note.textContent = t('badUrl');
-      return site.focus();
+      return area.focus();
     }
     try {
       pass.value ? sessionStorage.setItem('hs:token', pass.value) : sessionStorage.removeItem('hs:token');
     } catch {
       warned = true;
     }
-    go.disabled = true;
-    note.textContent = t('fetching');
-    try {
-      const got = await siteIcon(url.href, pass.value);
-      const icon = await addMine(got.blob, got.file, url.hostname.replace(/^www\./, '').replace(/\.(vercel|netlify)\.app$|\.[a-z]+$/, ''), url.href, got.read);
-      box.close();
-      showAdded([icon]);
-    } catch {
-      note.textContent = t('siteFail');
-    }
-    go.disabled = false;
+    gather(rows, bad);
   };
   const runList = async () => {
-    const alive = () => box.open && note.isConnected;
     let rows;
     try {
       rows = readList(await Promise.all(lists.map((f) => f.text())));
@@ -752,43 +801,98 @@ const openAdd = (lists) => {
       note.textContent = t('badList');
       return;
     }
-    go.disabled = true;
-    const have = new Set(sets.mine.icons.map((i) => i.url));
-    const todo = rows.filter((r) => !have.has(r.url));
-    const added = [];
-    const failed = [];
-    for (const [n, row] of todo.entries()) {
-      if (!alive()) break;
-      note.textContent = t('working', { a: n + 1, b: todo.length });
-      try {
-        const got = await siteIcon(row.url, token());
-        if (!alive()) break;
-        added.push(await addMine(got.blob, got.file, row.name, row.url, got.read));
-      } catch {
-        failed.push(row.name);
-      }
-    }
-    go.disabled = false;
-    if (alive()) {
-      if (failed.length) note.textContent = t('listSome', { n: added.length, list: failed.join(', ') });
-      else if (added.length) box.close();
-      else note.textContent = t('listHeld');
-    }
-    showAdded(added);
+    gather(rows, []);
   };
   go.addEventListener('click', run);
-  site.addEventListener('keydown', (e) => e.key === 'Enter' && run());
+  area.addEventListener('input', count);
+  area.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || e.shiftKey || e.isComposing || (!mouse && !e.ctrlKey && !e.metaKey)) return;
+    e.preventDefault();
+    run();
+  });
   box.replaceChildren(
     h('header', {}, h('h2', {}, t('add')), h('button', { type: 'button', className: 'x', 'aria-label': t('close'), onclick: () => box.close() }, '×')),
-    h('button', { type: 'button', className: 'well', onclick: () => $('files').click() }, t('chooseFiles')),
-    h('h3', {}, t('orSite')),
-    h('div', { className: 'line' }, site, go),
+    h('h3', {}, t('linksAsk')),
+    area,
+    h('div', { className: 'line' }, h('p', { className: 'hint' }, t('linksHint') + (mouse ? ' ' + t('linksKeys') : '')), go),
     note,
+    h('h3', {}, t('orImages')),
+    h('button', { type: 'button', className: 'well slim', onclick: () => $('files').click() }, t('chooseFiles')),
     h('details', {}, h('summary', {}, t('token')), pass)
   );
+  count();
   if (!box.open) box.showModal();
-  if (Array.isArray(lists)) runList();
+  (text ? go : area).focus();
+  if (lists) runList();
 };
+
+const combo = (key) => (/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : 'Ctrl+') + key;
+const tileMenu = () => {
+  const list = chosen();
+  const one = list.length === 1 ? list[0] : null;
+  const urls = list.map((i) => i.url).filter(Boolean);
+  const mine = current === 'mine';
+  const held = list.every((i) => locks.has(i.id));
+  return {
+    title: one ? nameOf(one) : t('some', { n: list.length }),
+    items: [
+      one && one.url && { text: t('openSite'), run: () => window.open(one.url, '_blank', 'noopener') },
+      urls.length > 0 && { text: t(one ? 'copyLink' : 'copyLinks'), run: () => copy(urls.join('\n')) },
+      '-',
+      one && { text: t('copyLook'), run: () => copyLook(one) },
+      { text: t('pasteLook'), off: !clip, run: () => change(() => ({ ...clip })) },
+      { text: t(one ? 'another' : 'one'), run: shuffleOne },
+      !one && { text: t('mixup'), run: shuffleMix },
+      { text: t('resetLook'), run: () => change(() => ({ ...DEFAULT_LOOK })) },
+      { text: t('keep'), on: held, run: toggleLock },
+      '-',
+      ...(one
+        ? [
+            { text: t('saveAs', { type: 'SVG' }), off: !one.data, run: () => quick(one, 'svg') },
+            { text: t('saveAs', { type: 'PNG' }), off: !one.data, run: () => quick(one, 'png') },
+            { text: t('copySvg'), off: !one.data, run: () => copy(svgFile(one, lookOf(one), view === 'faithful')) }
+          ]
+        : [{ text: t('exportSome'), key: 'E', run: openExport }]),
+      '-',
+      one && one.url && { text: t('latest'), run: () => latest(one) },
+      one && { text: t('replace'), run: () => $('swap').click() },
+      one && one.swapped && !mine && { text: t('shipped'), run: () => unswap(one) },
+      !one && { text: t('clear'), key: 'Esc', run: () => select([]) },
+      '-',
+      mine && { text: one ? t('remove') : t('removeSome', { n: list.length }), key: 'Del', risky: true, run: () => removeMine(list) }
+    ]
+  };
+};
+const bedMenu = (group) => {
+  const ids = group ? [...group.querySelectorAll('.tile')].map((el) => el.dataset.id) : [];
+  return {
+    title: t(current),
+    items: [
+      { text: t('addLinks'), key: 'L', run: () => openAdd() },
+      { text: t('addImages'), run: () => $('files').click() },
+      '-',
+      ids.length > 0 && { text: t('selectGroup'), run: () => select(new Set([...picked, ...ids])) },
+      { text: t('selectAll'), key: combo('A'), off: !shown().length, run: () => select(shown().map((i) => i.id)) },
+      picked.size > 0 && { text: t('clear'), key: 'Esc', run: () => select([]) },
+      '-',
+      { text: t('undo'), key: combo('Z'), off: !past.length, run: undo },
+      { text: t('redo'), key: combo('Y'), off: !future.length, run: redo },
+      '-',
+      ...['styled', 'faithful', 'compare'].map((v) => ({ text: t(v), on: view === v, run: () => setView(v) })),
+      '-',
+      { text: t('export'), key: 'E', run: openExport }
+    ]
+  };
+};
+$('bed').addEventListener('contextmenu', (e) => {
+  if ((e.shiftKey && e.button === 2) || e.target.closest('input, a')) return;
+  e.preventDefault();
+  const tile = e.target.closest('.tile');
+  if (tile && !picked.has(tile.dataset.id)) select([tile.dataset.id], tile.dataset.id);
+  const r = (tile || e.target).getBoundingClientRect();
+  const keyed = !e.clientX && !e.clientY;
+  openMenu(h, { x: keyed ? r.left + r.width / 2 : e.clientX, y: keyed ? r.top + r.height / 2 : e.clientY, back: tile || document.activeElement, ...(tile ? tileMenu() : bedMenu(e.target.closest('.group'))) });
+});
 
 const webp = (() => {
   try {
@@ -905,7 +1009,8 @@ const drawAll = () => {
 $('undo').onclick = undo;
 $('redo').onclick = redo;
 $('export').onclick = openExport;
-$('add').onclick = openAdd;
+$('add').onclick = () => openAdd();
+$('addImages').onclick = () => $('files').click();
 $('lang').onclick = () => {
   const ar = !lang();
   document.documentElement.lang = ar ? 'ar' : 'en';
@@ -958,7 +1063,13 @@ $('bed').addEventListener('click', (e) => {
 });
 
 let depth = 0;
-const carries = (e) => [...(e.dataTransfer?.types || [])].includes('Files');
+let inner = false;
+addEventListener('dragstart', () => (inner = true));
+addEventListener('dragend', () => (inner = false));
+const carries = (e) => {
+  const types = [...(e.dataTransfer?.types || [])];
+  return types.includes('Files') || (types.includes('text/uri-list') && !inner && !document.querySelector('dialog[open]'));
+};
 addEventListener('dragenter', (e) => carries(e) && (depth++, ($('drop').hidden = false)));
 addEventListener('dragleave', (e) => carries(e) && --depth <= 0 && ((depth = 0), ($('drop').hidden = true)));
 addEventListener('dragover', (e) => carries(e) && e.preventDefault());
@@ -967,11 +1078,18 @@ addEventListener('drop', (e) => {
   e.preventDefault();
   depth = 0;
   $('drop').hidden = true;
-  addFiles([...e.dataTransfer.files]);
+  const files = [...e.dataTransfer.files];
+  if (files.length) return addFiles(files);
+  const text = e.dataTransfer.getData('text/uri-list').split(/\r?\n/).filter((v) => !v.startsWith('#')).join('\n');
+  if (readLinks(text).rows.length) openAdd({ text });
 });
 addEventListener('paste', (e) => {
   const list = [...(e.clipboardData?.files || [])];
-  if (list.length && !document.querySelector('dialog[open]')) addFiles(list);
+  if (document.querySelector('dialog[open]')) return;
+  if (list.length) return addFiles(list);
+  if (e.target.matches?.('input:not([type=range]), textarea')) return;
+  const text = e.clipboardData?.getData('text/plain') || '';
+  if (readLinks(text).rows.length) openAdd({ text });
 });
 
 const walk = (e) => {
@@ -1010,6 +1128,8 @@ addEventListener('keydown', (e) => {
   else if (k === 'escape') select([]);
   else if (k === '/') (e.preventDefault(), $('search').focus());
   else if (k === 'e') openExport();
+  else if (k === 'l') (e.preventDefault(), openAdd());
+  else if (k === 'delete' && current === 'mine' && picked.size) removeMine(chosen());
   else if (k === 'f') setView(view === 'faithful' ? 'styled' : 'faithful');
   else if (k.startsWith('arrow') && walk(e)) e.preventDefault();
 });

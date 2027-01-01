@@ -16,6 +16,7 @@
 <header class="top">
   <h1 class="brand"><img src="app/icons/harvest.svg" alt="" width="32" height="32"><span>Harvest Studio</span></h1>
   <nav class="sets" id="sets" data-label="sets"></nav>
+  <button class="add-links" id="add" data-label="addLinks"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-t="addLinks"></span></button>
   <div class="top-end">
     <button class="ghost icon-btn" id="undo" data-label="undo"><svg viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 0 12" transform="translate(0 -3)"/></svg></button>
     <button class="ghost icon-btn" id="redo" data-label="redo"><svg viewBox="0 0 24 24"><path d="m15 7 5 5-5 5m5-5H10a6 6 0 0 0 0 12" transform="translate(0 -3)"/></svg></button>
@@ -30,7 +31,7 @@
       <input type="search" id="search" data-hold="search" autocomplete="off">
       <div class="seg" id="view" role="group" data-label="view"></div>
       <label class="zoom"><span data-t="tileSize"></span><input type="range" id="zoom" min="64" max="168" step="4"></label>
-      <button class="soft" id="add" data-t="add"></button>
+      <button class="soft" id="addImages" data-t="addImages"></button>
     </div>
     <div id="grid"></div>
   </section>

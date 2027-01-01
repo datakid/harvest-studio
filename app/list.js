@@ -30,3 +30,52 @@ export const readList = (texts) => {
   if (!found.size) throw new Error('empty');
   return [...found.values()];
 };
+
+const BARE = /^(?:[\p{L}\p{N}-]+\.)+\p{L}[\p{L}\p{N}-]+(?::\d+)?(?:[/?#]\S*)?$/u;
+const address = (word) => {
+  if (!web(word) && !BARE.test(word)) return null;
+  try {
+    const url = new URL(web(word) ? word : 'https://' + word);
+    return url.hostname.includes('.') ? url.href : null;
+  } catch {
+    return null;
+  }
+};
+
+const readLine = (line) => {
+  const out = [];
+  const rest = line.replace(/\[([^\]]*)\]\(\s*([^\s)]+)[^)]*\)/g, (all, name, link) => {
+    const url = address(link);
+    if (!url) return all;
+    out.push({ url, name: name.trim() });
+    return ' ';
+  });
+  const before = [];
+  const behind = [];
+  const plain = [];
+  for (const word of rest.split(/[\s,;،؛|<>"]+/)) {
+    const url = address(word.replace(/^[(\[]+|[)\].:!?]+$/g, ''));
+    if (url) plain.push({ url, name: null });
+    else if (/[\p{L}\p{N}]/u.test(word) && !/^\d+[.)]$/.test(word)) (plain.length ? behind : before).push(word);
+  }
+  if (plain.length === 1) plain[0].name = (before.length ? before : behind).join(' ').replace(/[\s:–-]+$/, '').slice(0, 60);
+  return [...out, ...plain];
+};
+
+export const readLinks = (text) => {
+  if (/^\s*[[{]/.test(text)) {
+    try {
+      return { rows: readList([text]), bad: [] };
+    } catch {
+      text = String(text);
+    }
+  }
+  const found = new Map();
+  const bad = [];
+  for (const line of text.split(/\r?\n/).map((v) => v.trim()).filter(Boolean)) {
+    const got = readLine(line);
+    if (!got.length) bad.push(line);
+    for (const { url, name } of got) if (!found.has(url)) found.set(url, { url, name: name || host(url) });
+  }
+  return { rows: [...found.values()], bad };
+};

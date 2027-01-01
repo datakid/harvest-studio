@@ -33,7 +33,7 @@ const offline = (extra = {}) => ({
 const run = (io, options = {}, list = targets) => runHarvest({ targets: list, overrides: {} }, { profile: 'launcher', mode: 'follow', now: NOW, ...options }, io);
 
 await check('every catalogue app ships an icon except the ones still waiting for a live save', async () => {
-  assert.equal(targets.length, 40);
+  assert.equal(targets.length, 54);
   for (const t of targets) {
     const shipped = await readKnown(t.key);
     if (AWAITING_ICONS.includes(t.key)) assert.equal(shipped, null, t.key + ' now ships an icon, remove it from AWAITING_ICONS');
@@ -64,11 +64,11 @@ await check('the attempts list says the shipped copy was used and why', () => {
 });
 
 await check('a working live fetch always wins over the shipped icon', async () => {
-  const live = new Uint8Array(await fs.readFile(path.join(knownDir, 'draw.png')));
+  const live = new Uint8Array(await fs.readFile(path.join(knownDir, 'draw--main.png')));
   const io = offline({
     fetchBytes: async (url) => (url === 'https://example.test/' ? { ok: true, status: 200, url, bytes: new TextEncoder().encode('<html><head><link rel="icon" href="/i.png"></head></html>'), mitigated: null } : url === 'https://example.test/i.png' ? { ok: true, status: 200, url, bytes: live, mitigated: null } : { ok: false, status: 404, url, bytes: new Uint8Array(), mitigated: null })
   });
-  const r = await run(io, {}, [{ key: 'draw', appId: 'draw', variantId: null, url: 'https://example.test/' }]);
+  const r = await run(io, {}, [{ key: 'draw--main', appId: 'draw', variantId: 'main', url: 'https://example.test/' }]);
   assert.equal(r.report.items[0].source.type, 'png');
 });
 

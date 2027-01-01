@@ -11,7 +11,7 @@
       "type": "array",
       "minItems": 1,
       "maxItems": 12,
-      "description": "Tab categories. The app reads at most 12.",
+      "description": "Tab categories, plus an optional palette-only group with the id palette. The app reads at most 12 in total.",
       "items": {
         "$ref": "#/definitions/category"
       }
@@ -60,7 +60,7 @@
         "fa-dollar-sign",
         "fa-expand",
         "fa-eye",
-        "fa-file-contract",
+       
         "fa-file-lines",
         "fa-filter",
         "fa-flask",
@@ -72,7 +72,7 @@
         "fa-layer-group",
         "fa-list-check",
         "fa-magnifying-glass",
-        "fa-magnifying-glass-chart",
+       
         "fa-moon",
         "fa-pills",
         "fa-ranking-star",
@@ -140,6 +140,7 @@
             }
           ]
         },
+        "repo": { "type": "string", "pattern": "^[\\w.-]+/[\\w.-]+$" },
         "url": {
           "type": "string",
           "format": "uri",
@@ -220,6 +221,7 @@
           ],
           "description": "Single colour; when set, the app derives the gradient from it and ignores gradient."
         },
+        "repo": { "type": "string", "pattern": "^[\\w.-]+/[\\w.-]+$" },
         "url": {
           "type": "string",
           "format": "uri",
@@ -331,7 +333,7 @@
               }
             }
           ],
-          "description": "Unique among categories. The id mine is reserved for user links."
+          "description": "Unique among categories. The id mine is reserved for user links. The id palette marks a palette-only group: its apps are searchable in the command palette under this label and get no tab and no cards."
         },
         "label": {
           "description": "Tab label.",

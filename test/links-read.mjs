@@ -11,7 +11,9 @@ const catalogue = await readJson('test', 'links.json');
 const extras = extrasToTargets(await readJson('config', 'extras.json'));
 const knownDir = path.join(studioDir, 'config', 'known-icons');
 
-const readKnown = async (key) => {
+const RENAMED = { draw: 'draw--main', workspace: 'workspace--lite' };
+const readKnown = async (id) => {
+  const key = RENAMED[id] || id;
   for (const ext of RASTER_EXT) {
     try {
       return { bytes: new Uint8Array(await fs.readFile(path.join(knownDir, key + '.' + ext))), file: 'known-icons/' + key + '.' + ext };

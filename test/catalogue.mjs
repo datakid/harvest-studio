@@ -15,7 +15,7 @@ const blackBook = buildIco([bmpFrame(bookImage(48), { bpp: 32, alpha: 'zero' })]
 
 const siteIo = (pages, extra = {}) => ({
   fetchBytes: async (url) => {
-    const hit = pages[url];
+    const hit = pages[url.split('#')[0]];
     if (!hit) return { ok: false, status: 404, url, bytes: new Uint8Array(), mitigated: null };
     return { ok: true, status: 200, url, bytes: typeof hit === 'string' ? new TextEncoder().encode(hit) : hit, mitigated: null };
   },

@@ -111,7 +111,8 @@
             { "id": "alt", "label": { "ar": "نادير", "en": "Nadir" }, "url": "https://solver-clone.vercel.app/", "repo": "datakid/Nadir", "icon": "fa-equals" }
           ],
           "defaultVariant": 0
-        }
+        },
+        {"id": "decant", "title": {"ar": "ديكانت", "en": "Decant"}, "url": "https://decant-blush.vercel.app/", "repo": "datakid/Decant", "icon": "fa-database", "gradient": ["#d9648a", "#f6b3c6", "#5a1730"], "isNew": true, "since": "2027-01-02"}
       ]
     },
     {

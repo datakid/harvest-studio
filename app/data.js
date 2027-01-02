@@ -7,6 +7,7 @@ export const ICONS = {
   ['slippery-form-2-2' + V]: K + 'ledger-form--tally.png',
   ['slippery-form' + V]: K + 'ledger-form--folio.png',
   ['datakid-github-io' + V]: A + 'ledger-alt.ico',
+  ['decant-blush' + V]: K + 'decant.svg',
   ['lx-parser' + V]: K + 'parser.png',
   ['simpledashboard21' + N]: A + 'parser-alt.svg',
   ['desktop-ru4x' + V]: K + 'workspace--lite.png',

@@ -1,8 +1,8 @@
 {
   "$schema": "./fihrist.schema.json",
   "format": "fihrist/5",
-  "revision": 26,
-  "updated": "2026-12-31",
+  "revision": 27,
+  "updated": "2027-01-02",
   "groups": [
     { "id": "core", "ar": "الأساسية", "en": "Core", "icon": "layers" },
     { "id": "tools", "ar": "الأدوات", "en": "Tools", "icon": "calc" },
@@ -166,6 +166,7 @@
         { "id": "main", "ar": "بيرفكت سيل", "en": "Perfect Cell", "aliases": ["perfect cell", "perfectcell", "cell", "main"], "url": "https://perfect-cell-tau.vercel.app/", "repo": "datakid/perfect-cell" },
         { "id": "alt", "ar": "نادير", "en": "Nadir", "aliases": ["nadir", "alt"], "url": "https://solver-clone.vercel.app/", "repo": "datakid/Nadir" }
       ] },
+    {"id": "decant", "group": "data", "pigment": "tyrian", "url": "https://decant-blush.vercel.app/", "repo": "datakid/Decant", "since": "2027-01-02", "ar": "ديكانت", "en": "Decant", "dar": "تشكيل الجداول خطوة بخطوة وتوليد SQL", "den": "Shape tables step by step and get SQL", "aliases": ["decant blush", "query", "query builder", "power query", "استعلام", "سيكوال"]},
     { "id": "lawha", "group": "print", "pigment": "lapis", "url": "https://lawha-umber.vercel.app/", "repo": "datakid/lawha", "since": "2026-12-18",
       "ar": "لوحة", "en": "Lawha", "dar": "تحويل النص إلى مستندات وجداول وشرائح وPDF", "den": "Turn text into documents, spreadsheets, slides and PDF",
       "aliases": ["lawha", "lawhah", "louha", "text to files", "converter", "docx", "pptx", "slides", "لوحة", "تحويل النص", "مستند", "شرائح", "print", "tebaa"] },

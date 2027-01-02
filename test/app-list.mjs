@@ -46,7 +46,7 @@ await check('the Launcher and Fihrist files are read as lists', async () => {
     const { readList } = await import('/app/list.js');
     return Promise.all(['catalogue.json', 'fihrist.json'].map(async (name) => readList([await (await fetch('/config/' + name)).text()]).length));
   });
-  assert.equal(launcher, 54);
+  assert.equal(launcher, 55);
   assert.ok(fihrist > 60);
 });
 
